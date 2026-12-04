@@ -1,0 +1,62 @@
+# Curso de Electrónica Multimedia
+
+Contexto del proyecto para Claude. Léelo antes de trabajar aquí.
+
+## Qué es
+
+Curso interactivo de electrónica y reparación, de básico a avanzado, con laboratorios de placas en 2D y 3D (pistas de cobre, sentido de la corriente, multímetro de dos puntas con modo diodo y pitido, extracción de componentes, una avería por componente, ficha de avería y parte de reparación).
+
+- Dominio previsto: www.cursoelectronicamultimedia.com
+- Idiomas: español e inglés.
+- Repositorio: público.
+- Objetivo actual: SaaS público y gratuito. Más adelante, SaaS de pago.
+
+## Estado actual
+
+- Fase 1, paso 0 hecho. Siguiente: paso 1 de `docs/FASE-1.md`.
+- `private-boards/` (fuera de git, solo en el equipo del autor): `original/index.html` es la referencia completa con las cuatro placas. De ella sale la versión pública.
+- `curso/index.html`: versión pública, sin la placa Samsung, en una sola página (unos 200 KB). Se abre directamente en el navegador. Carga three.js r128 y OrbitControls desde CDN.
+- Publicado también como artefacto de Claude: https://claude.ai/artifact/3tivCqL8Yo9NkFizpX8nC2
+- Plan de arquitectura (documento de Claude): https://claude.ai/artifact/JbP7UzVfG5opXJofdw7HL7
+- Probado en Chrome de escritorio sin errores de consola. Defectos conocidos en `docs/CORRECCIONES.md`.
+- `tools/check-private.mjs` impide que la placa Samsung entre en git. En cada clon del autor: `git config core.hooksPath tools/hooks`. Pruebas: `node --test tools/check-private.test.mjs`.
+
+## Estructura del código actual (`private-boards/original/index.html`; la pública es igual, sin `SAM`)
+
+- Lecciones 00 a 18 como `<section class="mod" id="...">`, navegación por `#hash`.
+- Motor común de laboratorio: función `Lab(config)`. Placas que lo usan: `LIN` (fuente lineal 5 V), `TR` (LED con transistor), `SAM` (Samsung BN44-00604).
+- La fuente conmutada de la lección 01 (Seguridad) tiene código propio, fuera del motor común (`T4`). Hay que migrarla al motor.
+- Ayudas compartidas: `netFlow` (corriente en 3D por las pistas), `cu3` (pistas de cobre 3D), `meter2d` (multímetro en la vista 2D), `padsOf` / `padRead` (puntos de soldadura como puntos de medida), `dconv` y `beep` (modo diodo y pitido), `fShow` / `fFixed` (ficha de avería y parte de reparación), `pan3` (mover la placa 3D).
+
+## Decisiones tomadas
+
+- Backend: Node.js + MySQL. Frontend estático con Vite, sin framework pesado, servido desde Cloudflare Pages.
+- API en un VPS de Hetzner (UE) con PM2 y Nginx. Correo con Brevo.
+- Las placas se suben desde un panel de administración y se guardan en MySQL como documentos JSON versionados (tablas `boards` y `board_versions`). No van en el repositorio público.
+- Las lecciones van en el repositorio, en español e inglés.
+- Cuenta opcional: sin cuenta, el progreso se guarda en el navegador y se importa al registrarse. Edad mínima para registrarse: 14 años.
+
+## Plan por fases
+
+1. Separar el motor: proyecto Vite, motor como librería, fuente conmutada al motor común, pruebas que comparen lecturas antes y después.
+2. Placas como datos: esquema JSON (con textos es/en), migrar las 4 placas, subida y validación en la base de datos.
+3. Cuentas y progreso: API Node.js y MySQL, registro y acceso, progreso sincronizado, textos legales (RGPD, LOPDGDD, LSSI).
+4. Lanzamiento: Cloudflare Pages y Hetzner, app instalable (PWA), pruebas en móvil.
+
+Después: pago con Stripe Billing, contenido protegido y certificados.
+
+- Placa Samsung BN44-00604: se publica tal cual y debe acercarse lo máximo posible a la placa real. Nunca se publica el PDF ni una copia del esquema, solo la simulación; se puede retirar al instante desde el panel si hubiera una reclamación.
+- Traducción al inglés: Google Cloud Translation (edición Advanced, con glosario de términos de electrónica). Las traducciones se guardan en archivos por idioma y se revisan antes de publicarse; no se traduce al vuelo.
+- La placa Samsung se completa a partir de esquemas, nunca de fotos.
+
+- Primario y realimentación de la placa Samsung: se quedan reconstruidos y marcados como tal (no hay esquema completo público). No se buscan más esquemas de esta placa.
+- Los esquemas se introducen solo cuando haga falta añadir placas de otros modelos y marcas.
+
+## Pendiente
+- Licencias: código (por ejemplo MIT) y textos de las lecciones (por ejemplo CC BY-NC-SA).
+
+## Reglas del proyecto
+
+- Todo lo que se diseñe para una placa se aplica a todas las placas del curso, incluidas las mejoras nuevas.
+- Interfaz y textos en español (y en inglés cuando exista la traducción).
+- Nunca subir al repositorio público esquemas descargados, placas de equipos reales ni claves.

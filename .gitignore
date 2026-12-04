@@ -1,0 +1,7 @@
+node_modules/
+dist/
+private-boards/
+.env*
+test-results/
+playwright-report/
+capturas/
