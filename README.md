@@ -8,6 +8,17 @@ Web prevista: www.cursoelectronicamultimedia.com
 
 Abre `curso/index.html` en Chrome, Edge o Firefox. Necesita conexión a internet para cargar three.js. Esta copia incluye las placas didácticas, no las de equipos reales.
 
+## Desarrollo
+
+Necesita Node.js 22.12 o superior y Chrome, o el navegador de Playwright (`npx playwright install chromium`).
+
+```sh
+npm install
+npm run dev     # sitio en desarrollo
+npm run build   # sitio construido en apps/web/dist
+npm test        # construye, recorre el sitio y compara las lecturas de las placas
+```
+
 ## Estado
 
-Versión de una sola página. El plan para convertirla en un SaaS público (Node.js, MySQL, español e inglés) está en `CLAUDE.md` y en el documento del plan.
+`curso/index.html` es la versión original en una sola página y sirve de referencia. El sitio nuevo está en `apps/web`. El plan para convertirla en un SaaS público (Node.js, MySQL, español e inglés) está en `CLAUDE.md` y en el documento del plan.

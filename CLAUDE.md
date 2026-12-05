@@ -13,7 +13,10 @@ Curso interactivo de electrónica y reparación, de básico a avanzado, con labo
 
 ## Estado actual
 
-- Fase 1, paso 0 hecho. Siguiente: paso 1 de `docs/FASE-1.md`.
+- Fase 1, pasos 0 a 2 hechos. Siguiente: paso 3 de `docs/FASE-1.md` (extraer el motor).
+- `apps/web/`: sitio Vite. `src/legacy.js` es el JavaScript de la página original sin cambios; los pasos 3 a 5 lo reparten en módulos. `npm run dev` lo abre y `npm run build` lo construye.
+- `npm test` (unos 2 minutos) construye el sitio, lo recorre en un navegador y compara todas las lecturas de las placas con las grabadas en `packages/board-engine/test/fixtures/`. No regrabes esas lecturas para que una prueba pase: son la referencia de toda la fase.
+- `tools/record-readings.mjs` graba o compara lecturas manejando la página desde fuera (reloj simulado, WebGL simulado). Si cambian los textos de los botones o el dibujo del multímetro 2D, hay que adaptarlo.
 - `private-boards/` (fuera de git, solo en el equipo del autor): `original/index.html` es la referencia completa con las cuatro placas. De ella sale la versión pública.
 - `curso/index.html`: versión pública, sin la placa Samsung, en una sola página (unos 200 KB). Se abre directamente en el navegador. Carga three.js r128 y OrbitControls desde CDN.
 - Publicado también como artefacto de Claude: https://claude.ai/artifact/3tivCqL8Yo9NkFizpX8nC2

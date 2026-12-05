@@ -1,0 +1,46 @@
+// Graba las lecturas de referencia de cada placa, o las compara con una copia del curso.
+//
+//   node tools/record-readings.mjs [placa...]                     graba desde private-boards/original
+//   node tools/record-readings.mjs --comparar <html|carpeta> [placa...]
+//
+// Una grabación existente no se cambia salvo con --sobrescribir: es la referencia de toda la fase 1.
+import fs from 'node:fs';
+import path from 'node:path';
+import { parseArgs } from 'node:util';
+import { ROOT, launch } from './lib/browser.mjs';
+import { PUBLIC_BOARDS, compare, privateBoards, record, stringify } from './lib/readings.mjs';
+
+const { values, positionals } = parseArgs({
+  allowPositionals: true,
+  options: { comparar: { type: 'string' }, sobrescribir: { type: 'boolean' } },
+});
+const boards = [...PUBLIC_BOARDS, ...privateBoards()].filter(b => !positionals.length || positionals.includes(b.nombre));
+if (!boards.length) throw new Error('Ninguna placa con ese nombre.');
+const source = values.comparar ?? path.join(ROOT, 'private-boards/original/index.html');
+if (!fs.existsSync(source)) throw new Error('No existe ' + source);
+
+const browser = await launch();
+try {
+  for (const board of boards) {
+    const t = Date.now();
+    const data = await record(browser, source, board);
+    const exists = fs.existsSync(board.fixture);
+    const { total, diffs } = compare(exists ? JSON.parse(fs.readFileSync(board.fixture, 'utf8')) : data, data);
+    const time = ((Date.now() - t) / 1000).toFixed(0) + ' s';
+    if (diffs.length) {
+      console.log(`${board.nombre}: ${diffs.length} diferencias de ${total} (${time})`);
+      diffs.slice(0, 10).forEach(d => console.log('  ' + d));
+      process.exitCode = 1;
+    } else {
+      console.log(`${board.nombre}: ${total} lecturas y textos${exists ? ', sin diferencias' : ''} (${time})`);
+    }
+    if (!values.comparar && (!exists || (diffs.length && values.sobrescribir))) {
+      fs.mkdirSync(path.dirname(board.fixture), { recursive: true });
+      fs.writeFileSync(board.fixture, stringify(data));
+      console.log('  grabado en ' + path.relative(ROOT, board.fixture));
+      process.exitCode = 0;
+    }
+  }
+} finally {
+  await browser.close();
+}

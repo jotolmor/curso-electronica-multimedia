@@ -1,0 +1,41 @@
+// Las placas del sitio construido miden exactamente lo mismo que la página original.
+// Requiere haber ejecutado antes «npm run build». Para ver más diferencias:
+//   node tools/record-readings.mjs --comparar apps/web/dist
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { ROOT, launch } from '../../../tools/lib/browser.mjs';
+import { PUBLIC_BOARDS, compare, record } from '../../../tools/lib/readings.mjs';
+
+const DIST = path.join(ROOT, 'apps/web/dist');
+let browser;
+before(async () => { browser = await launch(); });
+after(() => browser?.close());
+
+for (const board of PUBLIC_BOARDS) {
+  test(`lecturas de la placa ${board.nombre}`, async () => {
+    const expected = JSON.parse(fs.readFileSync(board.fixture, 'utf8'));
+    const { total, diffs } = compare(expected, await record(browser, DIST, board));
+    assert.equal(diffs.length, 0, `${diffs.length} diferencias de ${total}:\n${diffs.slice(0, 5).join('\n')}`);
+  });
+}
+
+test('lecturas de las placas privadas', { skip: 'el sitio aún no carga placas privadas (fase 1, paso 6)' }, () => {});
+
+test('la comparación detecta un cambio, una falta y un añadido', () => {
+  const base = {
+    modos: ['dc'], puntos: ['a', 'b'], pares: [], componentes: { a: 'A' }, textos: ['1 V', '2 V'],
+    averias: { x: { titulo: 't', ficha: 'f', estados: { s: { estado: 'e', lecturas: { dc: [0, 1] } } }, extraidos: { dc: [0] } } },
+  };
+  const change = fn => { const c = structuredClone(base); fn(c); return compare(base, c).diffs.length; };
+  assert.equal(change(() => {}), 0);
+  assert.equal(change(c => {
+    c.textos = ['2 V', '1 V'];
+    c.averias.x.estados.s.lecturas.dc = [1, 0];
+    c.averias.x.extraidos.dc = [1];
+  }), 0, 'el orden de los textos no importa');
+  assert.equal(change(c => { c.averias.x.estados.s.lecturas.dc[1] = 0; }), 1);
+  assert.equal(change(c => { c.averias.x.ficha = undefined; }), 1);
+  assert.equal(change(c => { c.averias.x.reparacion = 'r'; }), 1);
+});

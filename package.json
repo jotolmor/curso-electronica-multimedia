@@ -1,0 +1,22 @@
+{
+  "name": "curso-electronica-multimedia",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "dev": "npm run dev -w apps/web",
+    "build": "npm run build -w apps/web",
+    "preview": "npm run preview -w apps/web",
+    "check-private": "node tools/check-private.mjs",
+    "test": "npm run check-private && npm run build && node --test tools/check-private.test.mjs apps/web/test/site.test.mjs packages/board-engine/test/readings.test.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2"
+  }
+}

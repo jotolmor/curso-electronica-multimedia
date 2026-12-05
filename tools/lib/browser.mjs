@@ -1,0 +1,57 @@
+// Abre una copia del curso en un navegador sin conexión: los archivos salen del disco y three.js, de node_modules.
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { chromium } from 'playwright';
+
+export const ROOT = path.resolve(import.meta.dirname, '../..');
+const ORIGIN = 'http://curso.test';
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css' };
+const three = path.dirname(createRequire(path.join(ROOT, 'apps/web/package.json')).resolve('three/package.json'));
+const CDN = {
+  'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js': path.join(three, 'build/three.min.js'),
+  'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js': path.join(three, 'examples/js/controls/OrbitControls.js'),
+};
+
+export async function launch() {
+  const args = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'];
+  try {
+    return await chromium.launch({ args });
+  } catch (e) {
+    if (!/Executable doesn't exist/.test(e.message)) throw e;
+    return chromium.launch({ args, channel: 'chrome' }); // sin el navegador de Playwright, usa el Chrome instalado
+  }
+}
+
+// target: archivo .html o carpeta con index.html. Devuelve la página y la lista viva de errores.
+export async function openCourse(browser, target, { initScript, viewport = { width: 1280, height: 900 } } = {}) {
+  const file = fs.statSync(target).isDirectory() ? path.join(target, 'index.html') : target;
+  const dir = path.resolve(path.dirname(file));
+  const context = await browser.newContext({ viewport });
+  const page = await context.newPage();
+  const errors = [];
+  page.on('console', m => {
+    if (['error', 'warning'].includes(m.type()) && !/GPU stall|GL Driver|swiftshader/i.test(m.text())) errors.push(m.type() + ': ' + m.text());
+  });
+  page.on('pageerror', e => errors.push('excepción: ' + e.message));
+  await page.route('**/*', route => {
+    const url = new URL(route.request().url());
+    if (url.protocol === 'data:' || url.protocol === 'blob:') return route.continue();
+    if (url.origin === ORIGIN) {
+      const f = path.join(dir, decodeURIComponent(url.pathname === '/' ? path.basename(file) : url.pathname));
+      if (url.pathname === '/favicon.ico') return route.fulfill({ status: 204 });
+      if (!f.startsWith(dir + path.sep) || !fs.existsSync(f)) {
+        errors.push('no encontrado: ' + url.pathname);
+        return route.fulfill({ status: 404 });
+      }
+      return route.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] ?? 'application/octet-stream' });
+    }
+    if (CDN[url.href]) return route.fulfill({ body: fs.readFileSync(CDN[url.href]), contentType: TYPES['.js'] });
+    if (url.hostname === 'fonts.googleapis.com') return route.fulfill({ body: '', contentType: TYPES['.css'] });
+    errors.push('petición externa no prevista: ' + url.origin);
+    return route.abort();
+  });
+  if (initScript) await page.addInitScript(initScript);
+  await page.goto(ORIGIN + '/', { waitUntil: 'load' });
+  return { page, errors, close: () => context.close() };
+}
