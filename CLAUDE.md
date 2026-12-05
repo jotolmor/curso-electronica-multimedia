@@ -13,7 +13,7 @@ Curso interactivo de electrónica y reparación, de básico a avanzado, con labo
 
 ## Estado actual
 
-- Fase 1, pasos 0 a 6 hechos. Paso 7 (GitHub) en curso: el repositorio existe y es privado; `.github/workflows/pruebas.yml` está escrito y falta el secreto `PRIVATE_TERMS` (necesita `gh auth login`) y la licencia antes de hacerlo público.
+- Fase 1, pasos 0 a 6 hechos y paso 7 casi: repositorio en GitHub (aún privado), GitHub Actions pasando y licencias puestas (código MIT en `LICENSE`, textos CC BY-NC-SA 4.0 en `LICENSE-TEXTOS.md`). Falta hacerlo público con el visto bueno del autor.
 - `packages/board-engine/`: motor de laboratorios, `createLab(root, placa)`. API, formato de las placas y módulos en su `README.md`. Las placas públicas están en `apps/web/src/boards/`.
 - `apps/web/`: sitio Vite. `npm run dev` lo abre y `npm run build` lo construye.
   - `src/lessons/es/NN-id.html`: una lección por archivo. `vite.config.js` las inserta en `index.html` por orden de número. Al añadir una hay que enlazarla también en el índice (`nav`) de `index.html`. Los cuestionarios están en `cuestionarios.js`, en la misma carpeta.
@@ -61,9 +61,6 @@ Después: pago con Stripe Billing, contenido protegido y certificados.
 
 - Primario y realimentación de la placa Samsung: se quedan reconstruidos y marcados como tal (no hay esquema completo público). No se buscan más esquemas de esta placa.
 - Los esquemas se introducen solo cuando haga falta añadir placas de otros modelos y marcas.
-
-## Pendiente
-- Licencias: código (por ejemplo MIT) y textos de las lecciones (por ejemplo CC BY-NC-SA).
 
 ## Reglas del proyecto
 

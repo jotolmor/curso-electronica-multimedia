@@ -84,7 +84,7 @@ Reglas: validación de cada entrada con esquema; límite de peticiones por IP en
 - Placa Samsung BN44-00604: se publica tal cual en la web. Nunca el PDF ni una copia del esquema. No va al repositorio público: vive en la base de datos.
 - Marcas solo como texto descriptivo, sin logotipos, con nota de no afiliación.
 - Datos de foros con palabras propias y citando la fuente.
-- Licencias pendientes de decidir: código (p. ej. MIT) y textos (p. ej. CC BY-NC-SA).
+- Licencias: código MIT (`LICENSE`); textos de las lecciones CC BY-NC-SA 4.0 (`LICENSE-TEXTOS.md`).
 
 ## Traducción
 

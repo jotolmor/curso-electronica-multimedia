@@ -22,3 +22,8 @@ npm test        # construye, recorre el sitio y compara las lecturas y el aspect
 ## Estado
 
 `curso/index.html` es la versión original en una sola página y sirve de referencia. El sitio nuevo está en `apps/web` y el motor de los laboratorios, en `packages/board-engine`. El plan para convertirla en un SaaS público (Node.js, MySQL, español e inglés) está en `CLAUDE.md` y en el documento del plan.
+
+## Licencia
+
+- Código: MIT (`LICENSE`).
+- Textos de las lecciones y cuestionarios: CC BY-NC-SA 4.0 (`LICENSE-TEXTOS.md`).

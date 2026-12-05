@@ -1,5 +1,6 @@
 {
   "name": "curso-electronica-multimedia",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "workspaces": [
