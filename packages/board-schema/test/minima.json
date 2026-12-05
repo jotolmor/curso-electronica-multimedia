@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "id": "minima",
+  "ficha": { "name": { "es": "Placa mínima de prueba", "en": "Minimal test board" }, "didactic": true },
+  "size": [6, 4],
+  "gnd": [2, 1.5],
+  "seq": ["pwr", "r1", "led"],
+  "state": { "on": false },
+  "buttons": [{ "k": "on", "off": { "es": "Conectar 5 V" }, "on": { "es": "Desconectar 5 V" }, "power": true }],
+  "ok": { "es": "Funcionamiento normal." },
+  "live": "on",
+  "faultVars": { "open": false },
+  "vars": { "vled": "lit ? 1.9 : 0" },
+  "conditions": { "v5": "on", "lit": "v5 && !open" },
+  "parts": [
+    {
+      "k": "pwr", "ref": "CN1", "name": { "es": "Entrada" }, "info": { "es": "Recibe 5 V." }, "bad": { "es": "Borne flojo." },
+      "props": { "es": "Regleta de 2 polos" }, "x": -2, "z": 0, "h": 0.9, "size": [1, 1],
+      "shape": [{ "use": "block", "params": { "color": "#1f5fbf" } }]
+    },
+    {
+      "k": "r1", "ref": "R1", "name": { "es": "Resistencia" }, "info": { "es": "Limita la corriente." }, "bad": { "es": "Abierta." },
+      "props": { "es": "150 Ω" }, "x": 0, "z": 0, "h": 0.6, "size": [1.1, 0.45],
+      "shape": [{ "use": "resistor", "params": { "bands": ["#7b4a1e", "#2e7d32", "#7b4a1e", "#c9a227"] } }]
+    },
+    {
+      "k": "led", "ref": "LED1", "name": { "es": "LED" }, "info": { "es": "Luce." }, "bad": { "es": "Abierto." },
+      "props": { "es": "LED rojo" }, "x": 2, "z": 0, "h": 0.9, "size": [0.7, 0.6], "round": true,
+      "shape": [
+        { "use": "led", "params": { "id": "light", "color": "#b71c1c", "emissive": "#ff1a1a" } },
+        { "type": "cyl", "args": [0.4, 0.02], "mat": "#0c1a12", "at": [0, 0.02, 0], "id": "burn", "visibleWhen": "f == 'm1'" }
+      ]
+    }
+  ],
+  "nets": [
+    { "path": [[-2, 0], [-0.5, 0]], "width": 7, "kind": "h", "pads": "se", "volt": "v5", "flow": "lit", "node": "pwr" },
+    { "path": [[0.5, 0], [1.7, 0]], "width": 7, "kind": "h", "pads": "se", "volt": "v5", "flow": "lit", "node": "r1" },
+    { "path": [[2.3, 0], [2.3, 1.5], [-2, 1.5]], "width": 7, "kind": "r", "pads": "s", "volt": "no", "flow": "lit", "node": "g" }
+  ],
+  "readings": {
+    "dc": [
+      { "when": "!v5", "show": "0.0 V" },
+      { "parts": ["led"], "show": { "screen": "{fixed(vled, 2)} V", "text": { "es": "{comma(fixed(vled, 2))} V en el ánodo.", "en": "{fixed(vled, 2)} V at the anode." } } },
+      { "show": "5.00 V" }
+    ],
+    "ac": [{ "show": { "screen": "0.0 V~", "text": { "es": "0 V en alterna." } } }]
+  },
+  "in": {
+    "": { "r1": { "screen": "150 Ω", "text": { "es": "150 Ω: correcta." } }, "led": "1.8 V" },
+    "m1": { "led": { "screen": "OL", "text": { "es": "Abierto en ambos sentidos." } } }
+  },
+  "out": { "": { "r1": "150 Ω" } },
+  "faults": [
+    { "id": "m1", "part": "led", "title": { "es": "LED1 · LED abierto" }, "text": { "es": "No circula corriente." }, "set": { "open": true } }
+  ],
+  "status": [
+    { "label": { "es": "LED", "en": "LED" }, "value": [{ "when": "lit", "text": { "es": "encendido", "en": "on" } }, { "text": { "es": "apagado", "en": "off" } }] }
+  ],
+  "effects": [{ "target": "light", "prop": "emissiveIntensity", "value": "lit ? 1.4 : 0" }]
+}

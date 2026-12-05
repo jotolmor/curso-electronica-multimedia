@@ -55,7 +55,8 @@ export async function openCourse(browser, target, { initScript, viewport = { wid
     return route.abort();
   });
   if (initScript) await page.addInitScript(initScript);
-  await page.goto(ORIGIN + '/', { waitUntil: 'load' });
+  // Con varias pruebas a la vez el equipo va cargado y la carga puede pasar de los 30 s de Playwright
+  await page.goto(ORIGIN + '/', { waitUntil: 'load', timeout: 120_000 });
   return { page, errors, close: () => context.close() };
 }
 

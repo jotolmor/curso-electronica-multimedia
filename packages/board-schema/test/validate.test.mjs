@@ -1,0 +1,103 @@
+// Validador de los documentos de placa
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import test from 'node:test';
+import { validate } from '../src/index.js';
+
+const base = JSON.parse(fs.readFileSync(new URL('./minima.json', import.meta.url), 'utf8'));
+const copy = () => structuredClone(base);
+
+/* Aplica cambio a una copia de la placa mínima y devuelve sus errores como «ruta: mensaje» */
+function errorsOf(change) {
+  const doc = copy();
+  change(doc);
+  const r = validate(doc);
+  assert.equal(r.ok, r.errors.length === 0);
+  return r.errors.map(e => `${e.path}: ${e.message}`);
+}
+function rejects(change, expected) {
+  const errors = errorsOf(change);
+  assert.ok(errors.some(e => expected.test(e)), `se esperaba ${expected}, llegó:\n${errors.join('\n') || '(ningún error)'}`);
+}
+
+test('la placa mínima es válida', () => {
+  assert.deepEqual(validate(copy()), { ok: true, errors: [] });
+});
+
+test('esquema: campos, tipos y textos', () => {
+  rejects(d => { d.schema = 2; }, /^schema: debe ser 1/);
+  rejects(d => { delete d.live; }, /falta el campo «live»/);
+  rejects(d => { d.extra = 1; }, /campo no admitido «extra»/);
+  rejects(d => { d.ok = 'texto suelto'; }, /^ok: /);
+  rejects(d => { d.ok = { en: 'only english' }; }, /^ok: falta el campo «es»/);
+  rejects(d => { d.ok.fr = 'non'; }, /campo no admitido «fr»/);
+  rejects(d => { d.nets[0].kind = 'z'; }, /^nets\/0\/kind: debe ser uno de/);
+  rejects(d => { d.parts[0].k = 'Con Mayúsculas'; }, /^parts\/0\/k: /);
+  rejects(d => { d.size = [0, 4]; }, /^size\/0: /);
+  rejects(d => { d.parts[1].shape[0].mat = 'red'; }, /^parts\/1\/shape\/0/);
+  rejects(d => { d.parts[1].shape = [{ type: 'box', args: [1, 1, 1] }]; }, /con «type» falta el campo «mat»/);
+});
+
+test('referencias entre campos', () => {
+  rejects(d => { d.seq.push('nada'); }, /^seq\/3: componente desconocido «nada»/);
+  rejects(d => { d.parts[1].k = 'pwr'; }, /^parts\/1\/k: componente repetido «pwr»/);
+  rejects(d => { d.faults[0].part = 'q1'; }, /^faults\/0\/part: componente desconocido/);
+  rejects(d => { d.faults.push({ ...d.faults[0] }); }, /^faults\/1\/id: avería repetida/);
+  rejects(d => { d.in.m9 = {}; }, /^in\/m9: avería desconocida «m9»/);
+  rejects(d => { d.out[''].q1 = 'OL'; }, /^out\/\/q1: componente desconocido/);
+  rejects(d => { d.buttons[0].k = 'ctl'; }, /^buttons\/0\/k: «ctl» no está en state/);
+  rejects(d => { d.nets[0].volt = 'v12'; }, /^nets\/0\/volt: condición desconocida «v12»/);
+  rejects(d => { d.nets[0].node = 'q1'; }, /^nets\/0\/node: componente desconocido/);
+  rejects(d => { d.readings.dc[1].parts = ['q1']; }, /^readings\/dc\/1\/parts\/0: componente desconocido/);
+  rejects(d => { d.faults[0].set = { short: true }; }, /«short» no está en faultVars/);
+  rejects(d => { d.faults[0].set = { open: 'sí' }; }, /debe ser de tipo boolean/);
+  rejects(d => { d.parts[0].zone = 'p'; }, /zone solo tiene sentido con isolation/);
+});
+
+test('nombres: reservados, repetidos y desconocidos', () => {
+  rejects(d => { d.state.time = false; }, /^state\/time: «time» es un nombre reservado/);
+  rejects(d => { d.vars.on = '1'; }, /^vars\/on: «on» ya está definido como interruptor/);
+  rejects(d => { d.conditions.no = 'false'; }, /«no» está reservado/);
+  rejects(d => { d.live = 'encendido'; }, /^live: nombre desconocido «encendido»/);
+  rejects(d => { d.vars.x = 'v * 2'; }, /^vars\/x: nombre desconocido «v»/, 'v solo existe con bulk');
+  assert.deepEqual(errorsOf(d => { d.bulk = { volts: 12, feeds: 'on', tau: '2' }; d.vars.x = 'v * 2'; }), []);
+});
+
+test('expresiones y plantillas', () => {
+  rejects(d => { d.conditions.lit = 'v5 &&'; }, /^conditions\/lit: La expresión está incompleta/);
+  rejects(d => { d.readings.dc[1].show.screen = '{fixed(vled 2)} V'; }, /^readings\/dc\/1\/show\/screen: Se esperaba «\)» dentro de \{…\}/);
+  rejects(d => { d.readings.dc[1].show.text.en = '{vlde} V'; }, /^readings\/dc\/1\/show\/text\/en: nombre desconocido «vlde»/);
+  rejects(d => { d.in[''].led = '{1.8 V'; }, /^in\/\/led: Falta cerrar la llave/);
+  rejects(d => { d.status[0].value[0].when = 'lit = 1'; }, /^status\/0\/value\/0\/when: Carácter no válido «=»/);
+  rejects(d => { d.effects[0].value = 'eval(1)'; }, /^effects\/0\/value: Función desconocida «eval»/);
+  rejects(d => { d.parts[2].shape[1].visibleWhen = "f == 'm1' ||"; }, /^parts\/2\/shape\/1\/visibleWhen: /);
+});
+
+test('dependencias circulares', () => {
+  rejects(d => { d.conditions.v5 = 'lit'; }, /^conditions\/(v5|lit): dependencia circular: (v5 → lit → v5|lit → v5 → lit)/);
+  rejects(d => { d.vars.a = 'b'; d.vars.b = 'a + 1'; }, /^vars\/a: dependencia circular: a → b → a/);
+});
+
+test('formas 3D y animación', () => {
+  rejects(d => { d.parts[0].shape[0].use = 'transformador'; }, /forma desconocida «transformador». Disponibles: resistor, led, block/);
+  rejects(d => { d.parts[1].shape[0].params.bands = ['#ffffff']; }, /^parts\/1\/shape\/0\/params: bands: de 3 a 6 colores/);
+  rejects(d => { d.parts[0].shape.push({ type: 'box', args: [1, 1], mat: 'black' }); }, /box necesita de 3 a 3 números/);
+  rejects(d => { d.parts[0].shape.push({ type: 'box', args: [1, 1, 1], mat: { ref: 'nada' } }); }, /material «nada» no definido antes/);
+  rejects(d => { d.parts[0].shape.push({ type: 'box', args: [1, 1, 1], mat: { id: 'light', color: '#000000' } }); }, /material repetido «light»/);
+  rejects(d => { d.parts[0].shape.push({ type: 'box', args: [1, 1, 1], mat: 'black', flat: true }); }, /flat solo sirve para cilindros/);
+  rejects(d => { d.parts[0].shape.push({ type: 'box', args: [1, 1, 1], mat: 'black', id: 'burn' }); }, /pieza repetida «burn»/);
+  rejects(d => { d.effects[0].target = 'burn'; }, /no hay ningún material con id «burn»/);
+  rejects(d => { d.effects.push({ target: 'light', prop: 'visible', value: 'true' }); }, /no hay ninguna pieza con id «light»/);
+  assert.deepEqual(errorsOf(d => { d.effects.push({ target: 'burn', prop: 'visible', value: "f == 'm1'" }); }), []);
+});
+
+test('aislamiento', () => {
+  const iso = d => {
+    d.isolation = { split: 0, gnd: { p: [-2, 1], s: [2, 1] }, hot: [{ parts: ['pwr'], when: 'on' }], zones: [{ text: { es: 'PRIMARIO' }, x3d: -1, x2d: -1, width: 3 }] };
+    d.parts[0].zone = 'p';
+  };
+  assert.deepEqual(errorsOf(iso), []);
+  rejects(d => { iso(d); d.isolation.hot[0].parts = ['q1']; }, /^isolation\/hot\/0\/parts\/0: componente desconocido/);
+  rejects(d => { iso(d); d.isolation.hot[0].when = 'on &&'; }, /^isolation\/hot\/0\/when: /);
+  rejects(d => { iso(d); delete d.isolation.gnd; }, /falta el campo «gnd»/);
+});

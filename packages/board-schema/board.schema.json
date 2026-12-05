@@ -1,0 +1,985 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cursoelectronicamultimedia.com/schemas/board-1.json",
+  "title": "Placa del curso de electrónica",
+  "description": "Documento de una placa: componentes, pistas, comportamiento y averías. No contiene código: el comportamiento se describe con expresiones del lenguaje de las placas (packages/board-engine/src/expr.js).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "id",
+    "ficha",
+    "size",
+    "gnd",
+    "seq",
+    "state",
+    "buttons",
+    "ok",
+    "live",
+    "parts",
+    "nets",
+    "conditions",
+    "readings",
+    "in",
+    "out",
+    "faults"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1,
+      "description": "Versión de este formato"
+    },
+    "id": {
+      "$ref": "#/$defs/slug",
+      "description": "Identificador de la placa"
+    },
+    "ficha": {
+      "$ref": "#/$defs/ficha"
+    },
+    "size": {
+      "$ref": "#/$defs/positive2",
+      "description": "Ancho y fondo de la placa. El centro es (0, 0)"
+    },
+    "camera": {
+      "$ref": "#/$defs/vec3",
+      "description": "Posición inicial de la cámara 3D"
+    },
+    "meter": {
+      "$ref": "#/$defs/point",
+      "description": "Posición del multímetro en 3D"
+    },
+    "gnd": {
+      "$ref": "#/$defs/point",
+      "description": "Punto donde se apoya la punta negra automática"
+    },
+    "seq": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/key"
+      },
+      "uniqueItems": true,
+      "description": "Orden en que la corriente recorre los componentes"
+    },
+    "state": {
+      "type": "object",
+      "description": "Interruptores de la placa y su valor inicial",
+      "propertyNames": {
+        "$ref": "#/$defs/name"
+      },
+      "additionalProperties": {
+        "type": "boolean"
+      }
+    },
+    "buttons": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/button"
+      }
+    },
+    "ok": {
+      "$ref": "#/$defs/text",
+      "description": "Texto de funcionamiento normal"
+    },
+    "live": {
+      "$ref": "#/$defs/expr",
+      "description": "Si la placa está alimentada"
+    },
+    "vars": {
+      "type": "object",
+      "description": "Valores con nombre calculados a partir del estado",
+      "propertyNames": {
+        "$ref": "#/$defs/name"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/expr"
+      }
+    },
+    "faultVars": {
+      "type": "object",
+      "description": "Valores que cada avería puede cambiar (campo set de la avería), con su valor sin avería",
+      "propertyNames": {
+        "$ref": "#/$defs/name"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/scalar"
+      }
+    },
+    "conditions": {
+      "type": "object",
+      "description": "Condiciones con nombre: deciden si una pista tiene tensión o corriente",
+      "propertyNames": {
+        "$ref": "#/$defs/name"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/expr"
+      }
+    },
+    "parts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/part"
+      }
+    },
+    "nets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/net"
+      }
+    },
+    "jumpers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/jumper"
+      }
+    },
+    "pads": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/point"
+      },
+      "description": "Pastillas que solo se dibujan"
+    },
+    "readings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dc",
+        "ac"
+      ],
+      "description": "Lecturas de tensión respecto a masa (dc, ac) y con las dos puntas en el mismo componente (across). En cada lista vale la primera regla que se cumple.",
+      "properties": {
+        "dc": {
+          "$ref": "#/$defs/rules"
+        },
+        "ac": {
+          "$ref": "#/$defs/rules"
+        },
+        "across": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "dc": {
+              "$ref": "#/$defs/rules"
+            },
+            "ac": {
+              "$ref": "#/$defs/rules"
+            }
+          }
+        }
+      }
+    },
+    "in": {
+      "$ref": "#/$defs/bench",
+      "description": "Lecturas sin tensión con el componente en la placa"
+    },
+    "out": {
+      "$ref": "#/$defs/bench",
+      "description": "Lecturas con el componente extraído"
+    },
+    "faults": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/fault"
+      }
+    },
+    "isolation": {
+      "$ref": "#/$defs/isolation"
+    },
+    "bulk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "volts",
+        "feeds",
+        "tau"
+      ],
+      "description": "Condensador principal que conserva la carga. Su tensión es la variable v",
+      "properties": {
+        "volts": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "feeds": {
+          "$ref": "#/$defs/expr",
+          "description": "Si le llega energía"
+        },
+        "tau": {
+          "$ref": "#/$defs/expr",
+          "description": "Segundos de su descarga natural"
+        }
+      }
+    },
+    "status": {
+      "type": "array",
+      "description": "Línea de estado: cada elemento es un rótulo y un valor que depende del estado",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "value"
+        ],
+        "properties": {
+          "label": {
+            "$ref": "#/$defs/text"
+          },
+          "value": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "text"
+              ],
+              "properties": {
+                "when": {
+                  "$ref": "#/$defs/expr"
+                },
+                "text": {
+                  "$ref": "#/$defs/text"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "effects": {
+      "type": "array",
+      "description": "Animación: cambia una propiedad de un material o de una pieza 3D con nombre (id)",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "target",
+          "prop",
+          "value"
+        ],
+        "properties": {
+          "target": {
+            "$ref": "#/$defs/name"
+          },
+          "prop": {
+            "enum": [
+              "emissiveIntensity",
+              "opacity",
+              "color",
+              "visible"
+            ]
+          },
+          "value": {
+            "$ref": "#/$defs/expr"
+          }
+        }
+      }
+    },
+    "decimals": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3,
+      "description": "Decimales al medir entre dos componentes; a partir de 100 V se redondea. Sin él, siempre 2"
+    },
+    "dangerInRed": {
+      "type": "boolean",
+      "description": "false para no poner en rojo las lecturas en zona peligrosa"
+    },
+    "texts": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Textos propios de la placa en lugar de los del motor",
+      "properties": {
+        "state": {
+          "$ref": "#/$defs/text"
+        },
+        "canvas": {
+          "$ref": "#/$defs/text"
+        },
+        "legend": {
+          "$ref": "#/$defs/text"
+        },
+        "live": {
+          "$ref": "#/$defs/text"
+        },
+        "danger": {
+          "$ref": "#/$defs/text"
+        },
+        "remount": {
+          "$ref": "#/$defs/text"
+        },
+        "extractLive": {
+          "$ref": "#/$defs/text"
+        },
+        "repairLive": {
+          "$ref": "#/$defs/text"
+        },
+        "repairStart": {
+          "$ref": "#/$defs/text"
+        },
+        "repairEnd": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 64
+    },
+    "key": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "maxLength": 32,
+      "description": "Clave de un componente"
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+      "maxLength": 32
+    },
+    "expr": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000,
+      "description": "Expresión del lenguaje de las placas"
+    },
+    "scalar": {
+      "type": [
+        "string",
+        "number",
+        "boolean"
+      ]
+    },
+    "point": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "positive2": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      ],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "vec3": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "color": {
+      "type": "string",
+      "pattern": "^#[0-9a-f]{6}$"
+    },
+    "text": {
+      "type": "object",
+      "description": "Texto en español e inglés. Puede llevar expresiones entre llaves donde el motor lo indique",
+      "additionalProperties": false,
+      "required": [
+        "es"
+      ],
+      "properties": {
+        "es": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "en": {
+          "type": "string",
+          "maxLength": 4000
+        }
+      }
+    },
+    "ficha": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "maker": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "model": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "variants": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 100
+          }
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "reconstructed": {
+          "$ref": "#/$defs/text",
+          "description": "Qué datos son reconstruidos y no salen de un esquema"
+        },
+        "didactic": {
+          "type": "boolean",
+          "description": "true si es una placa inventada para el curso, no un equipo real"
+        }
+      }
+    },
+    "button": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "k",
+        "off",
+        "on"
+      ],
+      "properties": {
+        "k": {
+          "$ref": "#/$defs/name",
+          "description": "Interruptor de state que cambia"
+        },
+        "off": {
+          "$ref": "#/$defs/text",
+          "description": "Texto con el interruptor apagado"
+        },
+        "on": {
+          "$ref": "#/$defs/text",
+          "description": "Texto con el interruptor encendido"
+        },
+        "power": {
+          "type": "boolean",
+          "description": "Si alimenta la placa"
+        }
+      }
+    },
+    "part": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "k",
+        "ref",
+        "name",
+        "info",
+        "bad",
+        "props",
+        "x",
+        "z",
+        "h",
+        "size",
+        "shape"
+      ],
+      "properties": {
+        "k": {
+          "$ref": "#/$defs/key"
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "description": "Designador"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "info": {
+          "$ref": "#/$defs/text",
+          "description": "Función"
+        },
+        "bad": {
+          "$ref": "#/$defs/text",
+          "description": "Avería típica"
+        },
+        "props": {
+          "$ref": "#/$defs/text",
+          "description": "Propiedades"
+        },
+        "x": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        },
+        "h": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Altura"
+        },
+        "size": {
+          "$ref": "#/$defs/positive2",
+          "description": "Huella en la vista 2D"
+        },
+        "round": {
+          "type": "boolean",
+          "description": "Huella redonda"
+        },
+        "zone": {
+          "enum": [
+            "p",
+            "s"
+          ],
+          "description": "Solo con isolation: primario o secundario"
+        },
+        "shape": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/piece"
+          }
+        }
+      }
+    },
+    "material": {
+      "oneOf": [
+        {
+          "enum": [
+            "metal",
+            "black"
+          ]
+        },
+        {
+          "$ref": "#/$defs/color"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "color"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/name",
+              "description": "Para animarlo desde effects, o compartirlo entre piezas"
+            },
+            "color": {
+              "$ref": "#/$defs/color"
+            },
+            "metalness": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "roughness": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "opacity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Con opacity el material es transparente"
+            },
+            "emissive": {
+              "$ref": "#/$defs/color"
+            },
+            "emissiveIntensity": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ref"
+          ],
+          "properties": {
+            "ref": {
+              "$ref": "#/$defs/name",
+              "description": "Material con este id, definido antes en la misma placa"
+            }
+          }
+        }
+      ]
+    },
+    "piece": {
+      "type": "object",
+      "description": "Pieza básica (type) o forma de la biblioteca del motor (use)",
+      "oneOf": [
+        {
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "required": [
+            "use"
+          ]
+        }
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "box",
+            "cyl",
+            "cylinder",
+            "torus",
+            "sphere"
+          ]
+        },
+        "args": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "description": "box: ancho, alto, fondo. cyl: radio y alto (24 lados). cylinder, torus y sphere: los argumentos de la geometría de three.js"
+        },
+        "mat": {
+          "$ref": "#/$defs/material"
+        },
+        "at": {
+          "$ref": "#/$defs/vec3"
+        },
+        "rot": {
+          "$ref": "#/$defs/vec3",
+          "description": "Giro en radianes"
+        },
+        "scale": {
+          "$ref": "#/$defs/vec3"
+        },
+        "flat": {
+          "type": "boolean",
+          "description": "Cilindro tumbado"
+        },
+        "id": {
+          "$ref": "#/$defs/name",
+          "description": "Para animar la pieza desde effects"
+        },
+        "visibleWhen": {
+          "$ref": "#/$defs/expr"
+        },
+        "use": {
+          "$ref": "#/$defs/name"
+        },
+        "params": {
+          "type": "object",
+          "description": "Parámetros de la forma de biblioteca"
+        }
+      },
+      "dependentRequired": {
+        "type": [
+          "args",
+          "mat"
+        ]
+      },
+      "additionalProperties": false
+    },
+    "net": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "width",
+        "kind",
+        "pads",
+        "volt",
+        "flow",
+        "node"
+      ],
+      "properties": {
+        "path": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/point"
+          }
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "kind": {
+          "enum": [
+            "a",
+            "h",
+            "s",
+            "g",
+            "r"
+          ],
+          "description": "a alterna, h positivo de entrada, s salida, g control, r retorno"
+        },
+        "pads": {
+          "enum": [
+            "",
+            "s",
+            "e",
+            "se"
+          ],
+          "description": "Pastillas al inicio (s) y al final (e)"
+        },
+        "volt": {
+          "$ref": "#/$defs/name",
+          "description": "Condición con la que la pista tiene tensión, o no"
+        },
+        "flow": {
+          "$ref": "#/$defs/name",
+          "description": "Condición con la que circula corriente, o no"
+        },
+        "node": {
+          "type": "string",
+          "description": "Componente cuya tensión tiene la pista, g masa o x impulsos"
+        }
+      }
+    },
+    "jumper": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "from",
+        "to",
+        "ref",
+        "label"
+      ],
+      "properties": {
+        "from": {
+          "$ref": "#/$defs/point"
+        },
+        "to": {
+          "$ref": "#/$defs/point"
+        },
+        "ref": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "label": {
+          "$ref": "#/$defs/point",
+          "description": "Desplazamiento del texto en píxeles"
+        }
+      }
+    },
+    "reading": {
+      "description": "Lectura del multímetro: pantalla y explicación. Sin explicación se usa la pantalla. Ambas pueden llevar expresiones entre llaves",
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "screen"
+          ],
+          "properties": {
+            "screen": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "text": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        }
+      ]
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "show"
+        ],
+        "properties": {
+          "parts": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/$defs/key"
+            },
+            "description": "Componentes a los que se aplica. Sin él, a todos"
+          },
+          "when": {
+            "$ref": "#/$defs/expr"
+          },
+          "show": {
+            "$ref": "#/$defs/reading"
+          }
+        }
+      }
+    },
+    "bench": {
+      "type": "object",
+      "required": [
+        ""
+      ],
+      "description": "Lecturas por avería (la clave vacía es la placa sana) y por componente. Una avería solo indica lo que cambia",
+      "additionalProperties": {
+        "type": "object",
+        "propertyNames": {
+          "$ref": "#/$defs/key"
+        },
+        "additionalProperties": {
+          "$ref": "#/$defs/reading"
+        }
+      }
+    },
+    "fault": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "part",
+        "title",
+        "text"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/key"
+        },
+        "part": {
+          "$ref": "#/$defs/key"
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "text": {
+          "$ref": "#/$defs/text"
+        },
+        "set": {
+          "type": "object",
+          "description": "Valores de faultVars que cambia esta avería",
+          "propertyNames": {
+            "$ref": "#/$defs/name"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/scalar"
+          }
+        }
+      }
+    },
+    "isolation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "split",
+        "gnd"
+      ],
+      "description": "Placa con primario aislado. La zona de cada componente está en su campo zone (sin él, secundario)",
+      "properties": {
+        "split": {
+          "type": "number",
+          "description": "Posición x de la barrera de aislamiento"
+        },
+        "gnd": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "p",
+            "s"
+          ],
+          "properties": {
+            "p": {
+              "$ref": "#/$defs/point"
+            },
+            "s": {
+              "$ref": "#/$defs/point"
+            }
+          },
+          "description": "Masa del primario y del secundario"
+        },
+        "hot": {
+          "type": "array",
+          "description": "Tensión peligrosa: el componente la tiene si alguna regla que lo incluye se cumple",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "parts",
+              "when"
+            ],
+            "properties": {
+              "parts": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "$ref": "#/$defs/key"
+                }
+              },
+              "when": {
+                "$ref": "#/$defs/expr"
+              }
+            }
+          }
+        },
+        "zones": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "text",
+              "x3d",
+              "x2d",
+              "width"
+            ],
+            "properties": {
+              "text": {
+                "$ref": "#/$defs/text"
+              },
+              "x3d": {
+                "type": "number"
+              },
+              "x2d": {
+                "type": "number"
+              },
+              "width": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          }
+        },
+        "slot": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 4,
+          "maxItems": 4,
+          "description": "Ranura de aislamiento en 2D: x0, z0, x1, z1"
+        }
+      }
+    }
+  }
+}

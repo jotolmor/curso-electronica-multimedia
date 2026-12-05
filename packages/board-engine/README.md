@@ -62,4 +62,7 @@ Las funciones reciben el estado `S`: `S.f` es la avería activa (`''` si no hay)
 | `faults.js` | Ficha de avería y parte de reparación |
 | `controls.js`, `steps.js`, `tooltip.js`, `sound.js` | Mover la placa, recorrido, etiqueta emergente y pitido |
 
-Además de `createLab`, se pueden importar `@curso/board-engine/controls` y `@curso/board-engine/parts3d`. Los usa la placa 3D del ejercicio de inspección (`apps/web/src/sims/inspeccion.js`), que no es un laboratorio.
+Además de `createLab`, se pueden importar:
+
+- `@curso/board-engine/controls` y `@curso/board-engine/parts3d`. Los usa la placa 3D del ejercicio de inspección (`apps/web/src/sims/inspeccion.js`), que no es un laboratorio.
+- `@curso/board-engine/expr` (lenguaje de expresiones) y `@curso/board-engine/shapes` (biblioteca de formas 3D), para el formato JSON de las placas de la fase 2. Ver `packages/board-schema/README.md`.

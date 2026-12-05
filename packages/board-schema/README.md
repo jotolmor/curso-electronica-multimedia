@@ -1,0 +1,56 @@
+# Esquema de las placas
+
+Formato JSON de una placa del curso y su validador. Un documento describe la placa entera sin código: el comportamiento se escribe con expresiones del lenguaje de las placas, que el motor interpreta.
+
+```js
+import { validate } from '@curso/board-schema';
+
+const { ok, errors } = validate(documento); // errors: [{ path: 'parts/3/shape/0', message: '...' }]
+```
+
+- `board.schema.json`: el esquema (JSON Schema 2020-12). Cada campo lleva su descripción.
+- `validate(doc)` comprueba el esquema y además lo que el esquema no puede: que las referencias entre campos existen (componentes, averías, condiciones, interruptores, materiales), que cada expresión y plantilla se entiende y solo usa nombres definidos, que ninguna variable o condición depende de sí misma y que las formas de biblioteca reciben parámetros válidos.
+- `test/minima.json` es la placa válida más pequeña: sirve de ejemplo de casi todos los campos.
+
+## Textos
+
+Todo texto es `{ "es": "...", "en": "..." }`. El español es obligatorio; mientras falte el inglés se muestra el español.
+
+## Expresiones
+
+Las define `packages/board-engine/src/expr.js`:
+
+- Valores: números, `'cadenas'`, `true`, `false` y listas tras `in`: `f in ['f1', 'f7']`.
+- Operadores: `?:`, `||`, `&&`, `==`, `!=`, `<`, `<=`, `>`, `>=`, `in`, `+` (también une textos), `-`, `*`, `/`, `%`, `!`.
+- Funciones: `min`, `max`, `round`, `floor`, `abs`, `fixed(x, decimales)` y `comma(texto)`, que cambia el punto por coma.
+- Nada más: ni propiedades, ni llamadas arbitrarias, ni asignaciones. No se usa `eval`.
+
+Nombres disponibles:
+
+| Nombre | Qué es |
+|---|---|
+| `f` | Avería activa, `''` sin avería |
+| `time` | Segundos de animación |
+| `v` | Tensión del condensador principal (solo con `bulk`) |
+| las claves de `state` | Interruptores de la placa |
+| las claves de `faultVars` | Lo que cambia cada avería (campo `set`); sin avería, su valor de `faultVars` |
+| las claves de `vars` y `conditions` | Valores y condiciones con nombre, calculados al usarlos |
+
+Las **plantillas** son textos con expresiones entre llaves: `"{round(v)} V"`. Son plantillas las lecturas (`screen` y `text`) y los valores de `status`.
+
+## Lecturas
+
+`readings.dc`, `readings.ac` y `readings.across.dc` / `.ac` son listas de reglas `{ parts, when, show }`: vale la primera cuyo `parts` incluye el componente (sin `parts`, todos) y cuyo `when` se cumple (sin `when`, siempre). `show` es la pantalla del multímetro (`"5.00 V"`) o `{ screen, text }` con la explicación.
+
+`in` y `out` son las lecturas sin tensión, con el componente en la placa y extraído: `{ "": { componente: lectura }, avería: { ... } }`. Una avería solo indica lo que cambia respecto a la placa sana (`""`).
+
+## Formas 3D
+
+`shape` es una lista de piezas:
+
+- Básicas: `{ "type": "box" | "cyl" | "cylinder" | "torus" | "sphere", "args": [...], "mat": ..., "at": [x, y, z], "rot": [...], "scale": [...], "flat": true }`. `cyl` es un cilindro de 24 lados con radio y alto; `cylinder`, `torus` y `sphere` reciben los argumentos de su geometría de three.js.
+- De biblioteca: `{ "use": "resistor" | "led" | "block", "params": { ... } }`. Están en `packages/board-engine/src/shapes.js`; una forma entra ahí solo si la usa más de una placa.
+- Material: `"metal"`, `"black"`, un color `"#rrggbb"` u `{ "color", "metalness", "roughness", "opacity", "emissive", "emissiveIntensity", "id" }`. `{ "ref": id }` reutiliza un material definido antes.
+- Una pieza con `id` se puede mostrar u ocultar desde `effects`; con `visibleWhen`, solo se ve cuando se cumple la expresión.
+
+`effects` anima la placa: `{ "target": id, "prop": "emissiveIntensity" | "opacity" | "color" | "visible", "value": expresión }`.

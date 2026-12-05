@@ -7,7 +7,9 @@
   "exports": {
     ".": "./src/index.js",
     "./controls": "./src/controls.js",
-    "./parts3d": "./src/parts3d.js"
+    "./parts3d": "./src/parts3d.js",
+    "./expr": "./src/expr.js",
+    "./shapes": "./src/shapes.js"
   },
   "dependencies": {
     "three": "0.128.0"

@@ -1,0 +1,16 @@
+{
+  "name": "@curso/board-schema",
+  "license": "MIT",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js",
+    "./board.schema.json": "./board.schema.json"
+  },
+  "dependencies": {
+    "@curso/board-engine": "*",
+    "ajv": "^8.20.0",
+    "ajv-i18n": "^4.2.0"
+  }
+}
