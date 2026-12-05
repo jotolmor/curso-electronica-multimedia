@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { ROOT, launch } from './lib/browser.mjs';
-import { PUBLIC_BOARDS, compare, privateBoards, record, stringify } from './lib/readings.mjs';
+import { PRIVATE_ORIGINAL, PUBLIC_BOARDS, compare, privateBoards, record, stringify } from './lib/readings.mjs';
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
@@ -16,7 +16,7 @@ const { values, positionals } = parseArgs({
 });
 const boards = [...PUBLIC_BOARDS, ...privateBoards()].filter(b => !positionals.length || positionals.includes(b.nombre));
 if (!boards.length) throw new Error('Ninguna placa con ese nombre.');
-const source = values.comparar ?? path.join(ROOT, 'private-boards/original/index.html');
+const source = values.comparar ?? PRIVATE_ORIGINAL;
 if (!fs.existsSync(source)) throw new Error('No existe ' + source);
 
 const browser = await launch();

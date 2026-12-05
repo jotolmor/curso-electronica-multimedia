@@ -5,10 +5,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, launch } from '../../../tools/lib/browser.mjs';
-import { PUBLIC_BOARDS } from '../../../tools/lib/readings.mjs';
+import { PRIVATE_ORIGINAL, PRIVATE_SITE, PUBLIC_BOARDS, privateBoards } from '../../../tools/lib/readings.mjs';
 import { changedPixels, compareShots, shootLab, visibleText } from '../../../tools/lib/visual.mjs';
 
-const OUT = path.join(ROOT, 'capturas/diferencias');
+const outDir = board => path.join(ROOT, board.privada ? 'private-boards' : '', 'capturas/diferencias');
 // La fuente conmutada tenía código propio. Con el motor común su HTML usa otros atributos, y en 3D cambian unas
 // centésimas la barrera de aislamiento y la altura de las esferas de corriente: menos del 0,3 % de los píxeles.
 const MIGRATED = { conmutada: 0.3 };
@@ -16,11 +16,11 @@ let browser;
 before(async () => { browser = await launch(); });
 after(() => browser?.close());
 
-for (const board of PUBLIC_BOARDS) {
+for (const board of [...PUBLIC_BOARDS, ...privateBoards()]) {
   test(`aspecto de la placa ${board.nombre}`, async () => {
     const [a, b] = await Promise.all([
-      shootLab(browser, path.join(ROOT, 'curso/index.html'), board),
-      shootLab(browser, path.join(ROOT, 'apps/web/dist'), board),
+      shootLab(browser, board.privada ? PRIVATE_ORIGINAL : path.join(ROOT, 'curso/index.html'), board),
+      shootLab(browser, board.privada ? PRIVATE_SITE : path.join(ROOT, 'apps/web/dist'), board),
     ]);
     assert.ok(Object.keys(a).length > 100);
     // La prueba no valdría nada si el 3D saliera en blanco
@@ -34,6 +34,7 @@ for (const board of PUBLIC_BOARDS) {
       diffs = diffs.filter((_, i) => real[i]);
     }
     for (const d of diffs.filter(d => d.part === '3D' || d.part === '2D').slice(0, 10)) {
+      const OUT = outDir(board);
       fs.mkdirSync(OUT, { recursive: true });
       for (const k of ['antes', 'ahora']) {
         if (d[k]) fs.writeFileSync(path.join(OUT, `${board.nombre} ${d.name} ${d.part} ${k}.png`.replace(/[^\p{L}\d. ,-]/gu, '_')), Buffer.from(d[k].split(',')[1], 'base64'));

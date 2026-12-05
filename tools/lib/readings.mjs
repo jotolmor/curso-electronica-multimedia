@@ -12,6 +12,10 @@ export const PUBLIC_BOARDS = [
   { nombre: 'transistor', seccion: 'placa3d', raiz: '#labTr' },
 ].map(b => ({ ...b, fixture: path.join(ROOT, 'packages/board-engine/test/fixtures', b.nombre + '.json') }));
 
+// Sitio con las placas privadas, de «npm run build:privado», y página original completa
+export const PRIVATE_SITE = path.join(ROOT, 'private-boards/sitio');
+export const PRIVATE_ORIGINAL = path.join(ROOT, 'private-boards/original/index.html');
+
 // Cada placa privada describe cómo grabarla en private-boards/<placa>/grabacion.json
 export function privateBoards() {
   const base = path.join(ROOT, 'private-boards');

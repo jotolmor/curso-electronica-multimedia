@@ -31,5 +31,7 @@ export const SIMS = {
 // Simuladores con three.js, que se descargan al abrir su lección. boxes: los elementos donde se montan
 export const LABS = {
   seguridad: { boxes: ['labCon'], load: () => import('./laboratorio-conmutada.js') },
+  // Con boxes vacío no hay placas reales en esta copia
+  modelos: { boxes: [...document.querySelectorAll('#modelos .sim')].map(s => s.id), load: () => import('./placas-privadas.js') },
   placa3d: { boxes: ['b3d', 'labLin', 'labTr'], load: () => import('./laboratorios-placas.js') },
 };

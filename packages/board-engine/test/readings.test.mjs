@@ -6,22 +6,21 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, launch } from '../../../tools/lib/browser.mjs';
-import { PUBLIC_BOARDS, compare, record } from '../../../tools/lib/readings.mjs';
+import { PRIVATE_SITE, PUBLIC_BOARDS, compare, privateBoards, record } from '../../../tools/lib/readings.mjs';
 
 const DIST = path.join(ROOT, 'apps/web/dist');
 let browser;
 before(async () => { browser = await launch(); });
 after(() => browser?.close());
 
-for (const board of PUBLIC_BOARDS) {
+// Las placas privadas solo están en el equipo del autor
+for (const board of [...PUBLIC_BOARDS, ...privateBoards()]) {
   test(`lecturas de la placa ${board.nombre}`, async () => {
     const expected = JSON.parse(fs.readFileSync(board.fixture, 'utf8'));
-    const { total, diffs } = compare(expected, await record(browser, DIST, board));
+    const { total, diffs } = compare(expected, await record(browser, board.privada ? PRIVATE_SITE : DIST, board));
     assert.equal(diffs.length, 0, `${diffs.length} diferencias de ${total}:\n${diffs.slice(0, 5).join('\n')}`);
   });
 }
-
-test('lecturas de las placas privadas', { skip: 'el sitio aún no carga placas privadas (fase 1, paso 6)' }, () => {});
 
 test('la comparación detecta un cambio, una falta y un añadido', () => {
   const base = {

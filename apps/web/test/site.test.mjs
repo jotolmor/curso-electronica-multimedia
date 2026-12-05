@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, launch, openCourse, openLesson } from '../../../tools/lib/browser.mjs';
+import { PRIVATE_SITE, privateBoards } from '../../../tools/lib/readings.mjs';
 
 const DIST = path.join(ROOT, 'apps/web/dist');
 const SHOTS = path.join(ROOT, 'capturas');
@@ -35,19 +36,47 @@ async function useEverything(id) {
   return bad;
 }
 
-test('todas las lecciones y sus controles', async () => {
-  const { page, errors, close } = await openCourse(browser, DIST);
-  const ids = await page.$$eval('section.mod', a => a.map(s => s.id));
-  assert.equal(ids.length, 19);
-  fs.mkdirSync(SHOTS, { recursive: true });
+async function checkLessons(site, shots, choose = ids => ids) {
+  const { page, errors, close } = await openCourse(browser, site);
+  const ids = choose(await page.$$eval('section.mod', a => a.map(s => s.id)));
+  fs.mkdirSync(shots, { recursive: true });
   for (const id of ids) {
     await openLesson(page, id);
     assert.deepEqual(await page.evaluate(useEverything, id), [], 'valores rotos en ' + id);
     assert.deepEqual(errors, [], 'errores en ' + id);
     const sims = await page.$$(`#${id} .sim:has(canvas)`);
-    for (const [n, sim] of sims.entries()) await sim.screenshot({ path: path.join(SHOTS, `${id}-${n + 1}.png`) });
+    for (const [n, sim] of sims.entries()) await sim.screenshot({ path: path.join(shots, `${id}-${n + 1}.png`) });
   }
   await close();
+  return ids.length;
+}
+
+test('todas las lecciones y sus controles', async () => {
+  assert.equal(await checkLessons(DIST, SHOTS), 19);
+});
+
+const PRIVATE = path.join(ROOT, 'private-boards');
+const skip = !privateBoards().length && 'sin placas privadas en esta copia';
+
+test('la práctica 18 con las placas privadas', { skip }, async () => {
+  for (const { seccion, raiz } of privateBoards()) {
+    assert.equal(await checkLessons(PRIVATE_SITE, path.join(PRIVATE, 'capturas'), () => [seccion]), 1);
+    const { page, close } = await openCourse(browser, PRIVATE_SITE);
+    await openLesson(page, seccion);
+    assert.equal(await page.locator(raiz + ' canvas').count(), 2);
+    await close();
+  }
+});
+
+test('el sitio que se publica no lleva las placas privadas', { skip }, () => {
+  const terms = fs.readFileSync(path.join(PRIVATE, 'check-terms.txt'), 'utf8').split('\n').map(t => t.trim()).filter(t => t && !t.startsWith('#'));
+  const count = dir => {
+    const text = fs.readdirSync(dir, { recursive: true, withFileTypes: true }).filter(f => f.isFile())
+      .map(f => fs.readFileSync(path.join(f.parentPath, f.name), 'utf8')).join('\n');
+    return terms.filter(t => text.includes(t)).length;
+  };
+  assert.ok(count(PRIVATE_SITE) > 10, 'los términos se buscan bien');
+  assert.equal(count(DIST), 0);
 });
 
 test('el progreso se guarda en el navegador con la clave de siempre', async () => {

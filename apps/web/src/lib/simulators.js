@@ -34,7 +34,7 @@ export function showSimulators(id) {
   if (started.has(id)) return;
   const ticks = (SIMS[id] || []).map(start => start()).filter(Boolean);
   started.set(id, ticks);
-  if (LABS[id]) startLabs(id, ticks);
+  if (LABS[id]?.boxes.length) startLabs(id, ticks);
 }
 
 export function animate() {

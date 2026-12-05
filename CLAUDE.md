@@ -13,16 +13,17 @@ Curso interactivo de electrónica y reparación, de básico a avanzado, con labo
 
 ## Estado actual
 
-- Fase 1, pasos 0 a 5 hechos. Siguiente: paso 6 de `docs/FASE-1.md` (placas privadas en el sitio).
+- Fase 1, pasos 0 a 6 hechos. Siguiente: paso 7 de `docs/FASE-1.md` (GitHub).
 - `packages/board-engine/`: motor de laboratorios, `createLab(root, placa)`. API, formato de las placas y módulos en su `README.md`. Las placas públicas están en `apps/web/src/boards/`.
 - `apps/web/`: sitio Vite. `npm run dev` lo abre y `npm run build` lo construye.
   - `src/lessons/es/NN-id.html`: una lección por archivo. `vite.config.js` las inserta en `index.html` por orden de número. Al añadir una hay que enlazarla también en el índice (`nav`) de `index.html`. Los cuestionarios están en `cuestionarios.js`, en la misma carpeta.
   - `src/sims/`: un módulo por simulador. `index.js` dice a qué lección pertenece cada uno; arrancan la primera vez que se abre su lección. Los que usan three.js (`LABS`) se descargan entonces, y la sección lleva `aria-busy` mientras tanto.
   - `src/lib/`: navegación, progreso (`localStorage`, clave `curso-elec`), cuestionarios y arranque de los simuladores.
-- `npm test` (unos 5 minutos) construye el sitio, lo recorre en un navegador, compara las lecciones y los simuladores, el aspecto de las placas píxel a píxel con `curso/index.html` y todas sus lecturas con las grabadas en `packages/board-engine/test/fixtures/`. No regrabes esas lecturas para que una prueba pase: son la referencia de toda la fase.
+- `npm test` (unos 5 minutos; 13 si hay placas privadas) construye el sitio, lo recorre en un navegador, compara las lecciones y los simuladores, el aspecto de las placas píxel a píxel con `curso/index.html` y todas sus lecturas con las grabadas en `packages/board-engine/test/fixtures/`. No regrabes esas lecturas para que una prueba pase: son la referencia de toda la fase.
 - `tools/record-readings.mjs` graba o compara lecturas manejando la página desde fuera (reloj simulado, WebGL simulado). Si cambian los textos de los botones o el dibujo del multímetro 2D, hay que adaptarlo.
-- Si cambia el motor, comprobar también la placa privada: `node private-boards/original/probar-motor.mjs`, `node private-boards/original/comparar-aspecto.mjs` y `node tools/record-readings.mjs --comparar private-boards/motor-nuevo samsung-bn44-00604` (9 minutos).
-- `private-boards/` (fuera de git, solo en el equipo del autor): `original/index.html` es la referencia completa con las cuatro placas. De ella sale la versión pública.
+- `private-boards/` (fuera de git, solo en el equipo del autor): `original/index.html` es la referencia completa con las cuatro placas. De ella sale la versión pública. Cada placa real tiene su carpeta con `placa.js`, `practica.html` (texto de la práctica 18), `grabacion.json` (dónde se monta) y `fixtures/lecturas.json`.
+- `npm run dev` incluye las placas privadas si existen. `npm run build` nunca las incluye: `apps/web/dist` es lo que se publica. `npm run build:privado` deja en `private-boards/sitio` el sitio con ellas; no se publica.
+- Con placas privadas en el equipo, `npm test` también comprueba sus lecturas, su aspecto y que `dist` no las lleve.
 - `curso/index.html`: versión pública, sin la placa Samsung, en una sola página (unos 200 KB). Se abre directamente en el navegador. Carga three.js r128 y OrbitControls desde CDN.
 - Publicado también como artefacto de Claude: https://claude.ai/artifact/3tivCqL8Yo9NkFizpX8nC2
 - Plan de arquitectura (documento de Claude): https://claude.ai/artifact/JbP7UzVfG5opXJofdw7HL7
