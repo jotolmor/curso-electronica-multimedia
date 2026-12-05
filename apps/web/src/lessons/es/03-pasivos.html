@@ -1,0 +1,36 @@
+<section class="mod" id="pasivos">
+<div class="eyebrow">Lección 03 · Básico</div>
+<h2>Componentes pasivos</h2>
+<h3>Resistencias</h3>
+<p>Limitan corriente, fijan tensiones y polarizan otros componentes. Su valor se marca con bandas de color, o con un código de tres o cuatro cifras en montaje superficial: <span class="v">472</span> significa 47 seguido de dos ceros, es decir 4,7 kΩ.</p>
+<div class="sim"><h4>Simulador: código de colores de 4 bandas</h4>
+<div class="row"><label for="c1">1ª cifra<select id="c1"></select></label><label for="c2">2ª cifra<select id="c2"></select></label>
+<label for="c3">Multiplicador<select id="c3"></select></label><label for="c4">Tolerancia<select id="c4"><option value="5">Oro ±5 %</option><option value="10">Plata ±10 %</option><option value="1">Marrón ±1 %</option></select></label></div>
+<div class="res" id="resBands"></div><div class="out" id="cOut"></div></div>
+<h3>Divisor de tensión</h3>
+<svg class="dg" viewBox="0 0 360 200" width="360" role="img" aria-label="Esquema de un divisor de tensión con R1 y R2">
+<path class="w" d="M60 30H180V50M180 90V110M180 150V170H60M180 100H280"/>
+<rect class="b" x="165" y="50" width="30" height="40"/><rect class="b" x="165" y="110" width="30" height="40"/>
+<text x="20" y="35">Vin</text><text x="20" y="175">GND</text><text x="205" y="75">R1</text><text x="205" y="135">R2</text><text x="290" y="105">Vout</text></svg>
+<div class="formula">Vout = Vin · R2 / (R1 + R2)</div>
+<div class="sim"><h4>Simulador: divisor de tensión</h4>
+<div class="row"><label for="dV">Vin (V)<input type="number" id="dV" value="5" step="0.1"></label><label for="dR1">R1 (Ω)<input type="number" id="dR1" value="10000" min="1"></label><label for="dR2">R2 (Ω)<input type="number" id="dR2" value="10000" min="1"></label></div>
+<div class="out" id="dOut"></div></div>
+<p>El divisor solo mantiene su tensión si la carga consume mucho menos que la corriente que circula por R1 y R2.</p>
+<h3>Condensadores</h3>
+<p>Almacenan carga. Bloquean la continua y dejan pasar la alterna, más cuanto mayor es la frecuencia. Tipos habituales:</p>
+<ul>
+<li><b>Cerámicos</b> (pF a µF): desacoplo junto a cada integrado, normalmente 100 nF.</li>
+<li><b>Electrolíticos</b> (µF a mF): filtrado en fuentes. Tienen polaridad y envejecen con el calor. Son la causa más frecuente de avería.</li>
+<li><b>Película</b>: filtros, audio y supresión en red (tipos X2 e Y, que no se sustituyen por otros).</li>
+</ul>
+<p>El código <span class="v">104</span> significa 10 seguido de cuatro ceros en picofaradios: 100 nF.</p>
+<h3>Circuito RC</h3>
+<div class="formula">τ = R · C &nbsp;&nbsp;&nbsp; fc = 1 / (2π · R · C)</div>
+<p>Tras un tiempo τ el condensador alcanza el 63 % de la tensión aplicada. Tras 5τ se considera cargado.</p>
+<div class="sim"><h4>Simulador: carga de un condensador</h4>
+<div class="row"><label for="rcR">R (Ω)<input type="number" id="rcR" value="10000" min="1"></label><label for="rcC">C (µF)<input type="number" id="rcC" value="100" min="0.000001" step="any"></label></div>
+<div class="out" id="rcOut"></div><canvas id="rcCv" width="640" height="220" aria-label="Curva de carga del condensador"></canvas></div>
+<h3>Bobinas y transformadores</h3>
+<p>La bobina almacena energía en un campo magnético y se opone a los cambios de corriente. Es la pieza central de los convertidores conmutados. El transformador traslada energía entre devanados y cambia la tensión según la relación de espiras, además de aislar.</p>
+</section>

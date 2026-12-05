@@ -1,0 +1,37 @@
+<section class="mod" id="micro">
+<div class="eyebrow">Lección 10 · Intermedio</div>
+<h2>Microcontroladores</h2>
+<p>Un microcontrolador reúne procesador, memoria y periféricos en un chip. Para aprender, las placas Arduino (ATmega328P, 5 V) y ESP32 (3,3 V, con wifi y Bluetooth) son las más documentadas.</p>
+<h3>Periféricos esenciales</h3>
+<ul>
+<li><b>GPIO:</b> entradas y salidas digitales. Cada patilla entrega pocos miliamperios. Para cargas mayores usa un transistor.</li>
+<li><b>ADC:</b> convierte una tensión en un número. Con 10 bits y referencia de 5 V, cada paso vale 5 / 1024 ≈ 4,9 mV.</li>
+<li><b>PWM:</b> una onda cuadrada de ciclo variable regula brillo de ledes y velocidad de motores.</li>
+<li><b>Temporizadores e interrupciones:</b> responden a eventos sin bloquear el programa.</li>
+</ul>
+<h3>Primer programa: parpadeo sin bloqueo</h3>
+<pre>const int LED = 13;
+unsigned long anterior = 0;
+bool estado = false;
+
+void setup() { pinMode(LED, OUTPUT); }
+
+void loop() {
+  if (millis() - anterior >= 500) {
+    anterior = millis();
+    estado = !estado;
+    digitalWrite(LED, estado);
+  }
+}</pre>
+<h3>Leer un sensor analógico</h3>
+<pre>void setup() { Serial.begin(9600); }
+
+void loop() {
+  int lectura = analogRead(A0);
+  float voltios = lectura * 5.0 / 1024.0;
+  Serial.println(voltios);
+  delay(200);
+}</pre>
+<h3>Microcontroladores en reparación</h3>
+<p>Cuando una placa con microcontrolador no responde, comprueba en este orden: alimentación en sus patillas, señal de reset en su nivel inactivo, oscilación del cristal y actividad en los buses. Si todo es correcto, la causa puede ser el firmware o la memoria.</p>
+</section>

@@ -62,4 +62,4 @@ Las funciones reciben el estado `S`: `S.f` es la avería activa (`''` si no hay)
 | `faults.js` | Ficha de avería y parte de reparación |
 | `controls.js`, `steps.js`, `tooltip.js`, `sound.js` | Mover la placa, recorrido, etiqueta emergente y pitido |
 
-`@curso/board-engine/internal/*` da acceso a estos módulos. Solo lo usa la placa 3D sencilla de la práctica de placas (`T3` en `apps/web/src/legacy.js`).
+Además de `createLab`, se pueden importar `@curso/board-engine/controls` y `@curso/board-engine/parts3d`. Los usa la placa 3D del ejercicio de inspección (`apps/web/src/sims/inspeccion.js`), que no es un laboratorio.

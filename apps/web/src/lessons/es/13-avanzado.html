@@ -1,0 +1,32 @@
+<section class="mod" id="avanzado">
+<div class="eyebrow">Lección 13 · Avanzado</div>
+<h2>Técnicas avanzadas</h2>
+<h3>Leer una hoja de datos</h3>
+<ul>
+<li><b>Valores máximos absolutos:</b> límites que no deben alcanzarse nunca.</li>
+<li><b>Condiciones recomendadas:</b> el margen dentro del cual se garantizan las características.</li>
+<li><b>Circuito de aplicación típico:</b> el mejor punto de partida para entender una placa desconocida.</li>
+<li><b>Asignación de patillas:</b> imprescindible para saber qué medir en cada una.</li>
+</ul>
+<h3>Reparar sin esquema</h3>
+<p>Identifica los integrados por su marcado y busca sus hojas de datos. Localiza las bobinas: cada una señala un convertidor conmutado y su raíl. Dibuja el diagrama de bloques de alimentación y mide cada raíl. Para marcados SMD de dos o tres caracteres existen bases de datos de códigos que permiten identificarlos.</p>
+<h3>Trabajo con SMD y BGA</h3>
+<ul>
+<li>Microscopio estéreo o digital para paso fino.</li>
+<li>Precalentador inferior para placas con mucha masa de cobre.</li>
+<li>BGA: perfil de temperatura controlado, flux adecuado y, si hay que reutilizar el chip, reposición de bolas con plantilla.</li>
+</ul>
+<h3>Diseño de placas</h3>
+<ul>
+<li>Plano de masa continuo y condensador de desacoplo de 100 nF pegado a cada patilla de alimentación.</li>
+<li>Lazos de corriente conmutada lo más pequeños posible para reducir interferencias.</li>
+<li>Anchura de pista según corriente y distancias de aislamiento según tensión.</li>
+<li>KiCad es gratuito y suficiente para trabajo profesional.</li>
+</ul>
+<h3>Integridad de señal y compatibilidad electromagnética</h3>
+<p>A frecuencias altas las pistas se comportan como líneas de transmisión. Aparecen reflexiones si la impedancia no está adaptada y cada lazo actúa como antena. Ferritas, filtros en modo común y blindajes controlan las emisiones.</p>
+<h3>Firmware y memorias</h3>
+<p>Un programador económico de memorias SPI y una pinza de ocho contactos permiten leer y regrabar la memoria flash de televisores, routers y placas base cuando el firmware se corrompe. Guarda siempre una copia de la lectura original antes de escribir.</p>
+<h3>Electrónica de potencia</h3>
+<p>Corrección del factor de potencia, topologías de medio puente y resonantes LLC, control de motores e inversores. Aquí la gestión térmica, los circuitos de excitación de puerta y el aislamiento son tan importantes como el esquema.</p>
+</section>

@@ -1,7 +1,7 @@
 // Fotografía un laboratorio en una serie de situaciones: lo que dibujan la vista 3D y la 2D, y el HTML que las rodea.
 // Con el reloj parado a mano, dos versiones iguales del motor dan exactamente las mismas imágenes.
 import { createHash } from 'node:crypto';
-import { TALL, openCourse } from './browser.mjs';
+import { TALL, openCourse, openLesson } from './browser.mjs';
 
 function control() {
   const C = (window.__reloj = { t: 1000, raf: [] });
@@ -92,8 +92,7 @@ export async function shootLab(browser, target, { seccion, raiz }) {
   const { page, errors, close } = await openCourse(browser, target, { initScript: control, viewport: TALL });
   try {
     page.setDefaultTimeout(0);
-    await page.evaluate(h => { location.hash = h; }, seccion);
-    await page.waitForFunction(id => document.getElementById(id).classList.contains('show'), seccion, { polling: 50 });
+    await openLesson(page, seccion);
     const shots = await page.evaluate(shoot, raiz);
     if (errors.length) throw new Error('Errores en la página:\n' + errors.join('\n'));
     return shots;

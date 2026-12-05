@@ -1,0 +1,24 @@
+<section class="mod" id="averias">
+<div class="eyebrow">Lección 12 · Reparación</div>
+<h2>Averías típicas</h2>
+<div class="tw"><table><tr><th>Síntoma</th><th>Causa probable</th><th>Comprobación</th><th>Solución</th></tr>
+<tr><td>No enciende, fusible fundido</td><td>MOSFET primario o puente rectificador en corto</td><td>Modo diodo sin alimentación</td><td>Sustituir junto con resistencia de sensado y, si procede, el controlador</td></tr>
+<tr><td>Enciende y se apaga, o parpadea</td><td>Electrolíticos del secundario con ESR alta</td><td>Medidor de ESR, rizado en osciloscopio</td><td>Cambiar por modelos de baja ESR y 105 °C</td></tr>
+<tr><td>Fuente intenta arrancar con un chasquido periódico</td><td>Corto en la salida o condensador de alimentación del controlador seco</td><td>Resistencia de salida a masa, tensión del controlador oscilando</td><td>Eliminar el corto o cambiar el condensador pequeño del primario</td></tr>
+<tr><td>Televisor con sonido y sin imagen</td><td>Fallo de retroiluminación LED</td><td>Linterna sobre la pantalla: si se ve imagen tenue, es la retroiluminación</td><td>Sustituir tiras LED o reparar el convertidor elevador</td></tr>
+<tr><td>Fallo intermitente al mover o al calentar</td><td>Soldadura fría o agrietada</td><td>Lupa, presión suave, aerosol de frío</td><td>Resoldar con flux</td></tr>
+<tr><td>Equipo mojado</td><td>Corrosión y cortos</td><td>Inspección con lupa bajo blindajes</td><td>Limpieza con isopropílico y cepillo, cambio de piezas corroídas</td></tr>
+<tr><td>Dispositivo no carga</td><td>Conector desgastado, integrado de carga o batería agotada</td><td>Medidor USB: consumo nulo o anómalo</td><td>Cambiar conector, integrado o batería</td></tr>
+<tr><td>Amplificador en protección</td><td>Transistores de salida en corto, tensión continua en la salida</td><td>Modo diodo en la etapa de salida</td><td>Sustituir transistores por parejas y revisar resistencias de emisor y excitadores</td></tr>
+<tr><td>Mando o teclado con teclas que no responden</td><td>Contactos de carbón sucios o gastados</td><td>Puentear el contacto en la placa</td><td>Limpieza o pintura conductora</td></tr>
+</table></div>
+<h3>Condensadores electrolíticos</h3>
+<p>Con el calor pierden electrolito, su ESR sube y su capacidad baja. Señales: tapa abombada, fugas marrones en la base, equipos que tardan en arrancar en frío. Al sustituir respeta capacidad, tensión igual o superior, temperatura de 105 °C, tipo de baja ESR y polaridad.</p>
+<h3>Después de reparar una fuente</h3>
+<ol>
+<li>Revisa todo lo que pudo dañar el fallo original: resistencia de sensado, diodo zener de puerta, controlador y optoacoplador.</li>
+<li>Primer arranque con bombilla incandescente de 40 a 60 W en serie. Un destello breve y luego apagada o tenue es correcto. Si queda encendida con fuerza, sigue habiendo un corto.</li>
+<li>Mide las salidas con carga y deja el equipo funcionando una hora.</li>
+</ol>
+<div class="warn"><b>Recuerda.</b> Un fusible fundido es la consecuencia de otra avería. Reponerlo sin buscar la causa provoca un segundo fallo, a veces violento.</div>
+</section>

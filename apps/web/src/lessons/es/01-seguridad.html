@@ -1,0 +1,43 @@
+<section class="mod" id="seguridad">
+<div class="eyebrow">Lección 01 · Básico</div>
+<h2>Seguridad</h2>
+<p>La corriente que atraviesa el cuerpo es lo que daña. Con la piel seca, tensiones por debajo de unos 50 V en alterna o 120 V en continua se consideran de bajo riesgo. La red de 230 V y el interior de una fuente conmutada pueden matar.</p>
+<div class="warn"><b>Regla principal.</b> Desenchufa antes de tocar. Con el equipo abierto y enchufado solo se mide, con una mano, y sabiendo dónde está cada punta.</div>
+<h3>Peligros que debes conocer</h3>
+<ul>
+<li><b>Condensador principal de las fuentes conmutadas.</b> Se carga a unos 325 V en continua y puede conservar la carga minutos después de desenchufar. Descárgalo con una resistencia de 2 a 10 kΩ y 5 W, y confirma con el multímetro que queda por debajo de 5 V.</li>
+<li><b>Zona primaria y zona secundaria.</b> La primaria está conectada a la red. En la placa suele verse una franja sin cobre que las separa, cruzada solo por el transformador y los optoacopladores.</li>
+<li><b>Masa del osciloscopio.</b> La pinza de masa está unida a la tierra del enchufe. Si la conectas a la zona primaria provocas un cortocircuito. Usa un transformador de aislamiento para el equipo en prueba o una sonda diferencial.</li>
+<li><b>Equipos que no debes abrir sin formación específica.</b> Hornos microondas (condensador de alta tensión de más de 2000 V), televisores de tubo e inversores solares.</li>
+<li><b>Baterías de litio.</b> No las perfores, no las cortocircuites y no las cargues si están hinchadas.</li>
+</ul>
+<h3>Laboratorio 3D: fuente conmutada y multímetro</h3>
+<p>Aquí puedes hacer sin riesgo lo que en el banco real exige máxima precaución. La placa es una fuente conmutada de 12 V. La zona roja es el primario, conectado a la red. La franja clara es la barrera de aislamiento, que solo cruzan el transformador y el optoacoplador.</p>
+<div class="sim"><h4>Fuente conmutada en funcionamiento</h4>
+<div id="labCon"></div></div>
+<p>En el 3D arrastra para girar, usa la rueda o pellizca para acercarte y arrastra con el botón derecho para desplazar la placa; el botón «Arrastre en 3D» cambia el botón izquierdo entre girar y mover. Las esferas muestran el recorrido de la energía: naranja en el primario, verde en el secundario y azul en la realimentación. La vista 2D reproduce una placa de una sola cara: las pistas de cobre van por debajo y los componentes por arriba. Por eso la cara de cobre se ve en espejo, igual que al dar la vuelta a una placa real, y los cruces de pistas se resuelven con puentes de hilo (J1 y J2). El selector de estado incluye una avería por cada uno de los quince componentes: actívalas una a una y observa dónde se detiene la corriente. Pasa el cursor sobre un componente para ver su designador, nombre y propiedades. Elige qué punta colocas y pulsa un componente. Con la negra en automático se apoya en la masa de la zona que midas. Si la colocas tú, puedes medir sobre un componente (las dos puntas en él) o entre dos puntos de la misma zona.</p>
+<h3>Ejercicios guiados</h3>
+<ol>
+<li><b>La carga que no se ve.</b> Enchufa, mide el condensador principal en V continua y desenchufa. Observa cuánto tarda en bajar de 50 V. Repite con la avería de la resistencia de arranque: como la fuente no conmuta, nada consume esa carga y el condensador sigue siendo peligroso mucho más tiempo.</li>
+<li><b>El error clásico.</b> Con la fuente enchufada, cambia a continuidad y toca un punto. El multímetro muestra error: medir resistencia con tensión presente destruye el instrumento y puede causar una descarga.</li>
+<li><b>Descarga y comprueba.</b> Desenchufa, pulsa «Descargar condensador», confirma con V continua que marca menos de 5 V y solo entonces mide en modo diodo.</li>
+<li><b>Alterna o continua.</b> Mide la entrada de red en V alterna y el condensador en V continua. Prueba al revés y fíjate en la lectura engañosa: un 0 V en el modo equivocado no significa que no haya tensión.</li>
+<li><b>Diagnostica cada avería.</b> Selecciona una avería y recorre la cadena: entrada, fusible, condensador principal, alimentación del control, salida. El fallo está entre el último punto correcto y el primero incorrecto.</li>
+<li><b>Medir fuera de placa.</b> En placa, los componentes en paralelo falsean la lectura. Con la fuente desenchufada y descargada, mide las resistencias de arranque R1-R2 y el diodo D1 en modo de continuidad. Después selecciónalos, pulsa «Extraer componente» y mide de nuevo: la lectura cambia. Repite con las averías de la resistencia de arranque y del diodo en corto para ver cómo la extracción confirma el diagnóstico.</li>
+<li><b>Masas separadas.</b> Coloca la punta roja en la salida y la negra en el condensador principal. El multímetro indica lectura flotante: entre primario y secundario no hay referencia común.</li>
+</ol>
+<div class="tw"><table><tr><th>Avería</th><th>Qué verás en la simulación</th><th>Riesgo para ti</th></tr>
+<tr><td>MOSFET en corto y fusible fundido</td><td>Fusible ennegrecido, sin tensión después del fusible, MOSFET a 0 V en modo diodo</td><td>Bajo con el fusible abierto. Si lo repones sin reparar, el fallo se repite con violencia</td></tr>
+<tr><td>Resistencia de arranque abierta</td><td>322 V en el condensador, 0 V en el control, sin conmutación</td><td>Alto: el condensador queda cargado durante minutos tras desenchufar</td></tr>
+<tr><td>Diodo del secundario en corto</td><td>Ráfagas breves de conmutación, salida a 0,1 V</td><td>El primario sigue con 322 V aunque la salida esté muerta</td></tr>
+<tr><td>Condensadores de salida agotados</td><td>Tapas abombadas, 11,4 V con rizado alto</td><td>Normal de trabajo en primario</td></tr>
+<tr><td>Optoacoplador abierto</td><td>La salida sube a 16 V y la protección corta, en ciclos</td><td>Sobretensión en la salida: desconecta la carga antes de probar</td></tr></table></div>
+<h3>Hábitos de trabajo</h3>
+<ul>
+<li>Mesa despejada, superficie aislante, gafas al soldar y al cortar patillas.</li>
+<li>Ventilación o extractor de humos. Lávate las manos después de soldar.</li>
+<li>Pulsera antiestática al manipular circuitos integrados, memorias y MOSFET.</li>
+<li>Primer encendido tras una reparación de fuente: con una bombilla incandescente en serie o con fuente limitada en corriente.</li>
+<li>Un diferencial de 30 mA en la toma del banco de trabajo.</li>
+</ul>
+</section>

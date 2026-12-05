@@ -58,3 +58,17 @@ export async function openCourse(browser, target, { initScript, viewport = { wid
   await page.goto(ORIGIN + '/', { waitUntil: 'load' });
   return { page, errors, close: () => context.close() };
 }
+
+// Abre una lección y espera a que se vea y sus simuladores hayan arrancado (la página original los arranca todos al
+// cargar). Pregunta desde aquí porque algunas herramientas paran los temporizadores de la página.
+export async function openLesson(page, id) {
+  await page.evaluate(h => { location.hash = h; }, id);
+  const ready = i => {
+    const s = document.getElementById(i);
+    return s.classList.contains('show') && s.getAttribute('aria-busy') !== 'true';
+  };
+  for (const end = Date.now() + 30000; !await page.evaluate(ready, id);) {
+    if (Date.now() > end) throw new Error('No se abre la lección ' + id);
+    await new Promise(r => setTimeout(r, 50));
+  }
+}

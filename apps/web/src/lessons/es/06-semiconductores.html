@@ -1,0 +1,26 @@
+<section class="mod" id="semiconductores">
+<div class="eyebrow">Lección 06 · Intermedio</div>
+<h2>Semiconductores</h2>
+<h3>Diodo</h3>
+<p>Conduce en un sentido, de ánodo a cátodo, con una caída de unos 0,7 V en silicio. Usos: rectificar alterna, proteger contra inversión de polaridad y absorber el pico de tensión al cortar la corriente de una bobina o relé.</p>
+<ul>
+<li><b>Schottky:</b> caída baja y conmutación rápida. Salidas de fuentes conmutadas.</li>
+<li><b>Zener:</b> mantiene una tensión fija en inversa. Referencias y protección.</li>
+<li><b>TVS:</b> absorbe sobretensiones. Cuando falla suele quedar en corto.</li>
+</ul>
+<h3>LED</h3>
+<div class="formula">R = (Valim − Vled) / Iled</div>
+<div class="sim"><h4>Simulador: resistencia para un LED</h4>
+<div class="row"><label for="lV">Alimentación (V)<input type="number" id="lV" value="5" step="0.1"></label><label for="lF">Caída del LED (V)<input type="number" id="lF" value="2" step="0.1"></label><label for="lI">Corriente (mA)<input type="number" id="lI" value="10" min="0.1" step="0.1"></label></div>
+<div class="out" id="lOut"></div></div>
+<h3>Transistor bipolar (BJT)</h3>
+<p>Una corriente pequeña en la base controla una corriente mayor entre colector y emisor: Ic = β · Ib. Como interruptor se lleva a saturación con una corriente de base de al menos Ic / 10. En modo diodo un NPN sano muestra unos 0,6 V de base a emisor y de base a colector, y circuito abierto entre colector y emisor.</p>
+<h3>MOSFET</h3>
+<p>Se controla por tensión en la puerta. Un MOSFET de canal N conduce entre drenador y fuente cuando Vgs supera el umbral. Los parámetros clave son la tensión máxima Vds, la resistencia en conducción Rds(on) y la carga de puerta. Es el interruptor de las fuentes conmutadas y de las etapas de potencia, y falla habitualmente en cortocircuito entre drenador y fuente.</p>
+<div class="tw"><table><tr><th>Componente</th><th>Prueba sin alimentación</th><th>Resultado de avería</th></tr>
+<tr><td>Diodo</td><td>Modo diodo en ambos sentidos</td><td>Cerca de 0 V en ambos: corto. Abierto en ambos: cortado</td></tr>
+<tr><td>BJT</td><td>Dos uniones desde la base</td><td>Colector a emisor con lectura baja: corto</td></tr>
+<tr><td>MOSFET</td><td>Drenador a fuente</td><td>Lectura cercana a 0 en ambos sentidos: corto</td></tr></table></div>
+<h3>Otros dispositivos</h3>
+<p>Optoacoplador (transmite una señal con aislamiento), triac y tiristor (control de alterna), regulador lineal (78xx, LM317, LDO) y referencia TL431, presente en casi todas las fuentes conmutadas.</p>
+</section>

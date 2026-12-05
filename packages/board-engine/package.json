@@ -5,7 +5,8 @@
   "type": "module",
   "exports": {
     ".": "./src/index.js",
-    "./internal/*": "./src/*.js"
+    "./controls": "./src/controls.js",
+    "./parts3d": "./src/parts3d.js"
   },
   "dependencies": {
     "three": "0.128.0"

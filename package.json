@@ -14,7 +14,7 @@
     "build": "npm run build -w apps/web",
     "preview": "npm run preview -w apps/web",
     "check-private": "node tools/check-private.mjs",
-    "test": "npm run check-private && npm run build && node --test tools/check-private.test.mjs apps/web/test/site.test.mjs apps/web/test/visual.test.mjs apps/web/test/lab.test.mjs packages/board-engine/test/readings.test.mjs"
+    "test": "npm run check-private && npm run build && node --test tools/check-private.test.mjs apps/web/test/site.test.mjs apps/web/test/lessons.test.mjs apps/web/test/visual.test.mjs apps/web/test/lab.test.mjs packages/board-engine/test/readings.test.mjs"
   },
   "devDependencies": {
     "playwright": "^1.65.2"

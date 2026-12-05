@@ -1,0 +1,21 @@
+<section class="mod" id="digital">
+<div class="eyebrow">Lección 08 · Intermedio</div>
+<h2>Electrónica digital</h2>
+<p>La información se representa con dos niveles: 0 y 1. Las familias actuales trabajan a 5 V, 3,3 V o 1,8 V. Conectar una salida de 5 V a una entrada de 3,3 V que no lo tolere daña el integrado.</p>
+<h3>Puertas lógicas</h3>
+<div class="sim"><h4>Simulador: puertas lógicas</h4>
+<div class="row"><label for="gT">Puerta<select id="gT"><option>AND</option><option>OR</option><option>NAND</option><option>NOR</option><option>XOR</option><option>NOT</option></select></label>
+<button type="button" class="ghost" id="gA">A = 0</button><button type="button" class="ghost" id="gB">B = 0</button></div>
+<div class="out" id="gOut"></div></div>
+<h3>Sistemas de numeración</h3>
+<div class="sim"><h4>Conversor decimal, binario y hexadecimal</h4>
+<div class="row"><label for="nD">Decimal (0 a 65535)<input type="number" id="nD" value="202" min="0" max="65535"></label></div><div class="out" id="nOut"></div></div>
+<h3>Lógica secuencial</h3>
+<p>Un biestable (flip-flop) guarda un bit y lo actualiza en el flanco de reloj. Con ellos se construyen registros, contadores y memorias. Todo sistema síncrono depende de un reloj limpio: comprobar el cristal u oscilador con el osciloscopio es uno de los primeros pasos al reparar una placa digital.</p>
+<h3>Buses de comunicación</h3>
+<div class="tw"><table><tr><th>Bus</th><th>Líneas</th><th>Uso típico</th></tr>
+<tr><td>UART</td><td>TX, RX</td><td>Consola de depuración, módulos GPS y Bluetooth</td></tr>
+<tr><td>I²C</td><td>SDA, SCL con resistencias a positivo</td><td>Sensores, memorias EEPROM, pantallas</td></tr>
+<tr><td>SPI</td><td>MOSI, MISO, SCK, CS</td><td>Memorias flash, pantallas, tarjetas SD</td></tr></table></div>
+<p>Un analizador lógico económico de 8 canales decodifica estos buses y es una gran ayuda para diagnosticar.</p>
+</section>

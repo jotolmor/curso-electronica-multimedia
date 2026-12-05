@@ -1,0 +1,28 @@
+<section class="mod" id="sim2d">
+<div class="eyebrow">Práctica 15 · Simulación 2D</div>
+<h2>Circuitos animados 2D</h2>
+<p>Tres circuitos que responden en tiempo real. Cambia los valores, provoca el fallo y observa qué ocurre antes de hacerlo con componentes reales.</p>
+<div class="sim"><h4>Circuito 1: flujo de corriente en un LED</h4>
+<p>Los puntos muestran el sentido convencional de la corriente y su velocidad es proporcional a la intensidad. El LED soporta 30 mA como máximo.</p>
+<div class="row"><label for="cfV">Batería: <span id="cfVt">5 V</span><input type="range" id="cfV" min="0" max="12" step="0.5" value="5"></label>
+<label for="cfR">Resistencia<select id="cfR"><option value="100">100 Ω</option><option value="220">220 Ω</option><option value="470" selected>470 Ω</option><option value="1000">1 kΩ</option></select></label>
+<button type="button" id="cfS">Abrir interruptor</button><button type="button" class="ghost" id="cfX">Reponer LED</button></div>
+<canvas id="cfCv" width="640" height="260" aria-label="Circuito animado con batería, interruptor, resistencia y LED"></canvas>
+<div class="out" id="cfOut"></div>
+<p><b>Ejercicio.</b> Con la resistencia de 220 Ω, ¿hasta qué tensión puedes subir sin destruir el LED? Calcúlalo primero y compruébalo después.</p></div>
+<div class="sim"><h4>Circuito 2: rectificador con filtro y averías</h4>
+<p>Entrada de 12 V eficaces a 50 Hz. La línea fina es la entrada y la gruesa la tensión sobre la carga.</p>
+<div class="row"><label for="rfT">Rectificador<select id="rfT"><option value="full">Puente (onda completa)</option><option value="half">Un diodo (media onda)</option></select></label>
+<label for="rfC">Condensador (µF)<input type="number" id="rfC" value="1000" min="0" step="100"></label>
+<label for="rfL">Carga (Ω)<input type="number" id="rfL" value="100" min="1"></label>
+<label for="rfF">Avería simulada<select id="rfF" class="wide"><option value="">Ninguna</option><option value="d">Un diodo del puente abierto</option><option value="c">Condensador seco</option></select></label></div>
+<canvas id="rfCv" width="640" height="260" aria-label="Formas de onda del rectificador"></canvas>
+<div class="out" id="rfOut"></div>
+<p><b>Ejercicio.</b> Activa cada avería y anota cómo cambian la tensión media y el rizado. Es exactamente lo que verás en el osciloscopio de una fuente averiada.</p></div>
+<div class="sim"><h4>Circuito 3: transistor NPN como interruptor</h4>
+<p>Alimentación de 5 V y ganancia β = 100. Sube la tensión de control y observa el paso de corte a saturación.</p>
+<div class="row"><label for="trV">Tensión de control: <span id="trVt">0 V</span><input type="range" id="trV" min="0" max="5" step="0.1" value="0"></label>
+<label for="trB">Rb (Ω)<input type="number" id="trB" value="10000" min="100"></label><label for="trC">Rc (Ω)<input type="number" id="trC" value="220" min="10"></label></div>
+<canvas id="trCv" width="640" height="90" aria-label="Barra de corriente de colector"></canvas>
+<div class="out" id="trOut"></div></div>
+</section>

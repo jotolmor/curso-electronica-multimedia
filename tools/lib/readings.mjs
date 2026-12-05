@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import { availableParallelism } from 'node:os';
 import path from 'node:path';
-import { ROOT, TALL, openCourse } from './browser.mjs';
+import { ROOT, TALL, openCourse, openLesson } from './browser.mjs';
 
 export const PUBLIC_BOARDS = [
   { nombre: 'conmutada', seccion: 'seguridad', raiz: '#seguridad .sim', condensador: true },
@@ -238,8 +238,7 @@ async function worker(browser, target, board, next) {
   const { page, errors, close } = await openCourse(browser, target, { initScript: control, viewport: TALL });
   try {
     page.setDefaultTimeout(0);
-    await page.evaluate(h => { location.hash = h; }, board.seccion);
-    await page.waitForFunction(id => document.getElementById(id).classList.contains('show'), board.seccion, { polling: 50 });
+    await openLesson(page, board.seccion);
     await page.evaluate(prepare, board);
     const header = await page.evaluate(() => window.__placa.header());
     const faults = await page.evaluate(() => window.__placa.faults);

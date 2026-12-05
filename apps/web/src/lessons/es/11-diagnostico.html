@@ -1,0 +1,25 @@
+<section class="mod" id="diagnostico">
+<div class="eyebrow">Lección 11 · Reparación</div>
+<h2>Método de diagnóstico</h2>
+<p>Reparar es aplicar un método. Cambiar piezas al azar cuesta dinero y puede añadir averías.</p>
+<ol>
+<li><b>Recoge información.</b> Qué síntoma hay, cuándo empezó, si hubo golpe, líquido o tormenta.</li>
+<li><b>Inspección visual y olfativa.</b> Condensadores hinchados, zonas ennegrecidas, soldaduras agrietadas, corrosión, componentes reventados.</li>
+<li><b>Medidas sin alimentación.</b> Fusible, cortos en raíles, semiconductores de potencia en modo diodo.</li>
+<li><b>Alimentación controlada.</b> Fuente con límite de corriente o bombilla en serie.</li>
+<li><b>Sigue las tensiones.</b> Desde la entrada hacia la carga. El fallo está entre el último punto correcto y el primero incorrecto.</li>
+<li><b>Sigue la señal.</b> Con el osciloscopio, etapa por etapa.</li>
+<li><b>Repara, prueba con carga y anota.</b> Busca siempre por qué falló la pieza antes de dar el trabajo por terminado.</li>
+</ol>
+<div class="tip">Divide el equipo en bloques y descarta la mitad con cada medida. Es la forma más rápida de acotar una avería.</div>
+<div class="sim"><h4>Asistente interactivo: el equipo no enciende</h4>
+<p id="dgQ" style="font-weight:600;margin:0 0 10px"></p>
+<div class="row"><button type="button" id="dgY">Sí</button><button type="button" id="dgN">No</button><button type="button" class="ghost" id="dgR">Volver a empezar</button></div></div>
+<h3>Localizar un cortocircuito en un raíl</h3>
+<ol>
+<li>Mide la resistencia del raíl a masa. Un valor de pocos ohmios o menos confirma el corto.</li>
+<li>Inyecta en el raíl una tensión igual o inferior a la nominal con la fuente de laboratorio limitada a 1 o 2 A.</li>
+<li>Busca el componente que se calienta con cámara térmica, o mojando la zona con alcohol isopropílico y observando dónde se evapora primero.</li>
+<li>Los culpables habituales son condensadores cerámicos, diodos TVS e integrados.</li>
+</ol>
+</section>

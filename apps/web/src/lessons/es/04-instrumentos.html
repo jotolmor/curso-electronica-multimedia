@@ -1,0 +1,29 @@
+<section class="mod" id="instrumentos">
+<div class="eyebrow">Lección 04 · Básico</div>
+<h2>Instrumentos de medida</h2>
+<h3>Multímetro</h3>
+<div class="tw"><table><tr><th>Medida</th><th>Cómo</th><th>Cuidado</th></tr>
+<tr><td>Tensión</td><td>En paralelo, con el circuito alimentado</td><td>Elige continua o alterna y un rango superior al esperado</td></tr>
+<tr><td>Corriente</td><td>En serie, abriendo el circuito</td><td>Cambia la punta roja al borne de amperios y devuélvela al terminar</td></tr>
+<tr><td>Resistencia y continuidad</td><td>Sin alimentación y con los condensadores descargados</td><td>En placa, los componentes en paralelo falsean la lectura</td></tr>
+<tr><td>Modo diodo</td><td>Muestra la caída directa: 0,5 a 0,7 V en silicio, 0,15 a 0,4 V en Schottky</td><td>Una lectura cercana a 0 en ambos sentidos indica cortocircuito</td></tr>
+</table></div>
+<div class="tip">El modo diodo es la medida más útil en reparación. Con el equipo apagado localiza diodos, transistores y raíles de alimentación en corto.</div>
+<h3>Osciloscopio</h3>
+<p>Dibuja la tensión en función del tiempo. Los tres ajustes básicos son voltios por división, tiempo por división y disparo. Usa la sonda en ×10 por defecto: carga menos el circuito y soporta más tensión.</p>
+<div class="sim"><h4>Simulador: pantalla de osciloscopio</h4>
+<div class="row"><label for="scW">Forma<select id="scW"><option value="sin">Senoidal</option><option value="sq">Cuadrada</option><option value="tri">Triangular</option></select></label>
+<label for="scF">Frecuencia (Hz)<input type="number" id="scF" value="1000" min="1"></label>
+<label for="scA">Amplitud pico (V)<input type="number" id="scA" value="2" min="0" step="0.1"></label>
+<label for="scV">V/div<select id="scV"><option>0.5</option><option selected>1</option><option>2</option><option>5</option></select></label>
+<label for="scT">Tiempo/div<select id="scT"><option value="0.0001">100 µs</option><option value="0.0002" selected>200 µs</option><option value="0.0005">500 µs</option><option value="0.001">1 ms</option><option value="0.005">5 ms</option></select></label></div>
+<canvas id="scCv" width="640" height="320" aria-label="Pantalla del osciloscopio simulado"></canvas>
+<div class="out" id="scOut"></div></div>
+<p>Ejercicio: cuenta las divisiones que ocupa un ciclo, multiplícalas por el tiempo por división y obtén el periodo. La frecuencia es su inversa.</p>
+<h3>Otros instrumentos</h3>
+<ul>
+<li><b>Fuente de laboratorio.</b> Su límite de corriente protege el equipo en prueba y sirve para localizar cortos.</li>
+<li><b>Medidor de ESR.</b> Detecta electrolíticos degradados sin desoldarlos.</li>
+<li><b>Cámara térmica.</b> Muestra el componente que se calienta en un cortocircuito.</li>
+</ul>
+</section>

@@ -1,0 +1,27 @@
+<section class="mod" id="fundamentos">
+<div class="eyebrow">Lección 02 · Básico</div>
+<h2>Fundamentos eléctricos</h2>
+<p>Tres magnitudes describen casi todo. La <b>tensión</b> (V, voltios) es la diferencia de energía entre dos puntos y empuja las cargas. La <b>corriente</b> (I, amperios) es la cantidad de carga que pasa por segundo. La <b>resistencia</b> (R, ohmios) es la oposición al paso de la corriente.</p>
+<h3>Ley de Ohm y potencia</h3>
+<div class="formula">V = I · R &nbsp;&nbsp;&nbsp; P = V · I = I² · R = V² / R</div>
+<p>La potencia (vatios) es la energía que un componente convierte en calor cada segundo. Una resistencia de 0,25 W que disipa 0,5 W se quema.</p>
+<div class="sim"><h4>Simulador: ley de Ohm</h4>
+<div class="row"><label for="oV">Tensión (V)<input type="number" id="oV" value="12" step="0.1"></label>
+<label for="oR">Resistencia (Ω)<input type="number" id="oR" value="470" min="0.01" step="1"></label></div>
+<div class="out" id="oOut"></div></div>
+<h3>Leyes de Kirchhoff</h3>
+<ul>
+<li><b>Corrientes.</b> La suma de corrientes que entran en un nudo es igual a la suma de las que salen.</li>
+<li><b>Tensiones.</b> La suma de tensiones a lo largo de un lazo cerrado es cero.</li>
+</ul>
+<h3>Serie y paralelo</h3>
+<div class="formula">Serie: R = R1 + R2 &nbsp;&nbsp;&nbsp; Paralelo: R = (R1 · R2) / (R1 + R2)</div>
+<p>En serie la corriente es la misma y las tensiones se reparten. En paralelo la tensión es la misma y las corrientes se reparten.</p>
+<h3>Continua y alterna</h3>
+<p>La corriente continua mantiene su polaridad (pilas, salidas de fuentes). La alterna la invierte periódicamente. La red europea es de 230 V eficaces a 50 Hz, y su valor de pico es 230 × √2 ≈ 325 V. Por eso el condensador de una fuente se carga a esa tensión.</p>
+<h3>Prefijos que usarás a diario</h3>
+<div class="tw"><table><tr><th>Prefijo</th><th>Factor</th><th>Ejemplo</th></tr>
+<tr><td>M (mega)</td><td class="v">10⁶</td><td>1 MΩ</td></tr><tr><td>k (kilo)</td><td class="v">10³</td><td>4,7 kΩ</td></tr>
+<tr><td>m (mili)</td><td class="v">10⁻³</td><td>20 mA</td></tr><tr><td>µ (micro)</td><td class="v">10⁻⁶</td><td>100 µF</td></tr>
+<tr><td>n (nano)</td><td class="v">10⁻⁹</td><td>100 nF</td></tr><tr><td>p (pico)</td><td class="v">10⁻¹²</td><td>22 pF</td></tr></table></div>
+</section>

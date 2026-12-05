@@ -1,0 +1,24 @@
+<section class="mod" id="analogica">
+<div class="eyebrow">Lección 07 · Intermedio</div>
+<h2>Electrónica analógica</h2>
+<h3>Amplificador operacional</h3>
+<p>Dos reglas resuelven la mayoría de circuitos con realimentación negativa: las entradas no absorben corriente, y la salida se ajusta para que ambas entradas queden a la misma tensión.</p>
+<div class="formula">Inversor: G = −Rf / Rin &nbsp;&nbsp;&nbsp; No inversor: G = 1 + Rf / Rin</div>
+<div class="sim"><h4>Simulador: ganancia de un operacional</h4>
+<div class="row"><label for="aM">Configuración<select id="aM"><option value="inv">Inversor</option><option value="non">No inversor</option></select></label><label for="aF">Rf (Ω)<input type="number" id="aF" value="100000" min="0"></label><label for="aI">Rin (Ω)<input type="number" id="aI" value="10000" min="1"></label><label for="aV">Vin (V)<input type="number" id="aV" value="0.1" step="0.01"></label></div>
+<div class="out" id="aOut"></div></div>
+<p>La salida real no puede superar las tensiones de alimentación. Si el cálculo da más, el operacional satura.</p>
+<h3>Otras configuraciones</h3>
+<ul>
+<li><b>Seguidor:</b> ganancia 1, aísla una fuente de señal débil de su carga.</li>
+<li><b>Comparador:</b> sin realimentación, la salida indica cuál de las entradas es mayor.</li>
+<li><b>Filtros activos:</b> paso bajo, paso alto y paso banda combinando resistencias y condensadores.</li>
+</ul>
+<h3>Temporizador 555 en modo astable</h3>
+<div class="formula">f = 1,44 / ((R1 + 2·R2) · C) &nbsp;&nbsp;&nbsp; Ciclo = (R1 + R2) / (R1 + 2·R2)</div>
+<div class="sim"><h4>Simulador: oscilador 555</h4>
+<div class="row"><label for="tR1">R1 (Ω)<input type="number" id="tR1" value="10000" min="1"></label><label for="tR2">R2 (Ω)<input type="number" id="tR2" value="68000" min="1"></label><label for="tC">C (µF)<input type="number" id="tC" value="10" min="0.000001" step="any"></label></div>
+<div class="out" id="tOut"></div><div>LED de salida <span class="led" id="tLed"></span></div></div>
+<h3>Amplificación de audio</h3>
+<p>Las etapas de salida se clasifican por su modo de trabajo: clase A (lineal, poco eficiente), clase AB (la habitual en equipos de audio) y clase D (conmutada, muy eficiente). En reparación de amplificadores las averías típicas son transistores de salida en corto y resistencias de emisor abiertas.</p>
+</section>

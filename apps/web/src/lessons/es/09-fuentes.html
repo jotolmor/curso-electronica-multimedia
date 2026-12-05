@@ -1,0 +1,38 @@
+<section class="mod" id="fuentes">
+<div class="eyebrow">Lección 09 · Intermedio</div>
+<h2>Fuentes de alimentación</h2>
+<p>La mayoría de equipos que llegan a un banco de reparación tienen la avería en la fuente. Entenderla bien es la inversión más rentable del curso.</p>
+<h3>Fuente lineal</h3>
+<p>Transformador, puente rectificador, condensador de filtro y regulador. Sencilla y silenciosa, pero pesada y poco eficiente: el regulador disipa en calor (Vin − Vout) · I.</p>
+<h3>Fuente conmutada tipo flyback</h3>
+<svg class="dg" viewBox="0 0 720 210" width="720" role="img" aria-label="Diagrama de bloques de una fuente conmutada">
+<g><rect class="b" x="5" y="40" width="90" height="50"/><text x="14" y="62">Fusible</text><text x="14" y="80">filtro EMI</text>
+<rect class="b" x="120" y="40" width="90" height="50"/><text x="130" y="62">Puente</text><text x="130" y="80">rectific.</text>
+<rect class="b" x="235" y="40" width="90" height="50"/><text x="243" y="62">Condens.</text><text x="243" y="80">325 V</text>
+<rect class="b" x="350" y="40" width="90" height="50"/><text x="360" y="62">MOSFET</text><text x="360" y="80">+ PWM</text>
+<rect class="b" x="465" y="40" width="90" height="50"/><text x="474" y="62">Transfor-</text><text x="474" y="80">mador</text>
+<rect class="b" x="580" y="40" width="130" height="50"/><text x="588" y="62">Schottky +</text><text x="588" y="80">filtro salida</text>
+<rect class="b" x="395" y="140" width="250" height="44"/><text x="405" y="167">Realim.: TL431 + optoacoplador</text></g>
+<path class="w" d="M95 65H120M210 65H235M325 65H350M440 65H465M555 65H580M645 90V140M395 162H380V90"/>
+<text x="5" y="20">PRIMARIO (conectado a red)</text><text x="520" y="20">SECUNDARIO (aislado)</text>
+<path d="M510 28V120" stroke="var(--warn)" stroke-width="2" stroke-dasharray="6 5"/></svg>
+<ol>
+<li>La red se rectifica y carga el condensador principal a unos 325 V.</li>
+<li>El controlador PWM conmuta el MOSFET a decenas de kilohercios sobre el primario del transformador.</li>
+<li>El secundario se rectifica con un diodo rápido y se filtra con electrolíticos de baja ESR.</li>
+<li>El TL431 compara la salida con su referencia de 2,5 V y, a través del optoacoplador, indica al controlador cuánto debe conducir.</li>
+</ol>
+<h3>Convertidores continua a continua</h3>
+<ul>
+<li><b>Reductor (buck):</b> baja la tensión. Presente en placas base, televisores y cargadores.</li>
+<li><b>Elevador (boost):</b> la sube. Retroiluminación LED y baterías.</li>
+<li><b>LDO:</b> regulador lineal de baja caída para raíles de poca corriente.</li>
+</ul>
+<h3>Qué medir en una fuente</h3>
+<div class="tw"><table><tr><th>Punto</th><th>Valor esperado</th></tr>
+<tr><td>Condensador principal</td><td>310 a 325 V en continua</td></tr>
+<tr><td>Alimentación del controlador PWM</td><td>10 a 20 V según modelo</td></tr>
+<tr><td>Referencia del TL431</td><td>2,5 V</td></tr>
+<tr><td>Salidas</td><td>Valor nominal ±5 %, con rizado de decenas de milivoltios</td></tr></table></div>
+<div class="warn"><b>Atención.</b> Las medidas en el primario se hacen con tensión de red presente. Hazlas solo cuando domines la lección de seguridad, con transformador de aislamiento y sin tocar la placa.</div>
+</section>

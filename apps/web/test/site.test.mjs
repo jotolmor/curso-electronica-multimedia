@@ -4,7 +4,7 @@ import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT, launch, openCourse } from '../../../tools/lib/browser.mjs';
+import { ROOT, launch, openCourse, openLesson } from '../../../tools/lib/browser.mjs';
 
 const DIST = path.join(ROOT, 'apps/web/dist');
 const SHOTS = path.join(ROOT, 'capturas');
@@ -41,8 +41,7 @@ test('todas las lecciones y sus controles', async () => {
   assert.equal(ids.length, 19);
   fs.mkdirSync(SHOTS, { recursive: true });
   for (const id of ids) {
-    await page.evaluate(h => { location.hash = h; }, id);
-    await page.waitForFunction(i => document.getElementById(i).classList.contains('show'), id);
+    await openLesson(page, id);
     assert.deepEqual(await page.evaluate(useEverything, id), [], 'valores rotos en ' + id);
     assert.deepEqual(errors, [], 'errores en ' + id);
     const sims = await page.$$(`#${id} .sim:has(canvas)`);
@@ -58,5 +57,32 @@ test('el progreso se guarda en el navegador con la clave de siempre', async () =
   assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('curso-elec'))), { fundamentos: true });
   await page.reload();
   assert.equal(await page.textContent('#ptxt'), '1 de 18 lecciones completadas');
+  await close();
+});
+
+test('los laboratorios se descargan al abrir su lección, y se reintenta si fallan', async () => {
+  const { page, close } = await openCourse(browser, DIST);
+  const loaded = [];
+  page.on('request', r => loaded.push(r.url()));
+  const labs = () => loaded.filter(u => /laboratorio/.test(u)).length;
+  await openLesson(page, 'pasivos');
+  assert.equal(await page.evaluate(() => performance.getEntriesByType('resource').filter(r => /laboratorio/.test(r.name)).length), 0);
+  const block = route => route.abort();
+  await page.route(/laboratorio-conmutada/, block);
+  await openLesson(page, 'seguridad');
+  assert.equal(await page.textContent('#labCon'), 'No se pudo cargar el motor 3D en este navegador.');
+  await page.unroute(/laboratorio-conmutada/, block);
+  await openLesson(page, 'inicio');
+  await openLesson(page, 'seguridad');
+  assert.equal(await page.locator('#labCon [data-error]').count(), 0);
+  assert.ok(await page.locator('#labCon canvas').count() >= 2);
+  // Al volver, el laboratorio sigue como estaba y no se descarga otra vez
+  const before = labs();
+  await page.locator('#labCon [data-s="cap"]').click();
+  const text = await page.locator('#labCon [data-r="in"]').textContent();
+  await openLesson(page, 'inicio');
+  await openLesson(page, 'seguridad');
+  assert.equal(await page.locator('#labCon [data-r="in"]').textContent(), text);
+  assert.equal(labs(), before);
   await close();
 });
