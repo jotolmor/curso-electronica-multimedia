@@ -1,0 +1,58 @@
+# Instala, comprueba que no hay placas privadas, construye el sitio y pasa todas las pruebas.
+name: Pruebas
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # el comprobador revisa todo el historial
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # Con el secreto, busca los términos privados en todo el historial; sin él falla.
+      - name: Comprobar que no hay placas privadas
+        if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+        run: node tools/check-private.mjs --exigir-lista
+        env:
+          PRIVATE_TERMS: ${{ secrets.PRIVATE_TERMS }}
+
+      # Los pull requests desde forks no reciben secretos: solo se comprueban las rutas.
+      - name: Comprobar rutas (pull request desde un fork)
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository
+        run: |
+          echo "::warning::Pull request desde un fork: sin la lista de términos, solo se comprueban las rutas."
+          node tools/check-private.mjs
+
+      - run: npx playwright install --with-deps chromium
+
+      - run: npm test
+        env:
+          PRIVATE_TERMS: ${{ secrets.PRIVATE_TERMS }}
+
+      - run: npm run build
+
+      - name: Guardar las capturas si algo falla
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: capturas
+          path: |
+            capturas/
+            test-results/
+          if-no-files-found: ignore

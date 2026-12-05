@@ -13,7 +13,7 @@ Curso interactivo de electrónica y reparación, de básico a avanzado, con labo
 
 ## Estado actual
 
-- Fase 1, pasos 0 a 6 hechos. Siguiente: paso 7 de `docs/FASE-1.md` (GitHub).
+- Fase 1, pasos 0 a 6 hechos. Paso 7 (GitHub) en curso: el repositorio existe y es privado; `.github/workflows/pruebas.yml` está escrito y falta el secreto `PRIVATE_TERMS` (necesita `gh auth login`) y la licencia antes de hacerlo público.
 - `packages/board-engine/`: motor de laboratorios, `createLab(root, placa)`. API, formato de las placas y módulos en su `README.md`. Las placas públicas están en `apps/web/src/boards/`.
 - `apps/web/`: sitio Vite. `npm run dev` lo abre y `npm run build` lo construye.
   - `src/lessons/es/NN-id.html`: una lección por archivo. `vite.config.js` las inserta en `index.html` por orden de número. Al añadir una hay que enlazarla también en el índice (`nav`) de `index.html`. Los cuestionarios están en `cuestionarios.js`, en la misma carpeta.
@@ -29,6 +29,7 @@ Curso interactivo de electrónica y reparación, de básico a avanzado, con labo
 - Plan de arquitectura (documento de Claude): https://claude.ai/artifact/JbP7UzVfG5opXJofdw7HL7
 - Probado en Chrome de escritorio sin errores de consola. Defectos conocidos en `docs/CORRECCIONES.md`.
 - `tools/check-private.mjs` impide que la placa Samsung entre en git. En cada clon del autor: `git config core.hooksPath tools/hooks`. Pruebas: `node --test tools/check-private.test.mjs`.
+- GitHub Actions (`.github/workflows/pruebas.yml`): en cada push a `main` y cada pull request instala, pasa `check-private --exigir-lista` con el secreto `PRIVATE_TERMS` sobre todo el historial, `npm test` y `npm run build`. En pull requests desde forks solo comprueba las rutas. Si falla, guarda `capturas/` como artefacto.
 
 ## Estructura de la página original (`private-boards/original/index.html`; la pública es igual, sin `SAM`)
 
