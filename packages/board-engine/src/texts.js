@@ -12,6 +12,16 @@ const TEXTS = {
   repairEnd: '',
 };
 
+/* Texto de una placa listo para ir dentro de HTML */
+export const escapeHtml = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
+
+/* Línea de estado: los documentos dan una lista de [rótulo, valor]; las placas en JavaScript, HTML ya hecho */
+export const statusHtml = st => (Array.isArray(st) ? st.map(([label, value]) => escapeHtml(label) + ': <span>' + escapeHtml(value) + '</span>').join(' &nbsp; ') : st);
+
+/* Línea de estado como texto plano */
+export const statusText = st => (Array.isArray(st) ? st.map(([label, value]) => label + ': ' + value).join(' ')
+  : st.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim());
+
 export const textsOf = c => ({
   ...TEXTS,
   ...(c.split !== undefined && { repairStart: 'Con la placa sin alimentación y los condensadores del primario descargados' }),

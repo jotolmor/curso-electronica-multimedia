@@ -113,3 +113,47 @@ test('sin WebGL avisa y no falla', async () => {
   assert.equal(text, 'Este navegador no admite gráficos 3D (WebGL).0');
   await close();
 });
+
+test('placa en JSON: lecturas, estado, averías, idioma y textos escapados', async () => {
+  const { page, errors, close } = await openCourse(browser, dir);
+  const r = await page.evaluate(() => {
+    const root = document.getElementById('lab');
+    const $ = n => root.querySelector(`[data-r="${n}"]`);
+    const out = {};
+    const doc = structuredClone(window.minima);
+    doc.parts[0].name.es = '<img src=x onerror="window.hacked=1">Entrada';
+    let lab = window.createLab(root, doc, { state: { on: true, sel: 'led' } });
+    lab.tick();
+    out.reading = $('rd').textContent;
+    out.status = $('st').textContent;
+    out.faults = [...$('f').options].map(o => o.textContent);
+    $('f').value = 'm1';
+    $('f').dispatchEvent(new Event('change'));
+    lab.tick();
+    out.fault = [$('rd').textContent, $('st').textContent, $('fx').textContent.slice(0, 40)];
+    root.querySelector('[data-m="ac"]').click();
+    lab.tick();
+    out.ac = $('rd').textContent;
+    root.querySelector('[data-s="pwr"]').click();
+    out.info = $('in').textContent;
+    out.steps = root.querySelector('[data-s="pwr"]').textContent;
+    lab.destroy();
+    lab = window.createLab(root, window.minima, { lang: 'en', state: { on: true, sel: 'led' } });
+    lab.tick();
+    out.en = [$('rd').textContent, $('st').textContent, root.querySelector('[data-b]').textContent];
+    lab.destroy();
+    out.hacked = window.hacked ?? 0;
+    return out;
+  });
+  assert.equal(r.reading, 'LED1 LED: 1,90 V en el ánodo.');
+  assert.equal(r.status, 'LED: encendido');
+  assert.deepEqual(r.faults, ['Funciona correctamente', 'LED1 · LED abierto']);
+  assert.deepEqual(r.fault, ['LED1 LED: 0,00 V en el ánodo.', 'LED: apagado', 'Avería activa: LED1 · LED abiertoQué ocu']);
+  assert.equal(r.ac, 'LED1 LED: 0 V en alterna.');
+  assert.match(r.info, /^CN1 · <img src=x onerror="window.hacked=1">Entrada\. Recibe 5 V\./);
+  assert.match(r.steps, /<img src=x/);
+  assert.deepEqual(r.en, ['LED1 LED: 1.90 V at the anode.', 'LED: on', 'Desconectar 5 V'], 'sin inglés, el texto en español');
+  assert.equal(r.hacked, 0);
+  assert.deepEqual(errors, []);
+  await close();
+});

@@ -2,20 +2,23 @@
 import { bulkStatus, isCharged, stepBulk } from './bulk.js';
 import { faultData, fFixed, fShow } from './faults.js';
 import { createMeasure } from './measure.js';
+import { compileBoard, isDocument } from './document.js';
 import { createScene } from './scene3d.js';
 import { beep, isMuted, toggleMute } from './sound.js';
 import { stepList } from './steps.js';
 import { labTemplate } from './template.js';
-import { textsOf } from './texts.js';
+import { escapeHtml, statusHtml, textsOf } from './texts.js';
 import { tipHide } from './tooltip.js';
 import { createView2d } from './view2d.js';
 
 const CW = 876; // ancho de la vista 2D, en píxeles del canvas
 
-/* Monta el laboratorio de la placa c dentro de root.
-   options.state: valores con los que sustituir el estado inicial de la placa.
+/* Monta el laboratorio de la placa c dentro de root. c es un documento JSON (packages/board-schema) o, mientras
+   dura la migración de la fase 2, una placa escrita en JavaScript.
+   options.state: valores con los que sustituir el estado inicial de la placa. options.lang: idioma ('es' o 'en').
    Devuelve { tick, destroy }: tick() avanza y dibuja un fotograma si el laboratorio está a la vista. */
-export function createLab(root, c, options = {}) {
+export function createLab(root, board, options = {}) {
+  const c = isDocument(board) ? compileBoard(board, options.lang) : board;
   const CH = Math.round(CW * c.D / c.W), text = textsOf(c);
   root.innerHTML = labTemplate(c, CW, CH);
   const $ = name => root.querySelector(`[data-r="${name}"]`);
@@ -80,7 +83,8 @@ export function createLab(root, c, options = {}) {
 
   /* Apoya la punta activa en un componente o en una pastilla */
   function choosePart(u) {
-    info.innerHTML = '<b>' + u.ref + ' · ' + u.name + '.</b> ' + u.info + ' <b>Propiedades:</b> ' + u.pr + '. <b>Avería típica:</b> ' + u.bad;
+    const e = escapeHtml;
+    info.innerHTML = '<b>' + e(u.ref) + ' · ' + e(u.name) + '.</b> ' + e(u.info) + ' <b>Propiedades:</b> ' + e(u.pr) + '. <b>Avería típica:</b> ' + e(u.bad);
     if (S.act === 'b') {
       S.blk = u.key;
       S.bp = null;
@@ -224,7 +228,7 @@ export function createLab(root, c, options = {}) {
     scene.flow(S.time, condition);
     c.anim?.(S, scene.K);
     view.draw(S.time, condition);
-    $('st').innerHTML = [bulkStatus(c, S), c.status?.(S)].filter(Boolean).join(' &nbsp; ');
+    $('st').innerHTML = [bulkStatus(c, S), c.status && statusHtml(c.status(S))].filter(Boolean).join(' &nbsp; ');
     const reading = now > S.hold ? measure.read() : null;
     if (reading) showReading(reading);
     scene.render();

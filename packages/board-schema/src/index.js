@@ -111,10 +111,19 @@ function semantic(doc, err) {
     for (const n of e.names) if (!owner.has(n)) err(path, `nombre desconocido «${n}»`);
   };
   const text = (path, t) => LANGS.forEach(l => t[l] !== undefined && template(`${path}/${l}`, t[l]));
+  // El motor guarda las lecturas como «pantalla|explicación»: ninguna de las dos puede llevar «|»
+  const bar = (path, s) => { if (s.includes('|')) err(path, 'una lectura no puede contener «|»'); };
   const reading = (path, r) => {
-    if (typeof r === 'string') return template(path, r);
+    if (typeof r === 'string') {
+      bar(path, r);
+      return template(path, r);
+    }
+    bar(`${path}/screen`, r.screen);
     template(`${path}/screen`, r.screen);
-    if (r.text) text(`${path}/text`, r.text);
+    if (r.text) {
+      LANGS.forEach(l => r.text[l] !== undefined && bar(`${path}/text/${l}`, r.text[l]));
+      text(`${path}/text`, r.text);
+    }
   };
 
   expr('live', doc.live);

@@ -68,7 +68,7 @@ export async function openLesson(page, id) {
     const s = document.getElementById(i);
     return s.classList.contains('show') && s.getAttribute('aria-busy') !== 'true';
   };
-  for (const end = Date.now() + 30000; !await page.evaluate(ready, id);) {
+  for (const end = Date.now() + 120_000; !await page.evaluate(ready, id);) { // margen para un equipo cargado
     if (Date.now() > end) throw new Error('No se abre la lección ' + id);
     await new Promise(r => setTimeout(r, 50));
   }

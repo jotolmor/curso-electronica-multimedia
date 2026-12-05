@@ -10,7 +10,7 @@ const lab = createLab(document.getElementById('labLin'), placa);
 (function loop() { lab.tick(); requestAnimationFrame(loop); })();
 ```
 
-- `createLab(root, placa, { state })` vacía `root` y monta en él el laboratorio. `state`, opcional, sustituye valores del estado inicial.
+- `createLab(root, placa, { state, lang })` vacía `root` y monta en él el laboratorio. `placa` es un documento JSON (formato en `packages/board-schema/README.md`) o, mientras dura la migración de la fase 2, una placa escrita en JavaScript con el formato de abajo. `state`, opcional, sustituye valores del estado inicial. `lang` es el idioma de los textos de la placa (`'es'` por omisión; sin traducción, se usa el español).
 - `tick()` avanza y dibuja un fotograma. No hace nada si el laboratorio no está a la vista.
 - `destroy()` libera la memoria gráfica y vacía `root`.
 - `assignNodes(placa, nodos)` pone a cada pista su nodo, en el orden de `nets`.
@@ -46,13 +46,17 @@ Las funciones reciben el estado `S`: `S.f` es la avería activa (`''` si no hay)
 | `dangerInRed` | `false` para no poner en rojo las lecturas en zona peligrosa |
 | `texts` | Opcional. Textos propios de la placa en lugar de los de `texts.js` |
 
-`status`, `texts` y los textos de `parts` y `faults` se insertan como HTML: solo pueden venir de placas de confianza.
+Los textos de una placa se muestran siempre como texto, nunca como HTML. La única excepción es `status` en las placas escritas en JavaScript, que devuelve HTML; en los documentos JSON es una lista de rótulos y valores.
+
+`document.js` convierte un documento JSON en esta configuración: las expresiones pasan a funciones del estado, los textos al idioma pedido y las formas a funciones `mk`.
 
 ## Módulos
 
 | Archivo | Contenido |
 |---|---|
 | `lab.js` | Estado, botones y animación: une todo lo demás |
+| `document.js` | Convierte un documento JSON en la configuración interna |
+| `expr.js`, `shapes.js` | Lenguaje de expresiones y biblioteca de formas 3D de los documentos |
 | `template.js` | HTML del laboratorio |
 | `scene3d.js`, `parts3d.js` | Vista 3D; pistas, corriente, etiquetas y selección |
 | `view2d.js`, `meter2d.js` | Vista 2D y multímetro dibujado |

@@ -1,6 +1,6 @@
 // Ficha de la avería activa (causas, efectos, confirmación y reparación) y parte de reparación
 import { settledVolts } from './bulk.js';
-import { textsOf } from './texts.js';
+import { statusText, textsOf } from './texts.js';
 
 function causesOf(title) {
   const t = title.toLowerCase();
@@ -65,7 +65,7 @@ function evaluate(c, S, f) {
     const ac = c.volt(p.k, 'ac', T).split('|')[0];
     o[p.k] = parseFloat(ac) > 0 ? ac : c.volt(p.k, 'dc', T).split('|')[0];
   });
-  if (c.status) o._st = c.status(T).replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+  if (c.status) o._st = statusText(c.status(T));
   return o;
 }
 

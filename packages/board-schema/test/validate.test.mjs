@@ -68,6 +68,8 @@ test('expresiones y plantillas', () => {
   rejects(d => { d.readings.dc[1].show.screen = '{fixed(vled 2)} V'; }, /^readings\/dc\/1\/show\/screen: Se esperaba «\)» dentro de \{…\}/);
   rejects(d => { d.readings.dc[1].show.text.en = '{vlde} V'; }, /^readings\/dc\/1\/show\/text\/en: nombre desconocido «vlde»/);
   rejects(d => { d.in[''].led = '{1.8 V'; }, /^in\/\/led: Falta cerrar la llave/);
+  rejects(d => { d.in[''].led = '1.8 V|explicación'; }, /^in\/\/led: una lectura no puede contener «\|»/);
+  rejects(d => { d.readings.ac[0].show.text.es = 'a|b'; }, /^readings\/ac\/0\/show\/text\/es: una lectura no puede contener/);
   rejects(d => { d.status[0].value[0].when = 'lit = 1'; }, /^status\/0\/value\/0\/when: Carácter no válido «=»/);
   rejects(d => { d.effects[0].value = 'eval(1)'; }, /^effects\/0\/value: Función desconocida «eval»/);
   rejects(d => { d.parts[2].shape[1].visibleWhen = "f == 'm1' ||"; }, /^parts\/2\/shape\/1\/visibleWhen: /);
