@@ -13,7 +13,7 @@ Curso interactivo de electrónica y reparación, de básico a avanzado, con labo
 
 ## Estado actual
 
-- Fase 1, pasos 0 a 6 hechos y paso 7 casi: repositorio en GitHub (aún privado), GitHub Actions pasando y licencias puestas (código MIT en `LICENSE`, textos CC BY-NC-SA 4.0 en `LICENSE-TEXTOS.md`). Falta hacerlo público con el visto bueno del autor.
+- Fase 1 terminada (pasos 0 a 7). Repositorio público: https://github.com/jotolmor/curso-electronica-multimedia (código MIT en `LICENSE`, textos CC BY-NC-SA 4.0 en `LICENSE-TEXTOS.md`), con GitHub Actions pasando. Siguiente: fase 2 (placas como datos).
 - `packages/board-engine/`: motor de laboratorios, `createLab(root, placa)`. API, formato de las placas y módulos en su `README.md`. Las placas públicas están en `apps/web/src/boards/`.
 - `apps/web/`: sitio Vite. `npm run dev` lo abre y `npm run build` lo construye.
   - `src/lessons/es/NN-id.html`: una lección por archivo. `vite.config.js` las inserta en `index.html` por orden de número. Al añadir una hay que enlazarla también en el índice (`nav`) de `index.html`. Los cuestionarios están en `cuestionarios.js`, en la misma carpeta.
