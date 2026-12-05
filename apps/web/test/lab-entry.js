@@ -2,6 +2,6 @@
 import { createLab } from '@curso/board-engine';
 import minima from '../../../packages/board-schema/test/minima.json';
 import conmutada from '../src/boards/conmutada.js';
-import lineal from '../src/boards/lineal.js';
+import lineal from '../src/boards/lineal.json';
 
 Object.assign(window, { createLab, conmutada, lineal, minima });
