@@ -23,6 +23,9 @@ export async function launch() {
   }
 }
 
+// Ventana muy alta para las mediciones: el motor no dibuja los laboratorios que quedan fuera de la pantalla
+export const TALL = { width: 1280, height: 12000 };
+
 // target: archivo .html o carpeta con index.html. Devuelve la página y la lista viva de errores.
 export async function openCourse(browser, target, { initScript, viewport = { width: 1280, height: 900 } } = {}) {
   const file = fs.statSync(target).isDirectory() ? path.join(target, 'index.html') : target;

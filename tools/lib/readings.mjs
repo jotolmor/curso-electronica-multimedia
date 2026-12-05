@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import { availableParallelism } from 'node:os';
 import path from 'node:path';
-import { ROOT, openCourse } from './browser.mjs';
+import { ROOT, TALL, openCourse } from './browser.mjs';
 
 export const PUBLIC_BOARDS = [
   { nombre: 'conmutada', seccion: 'seguridad', raiz: '#seguridad .sim', condensador: true },
@@ -235,7 +235,7 @@ function prepare({ raiz, condensador }) {
 
 // Abre la placa en una página y graba las averías que le va dando next()
 async function worker(browser, target, board, next) {
-  const { page, errors, close } = await openCourse(browser, target, { initScript: control });
+  const { page, errors, close } = await openCourse(browser, target, { initScript: control, viewport: TALL });
   try {
     page.setDefaultTimeout(0);
     await page.evaluate(h => { location.hash = h; }, board.seccion);

@@ -16,9 +16,9 @@ Necesita Node.js 22.12 o superior y Chrome, o el navegador de Playwright (`npx p
 npm install
 npm run dev     # sitio en desarrollo
 npm run build   # sitio construido en apps/web/dist
-npm test        # construye, recorre el sitio y compara las lecturas de las placas
+npm test        # construye, recorre el sitio y compara las lecturas y el aspecto de las placas
 ```
 
 ## Estado
 
-`curso/index.html` es la versión original en una sola página y sirve de referencia. El sitio nuevo está en `apps/web`. El plan para convertirla en un SaaS público (Node.js, MySQL, español e inglés) está en `CLAUDE.md` y en el documento del plan.
+`curso/index.html` es la versión original en una sola página y sirve de referencia. El sitio nuevo está en `apps/web` y el motor de los laboratorios, en `packages/board-engine`. El plan para convertirla en un SaaS público (Node.js, MySQL, español e inglés) está en `CLAUDE.md` y en el documento del plan.

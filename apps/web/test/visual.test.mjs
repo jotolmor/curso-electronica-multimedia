@@ -1,0 +1,44 @@
+// Los laboratorios del sitio construido se ven igual, píxel a píxel, que los de curso/index.html.
+// Requiere «npm run build». Si algo cambia, deja las dos imágenes en capturas/diferencias/.
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { ROOT, launch } from '../../../tools/lib/browser.mjs';
+import { PUBLIC_BOARDS } from '../../../tools/lib/readings.mjs';
+import { changedPixels, compareShots, shootLab, visibleText } from '../../../tools/lib/visual.mjs';
+
+const OUT = path.join(ROOT, 'capturas/diferencias');
+// La fuente conmutada tenía código propio. Con el motor común su HTML usa otros atributos, y en 3D cambian unas
+// centésimas la barrera de aislamiento y la altura de las esferas de corriente: menos del 0,3 % de los píxeles.
+const MIGRATED = { conmutada: 0.3 };
+let browser;
+before(async () => { browser = await launch(); });
+after(() => browser?.close());
+
+for (const board of PUBLIC_BOARDS) {
+  test(`aspecto de la placa ${board.nombre}`, async () => {
+    const [a, b] = await Promise.all([
+      shootLab(browser, path.join(ROOT, 'curso/index.html'), board),
+      shootLab(browser, path.join(ROOT, 'apps/web/dist'), board),
+    ]);
+    assert.ok(Object.keys(a).length > 100);
+    // La prueba no valdría nada si el 3D saliera en blanco
+    assert.ok(new Set(Object.values(a).map(s => s['3D'])).size > 15, 'las vistas 3D no cambian entre situaciones');
+    let diffs = compareShots(a, b);
+    if (MIGRATED[board.nombre]) {
+      const page = await browser.newPage();
+      const real = await Promise.all(diffs.map(async d => (d.part === 'HTML' ? visibleText(d.antes) !== visibleText(d.ahora)
+        : d.part !== '3D' || await changedPixels(page, d.antes, d.ahora) > MIGRATED[board.nombre])));
+      await page.close();
+      diffs = diffs.filter((_, i) => real[i]);
+    }
+    for (const d of diffs.filter(d => d.part === '3D' || d.part === '2D').slice(0, 10)) {
+      fs.mkdirSync(OUT, { recursive: true });
+      for (const k of ['antes', 'ahora']) {
+        if (d[k]) fs.writeFileSync(path.join(OUT, `${board.nombre} ${d.name} ${d.part} ${k}.png`.replace(/[^\p{L}\d. ,-]/gu, '_')), Buffer.from(d[k].split(',')[1], 'base64'));
+      }
+    }
+    assert.equal(diffs.length, 0, `${diffs.length} diferencias:\n${diffs.slice(0, 5).map(d => d.texto).join('\n')}`);
+  });
+}

@@ -8,6 +8,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@curso/board-engine": "*",
     "three": "0.128.0"
   },
   "devDependencies": {

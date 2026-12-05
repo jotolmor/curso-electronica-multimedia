@@ -13,10 +13,12 @@ Curso interactivo de electrónica y reparación, de básico a avanzado, con labo
 
 ## Estado actual
 
-- Fase 1, pasos 0 a 2 hechos. Siguiente: paso 3 de `docs/FASE-1.md` (extraer el motor).
-- `apps/web/`: sitio Vite. `src/legacy.js` es el JavaScript de la página original sin cambios; los pasos 3 a 5 lo reparten en módulos. `npm run dev` lo abre y `npm run build` lo construye.
-- `npm test` (unos 2 minutos) construye el sitio, lo recorre en un navegador y compara todas las lecturas de las placas con las grabadas en `packages/board-engine/test/fixtures/`. No regrabes esas lecturas para que una prueba pase: son la referencia de toda la fase.
+- Fase 1, pasos 0 a 4 hechos. Siguiente: paso 5 de `docs/FASE-1.md` (separar lecciones y simuladores).
+- `packages/board-engine/`: motor de laboratorios, `createLab(root, placa)`. API, formato de las placas y módulos en su `README.md`. Las placas públicas están en `apps/web/src/boards/`.
+- `apps/web/`: sitio Vite. `src/legacy.js` es lo que queda del JavaScript de la página original (navegación, cuestionarios y simuladores); el paso 5 lo reparte en módulos. `npm run dev` lo abre y `npm run build` lo construye.
+- `npm test` (unos 4 minutos) construye el sitio, lo recorre en un navegador, compara el aspecto de las placas píxel a píxel con `curso/index.html` y todas sus lecturas con las grabadas en `packages/board-engine/test/fixtures/`. No regrabes esas lecturas para que una prueba pase: son la referencia de toda la fase.
 - `tools/record-readings.mjs` graba o compara lecturas manejando la página desde fuera (reloj simulado, WebGL simulado). Si cambian los textos de los botones o el dibujo del multímetro 2D, hay que adaptarlo.
+- Si cambia el motor, comprobar también la placa privada: `node private-boards/original/probar-motor.mjs`, `node private-boards/original/comparar-aspecto.mjs` y `node tools/record-readings.mjs --comparar private-boards/motor-nuevo samsung-bn44-00604` (9 minutos).
 - `private-boards/` (fuera de git, solo en el equipo del autor): `original/index.html` es la referencia completa con las cuatro placas. De ella sale la versión pública.
 - `curso/index.html`: versión pública, sin la placa Samsung, en una sola página (unos 200 KB). Se abre directamente en el navegador. Carga three.js r128 y OrbitControls desde CDN.
 - Publicado también como artefacto de Claude: https://claude.ai/artifact/3tivCqL8Yo9NkFizpX8nC2
@@ -24,11 +26,11 @@ Curso interactivo de electrónica y reparación, de básico a avanzado, con labo
 - Probado en Chrome de escritorio sin errores de consola. Defectos conocidos en `docs/CORRECCIONES.md`.
 - `tools/check-private.mjs` impide que la placa Samsung entre en git. En cada clon del autor: `git config core.hooksPath tools/hooks`. Pruebas: `node --test tools/check-private.test.mjs`.
 
-## Estructura del código actual (`private-boards/original/index.html`; la pública es igual, sin `SAM`)
+## Estructura de la página original (`private-boards/original/index.html`; la pública es igual, sin `SAM`)
 
 - Lecciones 00 a 18 como `<section class="mod" id="...">`, navegación por `#hash`.
 - Motor común de laboratorio: función `Lab(config)`. Placas que lo usan: `LIN` (fuente lineal 5 V), `TR` (LED con transistor), `SAM` (Samsung BN44-00604).
-- La fuente conmutada de la lección 01 (Seguridad) tiene código propio, fuera del motor común (`T4`). Hay que migrarla al motor.
+- La fuente conmutada de la lección 01 (Seguridad) tiene código propio, fuera del motor común (`T4`). En el sitio nuevo ya usa el motor: `apps/web/src/boards/conmutada.js`.
 - Ayudas compartidas: `netFlow` (corriente en 3D por las pistas), `cu3` (pistas de cobre 3D), `meter2d` (multímetro en la vista 2D), `padsOf` / `padRead` (puntos de soldadura como puntos de medida), `dconv` y `beep` (modo diodo y pitido), `fShow` / `fFixed` (ficha de avería y parte de reparación), `pan3` (mover la placa 3D).
 
 ## Decisiones tomadas

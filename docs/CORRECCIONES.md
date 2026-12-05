@@ -20,7 +20,7 @@ Ninguna: no había errores que impidieran funcionar. La referencia completa es i
 
 Se dejan como están para que las lecturas grabadas coincidan con las de hoy. Se corrigen después de la fase 1, en commits aparte.
 
-- El motor común no simula la carga que conserva el condensador principal al desenchufar ni bloquea la continuidad mientras dura. La fuente conmutada de la lección 01 sí.
+- El motor común no simula la carga que conserva el condensador principal al desenchufar ni bloquea la continuidad mientras dura. La fuente conmutada de la lección 01 sí. Desde el paso 4 el motor sabe hacerlo con el campo `bulk`: falta activarlo en la placa Samsung, lo que cambia sus lecturas.
 - El modo continuidad muestra caídas de diodo en voltios, que corresponden al modo diodo.
 - El multímetro no distingue la polaridad de las puntas.
 - A 375 px de ancho, las lecciones con laboratorio se desbordan en horizontal y el texto de la vista 2D es ilegible.
