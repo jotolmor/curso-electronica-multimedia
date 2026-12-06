@@ -5,8 +5,6 @@ import * as THREE from 'three';
 import { parse, parseTemplate, scope } from './expr.js';
 import { SHAPES } from './shapes.js';
 
-export const isDocument = board => board?.schema !== undefined;
-
 export function compileBoard(doc, lang = 'es') {
   const tx = t => (t ? t[lang] ?? t.es : undefined);
 

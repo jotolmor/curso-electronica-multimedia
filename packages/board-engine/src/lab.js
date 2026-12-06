@@ -2,7 +2,7 @@
 import { bulkStatus, isCharged, stepBulk } from './bulk.js';
 import { faultData, fFixed, fShow } from './faults.js';
 import { createMeasure } from './measure.js';
-import { compileBoard, isDocument } from './document.js';
+import { compileBoard } from './document.js';
 import { createScene } from './scene3d.js';
 import { beep, isMuted, toggleMute } from './sound.js';
 import { stepList } from './steps.js';
@@ -13,12 +13,13 @@ import { createView2d } from './view2d.js';
 
 const CW = 876; // ancho de la vista 2D, en píxeles del canvas
 
-/* Monta el laboratorio de la placa c dentro de root. c es un documento JSON (packages/board-schema) o, mientras
-   dura la migración de la fase 2, una placa escrita en JavaScript.
+/* Monta el laboratorio de una placa dentro de root. board es un documento JSON que ha pasado el validador
+   (packages/board-schema).
    options.state: valores con los que sustituir el estado inicial de la placa. options.lang: idioma ('es' o 'en').
    Devuelve { tick, destroy }: tick() avanza y dibuja un fotograma si el laboratorio está a la vista. */
 export function createLab(root, board, options = {}) {
-  const c = isDocument(board) ? compileBoard(board, options.lang) : board;
+  if (board?.schema === undefined) throw new Error('createLab espera un documento JSON de placa (packages/board-schema)');
+  const c = compileBoard(board, options.lang);
   const CH = Math.round(CW * c.D / c.W), text = textsOf(c);
   root.innerHTML = labTemplate(c, CW, CH);
   const $ = name => root.querySelector(`[data-r="${name}"]`);

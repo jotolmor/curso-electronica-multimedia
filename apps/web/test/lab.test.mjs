@@ -143,6 +143,8 @@ test('placa en JSON: lecturas, estado, averías, idioma y textos escapados', asy
     out.en = [$('rd').textContent, $('st').textContent, root.querySelector('[data-b]').textContent];
     lab.destroy();
     out.hacked = window.hacked ?? 0;
+    // Solo documentos: una placa en JavaScript, sin «schema», ya no se acepta
+    try { window.createLab(root, { W: 10, D: 10, parts: [] }); out.legacy = 'aceptada'; } catch (e) { out.legacy = e.message; }
     return out;
   });
   assert.equal(r.reading, 'LED1 LED: 1,90 V en el ánodo.');
@@ -154,6 +156,7 @@ test('placa en JSON: lecturas, estado, averías, idioma y textos escapados', asy
   assert.match(r.steps, /<img src=x/);
   assert.deepEqual(r.en, ['LED1 LED: 1.90 V at the anode.', 'LED: on', 'Desconectar 5 V'], 'sin inglés, el texto en español');
   assert.equal(r.hacked, 0);
+  assert.match(r.legacy, /espera un documento JSON/);
   assert.deepEqual(errors, []);
   await close();
 });

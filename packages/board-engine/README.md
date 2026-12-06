@@ -4,22 +4,21 @@ Monta el laboratorio de una placa: vista 3D y 2D, multímetro de dos puntas, ext
 
 ```js
 import { createLab } from '@curso/board-engine';
-import placa from './boards/lineal.js';
+import placa from './boards/lineal.json';
 
 const lab = createLab(document.getElementById('labLin'), placa);
 (function loop() { lab.tick(); requestAnimationFrame(loop); })();
 ```
 
-- `createLab(root, placa, { state, lang })` vacía `root` y monta en él el laboratorio. `placa` es un documento JSON (formato en `packages/board-schema/README.md`) o, mientras dura la migración de la fase 2, una placa escrita en JavaScript con el formato de abajo. `state`, opcional, sustituye valores del estado inicial. `lang` es el idioma de los textos de la placa (`'es'` por omisión; sin traducción, se usa el español).
+- `createLab(root, placa, { state, lang })` vacía `root` y monta en él el laboratorio. `placa` es un documento JSON que ha pasado el validador (formato en `packages/board-schema/README.md`). Si no lo es, lanza un error. `state`, opcional, sustituye valores del estado inicial. `lang` es el idioma de los textos de la placa (`'es'` por omisión; sin traducción, se usa el español).
 - `tick()` avanza y dibuja un fotograma. No hace nada si el laboratorio no está a la vista.
 - `destroy()` libera la memoria gráfica y vacía `root`.
-- `assignNodes(placa, nodos)` pone a cada pista su nodo, en el orden de `nets`.
 
 Los estilos (`.sim`, `.lab3d`, `.lab2d`, `.msg`…) están en `apps/web/src/style.css`.
 
-## Configuración de una placa
+## Configuración interna
 
-Las funciones reciben el estado `S`: `S.f` es la avería activa (`''` si no hay) y los interruptores de la placa están en las claves de `state` y `S.time` son los segundos de animación.
+`document.js` convierte el documento en esta configuración, que es la que usan los demás módulos. Ninguna placa se escribe así: se escriben como documento JSON. Las funciones reciben el estado `S`: `S.f` es la avería activa (`''` si no hay) y los interruptores de la placa están en las claves de `state` y `S.time` son los segundos de animación.
 
 | Campo | Contenido |
 |---|---|
@@ -33,7 +32,7 @@ Las funciones reciben el estado `S`: `S.f` es la avería activa (`''` si no hay)
 | `volt(clave, 'dc' \| 'ac', S)` | Lectura de tensión respecto a masa: `'pantalla\|explicación'` |
 | `IN`, `OUT` | Lecturas sin tensión, en placa y fuera de ella: `{ avería: { clave: lectura } }`. La avería `''` es la placa sana |
 | `faults` | Averías: `{ id: { t: título, c: componente, x: qué ocurre } }` |
-| `status(S)`, `ok` | Línea de estado (HTML, opcional si hay `bulk`) y texto de funcionamiento normal |
+| `status(S)`, `ok` | Línea de estado (lista de `[rótulo, valor, color]`, opcional si hay `bulk`) y texto de funcionamiento normal |
 | `gnd` | Punto donde se apoya la punta negra automática |
 | `anim(S, K)` | Opcional. Anima la placa con lo que `mk` guardó en `K.keep` |
 | `split`, `zone(clave)`, `gndOf('ent' \| 'out')`, `hot(clave, S)` | Placas con primario aislado: posición de la barrera, zona (`p` o `s`), masa del primario y del secundario, y tensión peligrosa |
@@ -46,9 +45,9 @@ Las funciones reciben el estado `S`: `S.f` es la avería activa (`''` si no hay)
 | `dangerInRed` | `false` para no poner en rojo las lecturas en zona peligrosa |
 | `texts` | Opcional. Textos propios de la placa en lugar de los de `texts.js` |
 
-Los textos de una placa se muestran siempre como texto, nunca como HTML. La única excepción es `status` en las placas escritas en JavaScript, que devuelve HTML; en los documentos JSON es una lista de rótulos y valores.
+Los textos de una placa se muestran siempre como texto, nunca como HTML. `status(S)` devuelve una lista de `[rótulo, valor, color]` que el motor escapa.
 
-`document.js` convierte un documento JSON en esta configuración: las expresiones pasan a funciones del estado, los textos al idioma pedido y las formas a funciones `mk`.
+En la conversión, las expresiones pasan a funciones del estado, los textos al idioma pedido y las formas a funciones `mk`.
 
 ## Módulos
 
@@ -69,4 +68,4 @@ Los textos de una placa se muestran siempre como texto, nunca como HTML. La úni
 Además de `createLab`, se pueden importar:
 
 - `@curso/board-engine/controls` y `@curso/board-engine/parts3d`. Los usa la placa 3D del ejercicio de inspección (`apps/web/src/sims/inspeccion.js`), que no es un laboratorio.
-- `@curso/board-engine/expr` (lenguaje de expresiones) y `@curso/board-engine/shapes` (biblioteca de formas 3D), para el formato JSON de las placas de la fase 2. Ver `packages/board-schema/README.md`.
+- `@curso/board-engine/expr` (lenguaje de expresiones) y `@curso/board-engine/shapes` (biblioteca de formas 3D), para el formato JSON de las placas. Ver `packages/board-schema/README.md`.

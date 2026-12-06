@@ -19,13 +19,12 @@ const lessons = {
   },
 };
 
-/* Placas de equipos reales, que no están en git: private-boards/<placa>/ con placa.json (o placa.js mientras dura la
-   migración), practica.html (texto de la práctica 18) y grabacion.json (raiz: el elemento donde se monta). Sin placas,
-   la práctica 18 se queda como está. */
-const boardFile = dir => ['placa.json', 'placa.js'].map(f => path.join(dir, f)).find(f => fs.existsSync(f));
+/* Placas de equipos reales, que no están en git: private-boards/<placa>/ con placa.json, practica.html (texto de la
+   práctica 18) y grabacion.json (raiz: el elemento donde se monta). Sin placas, la práctica 18 se queda como está. */
+const boardFile = dir => path.join(dir, 'placa.json');
 function privateBoards(include) {
   const boards = !include || !fs.existsSync(PRIVATE) ? [] : fs.readdirSync(PRIVATE)
-    .map(d => path.join(PRIVATE, d)).filter(d => boardFile(d));
+    .map(d => path.join(PRIVATE, d)).filter(d => fs.existsSync(boardFile(d)));
   const read = (dir, file) => fs.readFileSync(path.join(dir, file), 'utf8');
   const ID = 'virtual:placas-privadas';
   return {
