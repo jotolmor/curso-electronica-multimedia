@@ -31,7 +31,7 @@ export function createLab(root, board, options = {}) {
      hold hasta cuándo se mantiene un aviso, last última lectura mostrada, rd lectura del multímetro 2D,
      fixed última reparación, time segundos de animación, v tensión del condensador principal y dis si se está
      descargando (solo si la placa tiene bulk). La placa añade los suyos (interruptores). */
-  const S = { f: '', mode: 'dc', sel: null, blk: null, rp: null, bp: null, act: 'r', ext: null, hold: 0, last: '', mir: false, time: 0, ...(c.bulk && { v: 0, dis: false }), ...c.state, ...options.state };
+  const S = { f: '', mode: 'dc', sel: null, blk: null, rp: null, bp: null, act: 'r', ext: null, hold: 0, last: '', mir: false, time: 0, v: 0, ...(c.bulk && { dis: false }), ...c.state, ...options.state };
   const parts = Object.fromEntries(c.parts.map(p => [p.k, { key: p.k, ref: p.ref, name: p.name, info: p.info, bad: p.bad, pr: p.pr, h: p.h }]));
 
   function note(warning) {

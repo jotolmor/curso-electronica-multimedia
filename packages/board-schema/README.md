@@ -31,7 +31,7 @@ Nombres disponibles:
 |---|---|
 | `f` | Avería activa, `''` sin avería |
 | `time` | Segundos de animación |
-| `v` | Tensión del condensador principal (solo con `bulk`) |
+| `v` | Tensión del condensador principal; sin `bulk` vale siempre 0 |
 | las claves de `state` | Interruptores de la placa |
 | las claves de `faultVars` | Lo que cambia cada avería (campo `set`); sin avería, su valor de `faultVars` |
 | las claves de `vars` y `conditions` | Valores y condiciones con nombre, calculados al usarlos |

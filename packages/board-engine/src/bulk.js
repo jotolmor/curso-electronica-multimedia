@@ -1,5 +1,6 @@
 // Condensador principal: se carga con la placa alimentada y conserva la carga al desconectarla.
-// La placa lo describe en `bulk`: { volts, feeds(S), tau(S) }. Su tensión es S.v y S.dis indica que se está descargando.
+// La placa lo describe en `bulk`: { volts, feeds(S), tau(S) }. Su tensión es S.v (0 en las placas sin bulk) y S.dis indica
+// que se está descargando.
 
 const SAFE = 5; // voltios por debajo de los que se puede medir en el primario y soldar
 

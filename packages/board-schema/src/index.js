@@ -64,7 +64,9 @@ function semantic(doc, err) {
     if (owner.has(name)) err(path, `«${name}» ya está definido como ${owner.get(name)}`);
     else owner.set(name, kind);
   };
-  ['f', 'time', ...(doc.bulk ? ['v'] : [])].forEach(n => owner.set(n, 'nombre del motor'));
+  // v existe en todas las placas: sin bulk vale siempre 0, y una placa se puede comparar con y sin condensador
+  // v existe en todas las placas: sin bulk vale siempre 0
+  ['f', 'time', 'v'].forEach(n => owner.set(n, 'nombre del motor'));
   for (const k of Object.keys(doc.state)) {
     if (ENGINE_STATE.includes(k)) err(`state/${k}`, `«${k}» es un nombre reservado del motor`);
     else declare(k, 'interruptor', `state/${k}`);

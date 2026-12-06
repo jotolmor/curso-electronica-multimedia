@@ -105,8 +105,10 @@ Hecho, falta la revisión humana:
 
 ### 6. Documentación y cierre
 
+Hecho:
+
 - README del motor y del esquema, `CLAUDE.md` y `docs/CORRECCIONES.md`.
-- Activa `bulk` en la Samsung (pendiente de la fase 1), con sus propias lecturas grabadas aparte de las de referencia.
+- Activa `bulk` en la Samsung (pendiente de la fase 1), con sus propias lecturas grabadas aparte de las de referencia. `grabacion.json` lo declara en `referenciaSin`: la referencia se compara con `private-boards/sitio-referencia`, la placa sin `bulk`, y la placa completa con `fixtures/lecturas-actuales.json`. Para ello `v` existe en todas las placas y vale 0 sin `bulk`.
 
 ## Qué no hacer en esta fase
 

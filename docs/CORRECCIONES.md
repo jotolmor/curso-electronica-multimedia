@@ -16,11 +16,14 @@ Ninguna: no había errores que impidieran funcionar. La referencia completa es i
 
 `curso/index.html` es la misma página sin la placa real: se quitó su configuración, sus funciones auxiliares y el contenido de la práctica 18, que muestra «No hay placas reales disponibles en esta copia».
 
+## Corregidos después de la fase 1
+
+- El motor común no simulaba la carga que conserva el condensador principal al desenchufar ni bloqueaba la continuidad mientras dura; solo la fuente conmutada de la lección 01 lo hacía. Desde la fase 2 el motor lo hace con el campo `bulk`, y la placa Samsung lo tiene activado: al desenchufar, el primario sigue marcando la tensión del condensador, la zona sigue siendo peligrosa y no se puede medir continuidad ni soldar hasta descargarlo. Sus lecturas de la página original se siguen comparando con la placa sin `bulk`; las nuevas están grabadas aparte.
+
 ## Defectos conocidos, sin corregir
 
 Se dejan como están para que las lecturas grabadas coincidan con las de hoy. Se corrigen después de la fase 1, en commits aparte.
 
-- El motor común no simula la carga que conserva el condensador principal al desenchufar ni bloquea la continuidad mientras dura. La fuente conmutada de la lección 01 sí. Desde el paso 4 el motor sabe hacerlo con el campo `bulk`: falta activarlo en la placa Samsung, lo que cambia sus lecturas.
 - El modo continuidad muestra caídas de diodo en voltios, que corresponden al modo diodo.
 - El multímetro no distingue la polaridad de las puntas.
 - A 375 px de ancho, las lecciones con laboratorio se desbordan en horizontal y el texto de la vista 2D es ilegible.

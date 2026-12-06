@@ -1,14 +1,13 @@
-// Las placas del sitio construido miden exactamente lo mismo que la página original.
-// Requiere haber ejecutado antes «npm run build». Para ver más diferencias:
+// Las placas del sitio construido miden exactamente lo mismo que la página original. Las placas privadas con
+// referenciaSin se comparan además, completas, con sus lecturas actuales (ver privateBoards en tools/lib/readings.mjs).
+// Requiere haber ejecutado antes «npm run build» (y «npm run build:privado»). Para ver más diferencias:
 //   node tools/record-readings.mjs --comparar apps/web/dist
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import path from 'node:path';
-import { ROOT, launch } from '../../../tools/lib/browser.mjs';
-import { PRIVATE_SITE, PUBLIC_BOARDS, compare, privateBoards, record } from '../../../tools/lib/readings.mjs';
+import { launch } from '../../../tools/lib/browser.mjs';
+import { PUBLIC_BOARDS, compare, privateBoards, record } from '../../../tools/lib/readings.mjs';
 
-const DIST = path.join(ROOT, 'apps/web/dist');
 let browser;
 before(async () => { browser = await launch(); });
 after(() => browser?.close());
@@ -17,7 +16,7 @@ after(() => browser?.close());
 for (const board of [...PUBLIC_BOARDS, ...privateBoards()]) {
   test(`lecturas de la placa ${board.nombre}`, async () => {
     const expected = JSON.parse(fs.readFileSync(board.fixture, 'utf8'));
-    const { total, diffs } = compare(expected, await record(browser, board.privada ? PRIVATE_SITE : DIST, board));
+    const { total, diffs } = compare(expected, await record(browser, board.sitio, board));
     assert.equal(diffs.length, 0, `${diffs.length} diferencias de ${total}:\n${diffs.slice(0, 5).join('\n')}`);
   });
 }

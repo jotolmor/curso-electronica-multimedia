@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, launch } from '../../../tools/lib/browser.mjs';
-import { PRIVATE_ORIGINAL, PRIVATE_SITE, PUBLIC_BOARDS, privateBoards } from '../../../tools/lib/readings.mjs';
+import { PUBLIC_BOARDS, privateBoards } from '../../../tools/lib/readings.mjs';
 import { changedPixels, compareShots, shootLab, visibleText } from '../../../tools/lib/visual.mjs';
 
 const outDir = board => path.join(ROOT, board.privada ? 'private-boards' : '', 'capturas/diferencias');
@@ -16,11 +16,12 @@ let browser;
 before(async () => { browser = await launch(); });
 after(() => browser?.close());
 
-for (const board of [...PUBLIC_BOARDS, ...privateBoards()]) {
+// Las grabaciones «(actual)» de las placas privadas no tienen página original con la que compararse
+for (const board of [...PUBLIC_BOARDS, ...privateBoards().filter(b => b.referencia)]) {
   test(`aspecto de la placa ${board.nombre}`, async () => {
     const [a, b] = await Promise.all([
-      shootLab(browser, board.privada ? PRIVATE_ORIGINAL : path.join(ROOT, 'curso/index.html'), board),
-      shootLab(browser, board.privada ? PRIVATE_SITE : path.join(ROOT, 'apps/web/dist'), board),
+      shootLab(browser, board.privada ? board.fuente : path.join(ROOT, 'curso/index.html'), board),
+      shootLab(browser, board.sitio, board),
     ]);
     assert.ok(Object.keys(a).length > 100);
     // La prueba no valdría nada si el 3D saliera en blanco

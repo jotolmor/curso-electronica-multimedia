@@ -1,6 +1,7 @@
 // Graba las lecturas de referencia de cada placa, o las compara con una copia del curso.
 //
-//   node tools/record-readings.mjs [placa...]                     graba desde private-boards/original
+//   node tools/record-readings.mjs [placa...]                     graba desde private-boards/original (las placas
+//                                                                  «(actual)», desde el sitio privado)
 //   node tools/record-readings.mjs --comparar <html|carpeta> [placa...]
 //
 // Una grabación existente no se cambia salvo con --sobrescribir: es la referencia de toda la fase 1.
@@ -16,13 +17,12 @@ const { values, positionals } = parseArgs({
 });
 const boards = [...PUBLIC_BOARDS, ...privateBoards()].filter(b => !positionals.length || positionals.includes(b.nombre));
 if (!boards.length) throw new Error('Ninguna placa con ese nombre.');
-const source = values.comparar ?? PRIVATE_ORIGINAL;
-if (!fs.existsSync(source)) throw new Error('No existe ' + source);
 
 const browser = await launch();
 try {
   for (const board of boards) {
-    const t = Date.now();
+    const t = Date.now(), source = values.comparar ?? board.fuente ?? PRIVATE_ORIGINAL;
+    if (!fs.existsSync(source)) throw new Error('No existe ' + source);
     const data = await record(browser, source, board);
     const exists = fs.existsSync(board.fixture);
     const { total, diffs } = compare(exists ? JSON.parse(fs.readFileSync(board.fixture, 'utf8')) : data, data);

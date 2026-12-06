@@ -59,7 +59,8 @@ test('nombres: reservados, repetidos y desconocidos', () => {
   rejects(d => { d.vars.on = '1'; }, /^vars\/on: «on» ya está definido como interruptor/);
   rejects(d => { d.conditions.no = 'false'; }, /«no» está reservado/);
   rejects(d => { d.live = 'encendido'; }, /^live: nombre desconocido «encendido»/);
-  rejects(d => { d.vars.x = 'v * 2'; }, /^vars\/x: nombre desconocido «v»/, 'v solo existe con bulk');
+  rejects(d => { d.vars.v = '1'; }, /^vars\/v: «v» ya está definido como nombre del motor/);
+  assert.deepEqual(errorsOf(d => { d.vars.x = 'v * 2'; }), [], 'v existe también sin bulk (vale 0)');
   assert.deepEqual(errorsOf(d => { d.bulk = { volts: 12, feeds: 'on', tau: '2' }; d.vars.x = 'v * 2'; }), []);
 });
 

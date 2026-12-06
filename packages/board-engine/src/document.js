@@ -19,7 +19,7 @@ export function compileBoard(doc, lang = 'es') {
   const base = S => name => {
     if (name === 'f') return S.f;
     if (name === 'time') return S.time;
-    if (name === 'v' && doc.bulk) return S.v;
+    if (name === 'v') return S.v ?? 0; // sin bulk vale siempre 0
     if (stateKeys.has(name)) return S[name];
     if (Object.hasOwn(faultVars, name)) {
       const set = faultSet[S.f];

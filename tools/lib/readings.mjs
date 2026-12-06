@@ -10,23 +10,37 @@ export const PUBLIC_BOARDS = [
   { nombre: 'conmutada', seccion: 'seguridad', raiz: '#seguridad .sim', condensador: true },
   { nombre: 'lineal', seccion: 'placa3d', raiz: '#labLin' },
   { nombre: 'transistor', seccion: 'placa3d', raiz: '#labTr' },
-].map(b => ({ ...b, fixture: path.join(ROOT, 'packages/board-engine/test/fixtures', b.nombre + '.json') }));
+].map(b => ({ ...b, sitio: path.join(ROOT, 'apps/web/dist'), fixture: path.join(ROOT, 'packages/board-engine/test/fixtures', b.nombre + '.json') }));
 
-// Sitio con las placas privadas, de «npm run build:privado», y página original completa
+// Sitio con las placas privadas, de «npm run build:privado», el mismo con las placas como las grabó la página original,
+// y página original completa
 export const PRIVATE_SITE = path.join(ROOT, 'private-boards/sitio');
+export const PRIVATE_REFERENCE_SITE = path.join(ROOT, 'private-boards/sitio-referencia');
 export const PRIVATE_ORIGINAL = path.join(ROOT, 'private-boards/original/index.html');
 
-// Cada placa privada describe cómo grabarla en private-boards/<placa>/grabacion.json
+// Cada placa privada describe cómo grabarla en private-boards/<placa>/grabacion.json. sitio es la copia que se compara
+// con las lecturas grabadas y fuente, la página de la que se graban.
+// Con referenciaSin (campos que la página original no tenía, por ejemplo bulk), la placa da dos grabaciones: la de
+// referencia, de la página original, comparada con el sitio sin esos campos; y la de la placa completa, «(actual)»,
+// grabada del propio sitio en fixtures/lecturas-actuales.json. Con bulk se graba también la carga del condensador.
 export function privateBoards() {
   const base = path.join(ROOT, 'private-boards');
   if (!fs.existsSync(base)) return [];
   return fs.readdirSync(base)
     .filter(d => fs.existsSync(path.join(base, d, 'grabacion.json')))
-    .map(d => ({
-      ...JSON.parse(fs.readFileSync(path.join(base, d, 'grabacion.json'), 'utf8')),
-      privada: true,
-      fixture: path.join(base, d, 'fixtures/lecturas.json'),
-    }));
+    .flatMap(d => {
+      const g = JSON.parse(fs.readFileSync(path.join(base, d, 'grabacion.json'), 'utf8'));
+      const reference = {
+        ...g, privada: true, referencia: true, sitio: g.referenciaSin ? PRIVATE_REFERENCE_SITE : PRIVATE_SITE,
+        fuente: PRIVATE_ORIGINAL, fixture: path.join(base, d, 'fixtures/lecturas.json'),
+      };
+      if (!g.referenciaSin) return [reference];
+      return [reference, {
+        nombre: g.nombre + ' (actual)', seccion: g.seccion, raiz: g.raiz, privada: true, referencia: false,
+        condensador: g.referenciaSin.includes('bulk'), sitio: PRIVATE_SITE, fuente: PRIVATE_SITE,
+        fixture: path.join(base, d, 'fixtures/lecturas-actuales.json'),
+      }];
+    });
 }
 
 /* Antes de cargar la página: reloj y animación a mano, sonido contado y WebGL simulado */

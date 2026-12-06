@@ -37,7 +37,7 @@ Los estilos (`.sim`, `.lab3d`, `.lab2d`, `.msg`…) están en `apps/web/src/styl
 | `anim(S, K)` | Opcional. Anima la placa con lo que `mk` guardó en `K.keep` |
 | `split`, `zone(clave)`, `gndOf('ent' \| 'out')`, `hot(clave, S)` | Placas con primario aislado: posición de la barrera, zona (`p` o `s`), masa del primario y del secundario, y tensión peligrosa |
 | `zones`, `slot` | Opcional. Rótulos del primario y el secundario, `[texto, x en 3D, x en 2D, ancho en 3D]`, y ranura de aislamiento en 2D, `[x0, z0, x1, z1]` |
-| `bulk` | Opcional. Condensador principal que conserva la carga: `{ volts, feeds(S), tau(S) }`, con la tensión de carga, si le llega energía y los segundos de su descarga natural. Añade el botón «Descargar condensador» y su línea de estado, e impide medir continuidad en el primario y soldar mientras tenga carga. Su tensión es `S.v` |
+| `bulk` | Opcional. Condensador principal que conserva la carga: `{ volts, feeds(S), tau(S) }`, con la tensión de carga, si le llega energía y los segundos de su descarga natural. Añade el botón «Descargar condensador» y su línea de estado, e impide medir continuidad en el primario y soldar mientras tenga carga. Su tensión es `S.v`, que en las placas sin `bulk` vale siempre 0 |
 | `across(clave, modo, S)` | Opcional. Tensión con las dos puntas en el mismo componente |
 | `jp`, `pads` | Opcional. Puentes, `[inicio, fin, referencia, [dx, dy] del texto]`, y pastillas que solo se dibujan |
 | `camera`, `meter` | Opcional. Posición inicial de la cámara y del multímetro en 3D |
