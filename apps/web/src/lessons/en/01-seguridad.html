@@ -1,0 +1,43 @@
+<section class="mod" id="seguridad">
+<div class="eyebrow">Lesson 01 · Basic</div>
+<h2>Safety</h2>
+<p>It is the current flowing through the body that does the damage. With dry skin, voltages below about 50 V AC or 120 V DC are considered low risk. The 230 V mains and the inside of a switch-mode power supply can kill.</p>
+<div class="warn"><b>Main rule.</b> Unplug before touching. With the device open and plugged in you only measure, with one hand, knowing where each probe is.</div>
+<h3>Hazards you must know</h3>
+<ul>
+<li><b>Main capacitor of switch-mode power supplies.</b> It charges to about 325 V DC and can hold the charge for minutes after unplugging. Discharge it with a 2 to 10 kΩ, 5 W resistor, and confirm with the multimeter that it is below 5 V.</li>
+<li><b>Primary side and secondary side.</b> The primary is connected to the mains. On the board there is usually a copper-free strip that separates them, crossed only by the transformer and the optocouplers.</li>
+<li><b>Oscilloscope ground.</b> The ground clip is connected to the earth of the outlet. If you connect it to the primary side you cause a short circuit. Use an isolation transformer for the device under test or a differential probe.</li>
+<li><b>Devices you should not open without specific training.</b> Microwave ovens (high-voltage capacitor above 2000 V), CRT televisions and solar inverters.</li>
+<li><b>Lithium batteries.</b> Do not puncture them, do not short them and do not charge them if they are swollen.</li>
+</ul>
+<h3>3D lab: switch-mode power supply and multimeter</h3>
+<p>Here you can do without risk what demands the utmost care on a real bench. The board is a 12 V switch-mode power supply. The red area is the primary, connected to the mains. The light strip is the isolation barrier, crossed only by the transformer and the optocoupler.</p>
+<div class="sim"><h4>Switch-mode power supply in operation</h4>
+<div id="labCon"></div></div>
+<p>In the 3D view, drag to rotate, use the wheel or pinch to zoom in and drag with the right button to move the board; the “3D drag” button switches the left button between rotating and moving. The spheres show the path of the energy: orange on the primary, green on the secondary and blue in the feedback. The 2D view reproduces a single-sided board: the copper traces run underneath and the components on top. That is why the copper side appears mirrored, just like when you turn a real board over, and trace crossings are solved with wire jumpers (J1 and J2). The state selector includes one fault for each of the fifteen components: enable them one by one and watch where the current stops. Hover over a component to see its designator, name and properties. Choose which probe you place and click a component. With the black probe on automatic, it rests on the ground of the area you are measuring. If you place it yourself, you can measure across a component (both probes on it) or between two points of the same area.</p>
+<h3>Guided exercises</h3>
+<ol>
+<li><b>The invisible charge.</b> Plug in, measure the main capacitor in V DC and unplug. Watch how long it takes to drop below 50 V. Repeat with the startup resistor fault: since the supply does not switch, nothing drains that charge and the capacitor stays dangerous for much longer.</li>
+<li><b>The classic mistake.</b> With the supply plugged in, switch to continuity and touch a point. The multimeter shows an error: measuring resistance with voltage present destroys the instrument and can cause a shock.</li>
+<li><b>Discharge and check.</b> Unplug, click “Discharge capacitor”, confirm in V DC that it reads less than 5 V and only then measure in diode mode.</li>
+<li><b>AC or DC.</b> Measure the mains input in V AC and the capacitor in V DC. Try it the other way round and notice the misleading reading: 0 V in the wrong mode does not mean there is no voltage.</li>
+<li><b>Diagnose each fault.</b> Select a fault and follow the chain: input, fuse, main capacitor, control supply, output. The fault lies between the last correct point and the first incorrect one.</li>
+<li><b>Measuring off the board.</b> On the board, components in parallel distort the reading. With the supply unplugged and discharged, measure the startup resistors R1-R2 and the diode D1 in continuity mode. Then select them, click “Extract component” and measure again: the reading changes. Repeat with the startup resistor fault and the shorted diode fault to see how extraction confirms the diagnosis.</li>
+<li><b>Separate grounds.</b> Place the red probe on the output and the black probe on the main capacitor. The multimeter shows a floating reading: there is no common reference between primary and secondary.</li>
+</ol>
+<div class="tw"><table><tr><th>Fault</th><th>What you will see in the simulation</th><th>Risk to you</th></tr>
+<tr><td>Shorted MOSFET and blown fuse</td><td>Blackened fuse, no voltage after the fuse, MOSFET at 0 V in diode mode</td><td>Low with the fuse open. If you replace it without repairing, the fault repeats violently</td></tr>
+<tr><td>Open startup resistor</td><td>322 V on the capacitor, 0 V on the control, no switching</td><td>High: the capacitor stays charged for minutes after unplugging</td></tr>
+<tr><td>Shorted secondary diode</td><td>Short bursts of switching, output at 0.1 V</td><td>The primary still has 322 V even though the output is dead</td></tr>
+<tr><td>Worn-out output capacitors</td><td>Bulging tops, 11.4 V with high ripple</td><td>The usual for working on the primary</td></tr>
+<tr><td>Open optocoupler</td><td>The output rises to 16 V and the protection cuts out, in cycles</td><td>Overvoltage on the output: disconnect the load before testing</td></tr></table></div>
+<h3>Work habits</h3>
+<ul>
+<li>Clear desk, insulating surface, safety glasses when soldering and when cutting leads.</li>
+<li>Ventilation or a fume extractor. Wash your hands after soldering.</li>
+<li>Antistatic wrist strap when handling integrated circuits, memory chips and MOSFETs.</li>
+<li>First power-up after a power supply repair: with an incandescent light bulb in series or a current-limited supply.</li>
+<li>A 30 mA residual-current device (RCD) on the workbench outlet.</li>
+</ul>
+</section>

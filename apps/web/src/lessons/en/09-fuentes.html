@@ -1,0 +1,38 @@
+<section class="mod" id="fuentes">
+<div class="eyebrow">Lesson 09 · Intermediate</div>
+<h2>Power supplies</h2>
+<p>Most devices that reach a repair bench have the fault in the power supply. Understanding it well is the most profitable investment of the course.</p>
+<h3>Linear power supply</h3>
+<p>Transformer, bridge rectifier, filter capacitor and regulator. Simple and quiet, but heavy and inefficient: the regulator dissipates (Vin − Vout) · I as heat.</p>
+<h3>Flyback switch-mode power supply</h3>
+<svg class="dg" viewBox="0 0 720 210" width="720" role="img" aria-label="Block diagram of a switch-mode power supply">
+<g><rect class="b" x="5" y="40" width="90" height="50"/><text x="14" y="62">Fuse</text><text x="14" y="80">EMI filter</text>
+<rect class="b" x="120" y="40" width="90" height="50"/><text x="130" y="62">Bridge</text><text x="130" y="80">rectifier</text>
+<rect class="b" x="235" y="40" width="90" height="50"/><text x="243" y="62">Capacitor</text><text x="243" y="80">325 V</text>
+<rect class="b" x="350" y="40" width="90" height="50"/><text x="360" y="62">MOSFET</text><text x="360" y="80">+ PWM</text>
+<rect class="b" x="465" y="40" width="90" height="50"/><text x="474" y="62">Transfor-</text><text x="474" y="80">mer</text>
+<rect class="b" x="580" y="40" width="130" height="50"/><text x="588" y="62">Schottky +</text><text x="588" y="80">output filter</text>
+<rect class="b" x="395" y="140" width="250" height="44"/><text x="405" y="167">Feedback: TL431 + optocoupler</text></g>
+<path class="w" d="M95 65H120M210 65H235M325 65H350M440 65H465M555 65H580M645 90V140M395 162H380V90"/>
+<text x="5" y="20">PRIMARY (connected to mains)</text><text x="520" y="20">SECONDARY (isolated)</text>
+<path d="M510 28V120" stroke="var(--warn)" stroke-width="2" stroke-dasharray="6 5"/></svg>
+<ol>
+<li>The mains is rectified and charges the main capacitor to about 325 V.</li>
+<li>The PWM controller switches the MOSFET at tens of kilohertz across the transformer primary.</li>
+<li>The secondary is rectified with a fast diode and filtered with low-ESR electrolytics.</li>
+<li>The TL431 compares the output with its 2.5 V reference and, through the optocoupler, tells the controller how much to conduct.</li>
+</ol>
+<h3>DC-DC converters</h3>
+<ul>
+<li><b>Buck:</b> lowers the voltage. Found in motherboards, televisions and chargers.</li>
+<li><b>Boost:</b> raises it. LED backlighting and batteries.</li>
+<li><b>LDO:</b> low-dropout linear regulator for low-current rails.</li>
+</ul>
+<h3>What to measure in a power supply</h3>
+<div class="tw"><table><tr><th>Point</th><th>Expected value</th></tr>
+<tr><td>Main capacitor</td><td>310 to 325 V DC</td></tr>
+<tr><td>PWM controller supply</td><td>10 to 20 V depending on the model</td></tr>
+<tr><td>TL431 reference</td><td>2.5 V</td></tr>
+<tr><td>Outputs</td><td>Rated value ±5%, with ripple of tens of millivolts</td></tr></table></div>
+<div class="warn"><b>Caution.</b> Measurements on the primary are made with mains voltage present. Only make them once you have mastered the safety lesson, with an isolation transformer and without touching the board.</div>
+</section>

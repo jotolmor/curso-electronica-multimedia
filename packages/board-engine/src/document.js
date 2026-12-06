@@ -3,6 +3,7 @@
 // El documento debe haber pasado el validador; aquí solo se analiza lo necesario para ejecutarlo.
 import * as THREE from 'three';
 import { parse, parseTemplate, scope } from './expr.js';
+import { translator } from './i18n.js';
 import { SHAPES } from './shapes.js';
 
 export function compileBoard(doc, lang = 'es') {
@@ -55,7 +56,9 @@ export function compileBoard(doc, lang = 'es') {
   const dc = rules(doc.readings.dc), ac = rules(doc.readings.ac);
   const across = doc.readings.across && { dc: rules(doc.readings.across.dc), ac: rules(doc.readings.across.ac) };
 
+  const t = translator(lang);
   const c = {
+    t, lang: t.lang,
     W: doc.size[0], D: doc.size[1], gnd: doc.gnd, seq: doc.seq, state: { ...doc.state },
     btns: doc.buttons.map(b => ({ k: b.k, a: tx(b.off), b: tx(b.on), ...(b.power && { pw: 1 }) })),
     ok: tx(doc.ok),
@@ -64,7 +67,7 @@ export function compileBoard(doc, lang = 'es') {
       k: p.k, ref: p.ref, name: tx(p.name), info: tx(p.info), bad: tx(p.bad), pr: tx(p.props),
       x: p.x, z: p.z, h: p.h, sz: p.size, ...(p.round && { rnd: 1 }), mk: shapeOf(p.shape),
     })),
-    faults: Object.fromEntries(doc.faults.map(f => [f.id, { t: tx(f.title), c: f.part, x: tx(f.text) }])),
+    faults: Object.fromEntries(doc.faults.map(f => [f.id, { t: tx(f.title), es: f.title.es, c: f.part, x: tx(f.text) }])),
     IN: table(doc.in), OUT: table(doc.out),
     cd: Object.fromEntries(Object.keys(doc.conditions).map(k => [k, S => !!env(S)(k)])),
     nets: doc.nets.map(n => [n.path, n.width, n.kind, n.pads, n.volt, n.flow, n.node]),

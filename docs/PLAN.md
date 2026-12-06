@@ -88,7 +88,7 @@ Reglas: validación de cada entrada con esquema; límite de peticiones por IP en
 
 ## Traducción
 
-Google Cloud Translation (edición Advanced) con glosario de términos de electrónica. Gratis hasta 500.000 caracteres al mes. Las traducciones se guardan en archivos y se revisan antes de publicar; no se traduce al vuelo.
+La hace Claude en las sesiones de trabajo, con un glosario de términos de electrónica (`i18n/glosario.csv`), sin API de traducción ni coste aparte. Las traducciones se guardan en archivos y se revisan antes de publicar; no se traduce al vuelo.
 
 ## Costes
 

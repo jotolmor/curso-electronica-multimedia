@@ -1,5 +1,6 @@
 // Desplazamiento de las placas en las cuatro direcciones: flechas del teclado y botones
 import * as THREE from 'three';
+import { translator } from './i18n.js';
 
 export const DIR = {
   ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1],
@@ -18,9 +19,10 @@ export function pan3(camera, orbit, sx, sy) {
   if (orbit) orbit.target.add(v);
 }
 
-export function keys3(el, camera, orbit) {
+export function keys3(el, camera, orbit, lang = 'es') {
+  const t = translator(lang);
   el.tabIndex = 0;
-  el.setAttribute('aria-label', 'Placa en 3D. Usa las flechas del teclado para moverla.');
+  el.setAttribute('aria-label', t('Placa en 3D. Usa las flechas del teclado para moverla.'));
   el.addEventListener('keydown', e => {
     const q = DIR[e.key];
     if (!q || e.key.length < 2) return;

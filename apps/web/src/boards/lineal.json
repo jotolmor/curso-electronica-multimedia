@@ -1,16 +1,17 @@
 {
   "schema": 1,
   "id": "lineal",
-  "ficha": { "name": { "es": "Fuente lineal de 5 V" }, "didactic": true },
+  "ficha": { "name": { "es": "Fuente lineal de 5 V", "en": "5 V linear power supply" }, "didactic": true },
   "size": [10.4, 6.4],
   "gnd": [0.6, -0.4],
   "seq": ["ent", "fus", "pte", "cap", "reg", "out", "res", "led"],
   "state": { "on": false },
   "buttons": [
-    { "k": "on", "off": { "es": "Alimentar placa" }, "on": { "es": "Cortar alimentación" }, "power": true }
+    { "k": "on", "off": { "es": "Alimentar placa", "en": "Power the board" }, "on": { "es": "Cortar alimentación", "en": "Cut power" }, "power": true }
   ],
   "ok": {
-    "es": "Funcionamiento normal. Los 12 V de alterna se rectifican en el puente, el condensador los filtra a unos 15,6 V y el regulador entrega 5 V estables al LED y a la salida."
+    "es": "Funcionamiento normal. Los 12 V de alterna se rectifican en el puente, el condensador los filtra a unos 15,6 V y el regulador entrega 5 V estables al LED y a la salida.",
+    "en": "Normal operation. The 12 V AC is rectified by the bridge, the capacitor filters it to about 15.6 V and the regulator delivers a stable 5 V to the LED and the output."
   },
   "live": "on",
   "conditions": {
@@ -25,10 +26,10 @@
     {
       "k": "ent",
       "ref": "CN1",
-      "name": { "es": "Entrada de alterna" },
-      "info": { "es": "Recibe los 12 V de alterna del transformador." },
-      "bad": { "es": "Borne flojo o soldadura agrietada." },
-      "props": { "es": "Regleta de 2 polos, 12 V de alterna" },
+      "name": { "es": "Entrada de alterna", "en": "AC input" },
+      "info": { "es": "Recibe los 12 V de alterna del transformador.", "en": "Receives the 12 V AC from the transformer." },
+      "bad": { "es": "Borne flojo o soldadura agrietada.", "en": "Loose terminal or cracked solder joint." },
+      "props": { "es": "Regleta de 2 polos, 12 V de alterna", "en": "2-pole terminal block, 12 V AC" },
       "x": -4.3,
       "z": 1.2,
       "h": 0.9,
@@ -40,10 +41,10 @@
     {
       "k": "fus",
       "ref": "F1",
-      "name": { "es": "Fusible" },
-      "info": { "es": "Protege contra sobrecorriente." },
-      "bad": { "es": "Fundido por un cortocircuito aguas abajo." },
-      "props": { "es": "F1A 250 V, rápido, 5×20 mm" },
+      "name": { "es": "Fusible", "en": "Fuse" },
+      "info": { "es": "Protege contra sobrecorriente.", "en": "Protects against overcurrent." },
+      "bad": { "es": "Fundido por un cortocircuito aguas abajo.", "en": "Blown by a short circuit downstream." },
+      "props": { "es": "F1A 250 V, rápido, 5×20 mm", "en": "F1A 250 V, fast-acting, 5×20 mm" },
       "x": -3.6,
       "z": -1.5,
       "h": 0.7,
@@ -57,10 +58,10 @@
     {
       "k": "pte",
       "ref": "BD1",
-      "name": { "es": "Puente rectificador" },
-      "info": { "es": "Convierte la alterna en continua pulsante." },
-      "bad": { "es": "Un diodo abierto: baja la tensión y aparece rizado a 50 Hz." },
-      "props": { "es": "Puente de 1,5 A y 100 V" },
+      "name": { "es": "Puente rectificador", "en": "Bridge rectifier" },
+      "info": { "es": "Convierte la alterna en continua pulsante.", "en": "Converts AC into pulsating DC." },
+      "bad": { "es": "Un diodo abierto: baja la tensión y aparece rizado a 50 Hz.", "en": "One diode open: the voltage drops and 50 Hz ripple appears." },
+      "props": { "es": "Puente de 1,5 A y 100 V", "en": "1.5 A, 100 V bridge" },
       "x": -1.6,
       "z": -1.5,
       "h": 0.8,
@@ -72,10 +73,10 @@
     {
       "k": "cap",
       "ref": "C1",
-      "name": { "es": "Condensador de filtro" },
-      "info": { "es": "Alisa la tensión rectificada." },
-      "bad": { "es": "Seco: tensión media baja y rizado enorme." },
-      "props": { "es": "2200 µF, 25 V, 85 °C" },
+      "name": { "es": "Condensador de filtro", "en": "Filter capacitor" },
+      "info": { "es": "Alisa la tensión rectificada.", "en": "Smooths the rectified voltage." },
+      "bad": { "es": "Seco: tensión media baja y rizado enorme.", "en": "Dried out: low average voltage and huge ripple." },
+      "props": { "es": "2200 µF, 25 V, 85 °C", "en": "2200 µF, 25 V, 85 °C" },
       "x": 0.6,
       "z": -1.3,
       "h": 2,
@@ -89,10 +90,10 @@
     {
       "k": "reg",
       "ref": "U1",
-      "name": { "es": "Regulador 7805" },
-      "info": { "es": "Entrega 5 V estables y disipa en calor la tensión sobrante." },
-      "bad": { "es": "Abierto, o en protección térmica por un corto en la salida." },
-      "props": { "es": "7805: 5 V y 1 A, TO-220, entrada de 7 a 25 V" },
+      "name": { "es": "Regulador 7805", "en": "7805 regulator" },
+      "info": { "es": "Entrega 5 V estables y disipa en calor la tensión sobrante.", "en": "Delivers a stable 5 V and dissipates the excess voltage as heat." },
+      "bad": { "es": "Abierto, o en protección térmica por un corto en la salida.", "en": "Open, or in thermal protection because of a short on the output." },
+      "props": { "es": "7805: 5 V y 1 A, TO-220, entrada de 7 a 25 V", "en": "7805: 5 V and 1 A, TO-220, 7 to 25 V input" },
       "x": 2.7,
       "z": -1.5,
       "h": 2.1,
@@ -105,10 +106,10 @@
     {
       "k": "res",
       "ref": "R1",
-      "name": { "es": "Resistencia del LED" },
-      "info": { "es": "Limita la corriente del LED a unos 9 mA." },
-      "bad": { "es": "Abierta por sobrecarga." },
-      "props": { "es": "330 Ω, 0,25 W, 5 %" },
+      "name": { "es": "Resistencia del LED", "en": "LED resistor" },
+      "info": { "es": "Limita la corriente del LED a unos 9 mA.", "en": "Limits the LED current to about 9 mA." },
+      "bad": { "es": "Abierta por sobrecarga.", "en": "Open from overload." },
+      "props": { "es": "330 Ω, 0,25 W, 5 %", "en": "330 Ω, 0.25 W, 5%" },
       "x": 2.6,
       "z": 1,
       "h": 0.6,
@@ -120,10 +121,10 @@
     {
       "k": "led",
       "ref": "LED1",
-      "name": { "es": "LED indicador" },
-      "info": { "es": "Se enciende cuando hay 5 V en la salida." },
-      "bad": { "es": "Abierto: el equipo funciona pero parece apagado." },
-      "props": { "es": "LED rojo de 5 mm, 2 V y 20 mA" },
+      "name": { "es": "LED indicador", "en": "Indicator LED" },
+      "info": { "es": "Se enciende cuando hay 5 V en la salida.", "en": "Lights up when there are 5 V on the output." },
+      "bad": { "es": "Abierto: el equipo funciona pero parece apagado.", "en": "Open: the equipment works but looks switched off." },
+      "props": { "es": "LED rojo de 5 mm, 2 V y 20 mA", "en": "5 mm red LED, 2 V and 20 mA" },
       "x": 4.2,
       "z": 1,
       "h": 0.9,
@@ -135,10 +136,10 @@
     {
       "k": "out",
       "ref": "CN2",
-      "name": { "es": "Salida de 5 V" },
-      "info": { "es": "Bornes de salida hacia el equipo alimentado." },
-      "bad": { "es": "Cortocircuito en la carga: el regulador se protege." },
-      "props": { "es": "Regleta de 2 polos, 5 V y 1 A" },
+      "name": { "es": "Salida de 5 V", "en": "5 V output" },
+      "info": { "es": "Bornes de salida hacia el equipo alimentado.", "en": "Output terminals to the powered equipment." },
+      "bad": { "es": "Cortocircuito en la carga: el regulador se protege.", "en": "Short circuit in the load: the regulator protects itself." },
+      "props": { "es": "Regleta de 2 polos, 5 V y 1 A", "en": "2-pole terminal block, 5 V and 1 A" },
       "x": 4.4,
       "z": -1.4,
       "h": 0.9,
@@ -231,48 +232,48 @@
       {
         "parts": ["ent", "fus"],
         "when": "on",
-        "show": { "screen": "0.0 V", "text": { "es": "0 V en continua. Aquí la tensión es alterna: cambia a V alterna." } }
+        "show": { "screen": "0.0 V", "text": { "es": "0 V en continua. Aquí la tensión es alterna: cambia a V alterna.", "en": "0 V DC. The voltage here is AC: switch to V AC." } }
       },
-      { "parts": ["ent", "fus"], "show": { "screen": "0.0 V", "text": { "es": "0 V en continua." } } },
+      { "parts": ["ent", "fus"], "show": { "screen": "0.0 V", "text": { "es": "0 V en continua.", "en": "0 V DC." } } },
       { "when": "!ac1", "show": "0.0 V" },
       {
         "parts": ["pte", "cap"],
         "when": "f == 'l3'",
-        "show": { "screen": "14.2 V", "text": { "es": "14,2 V con 1,9 Vpp de rizado a 50 Hz." } }
+        "show": { "screen": "14.2 V", "text": { "es": "14,2 V con 1,9 Vpp de rizado a 50 Hz.", "en": "14.2 V with 1.9 Vpp of ripple at 50 Hz." } }
       },
       {
         "parts": ["pte", "cap"],
         "when": "f == 'l4'",
-        "show": { "screen": "9.8 V", "text": { "es": "9,8 V de media con 14 Vpp de rizado." } }
+        "show": { "screen": "9.8 V", "text": { "es": "9,8 V de media con 14 Vpp de rizado.", "en": "9.8 V average with 14 Vpp of ripple." } }
       },
       {
         "parts": ["pte", "cap"],
         "when": "f == 'l5'",
-        "show": { "screen": "16.9 V", "text": { "es": "16,9 V casi sin rizado: no hay consumo." } }
+        "show": { "screen": "16.9 V", "text": { "es": "16,9 V casi sin rizado: no hay consumo.", "en": "16.9 V with almost no ripple: there is no load." } }
       },
       {
         "parts": ["pte", "cap"],
         "when": "f == 'l8'",
-        "show": { "screen": "13.9 V", "text": { "es": "13,9 V con 2,6 Vpp de rizado: consumo excesivo." } }
+        "show": { "screen": "13.9 V", "text": { "es": "13,9 V con 2,6 Vpp de rizado: consumo excesivo.", "en": "13.9 V with 2.6 Vpp of ripple: excessive load." } }
       },
-      { "parts": ["pte", "cap"], "show": { "screen": "15.6 V", "text": { "es": "15,6 V con 0,4 Vpp de rizado." } } },
+      { "parts": ["pte", "cap"], "show": { "screen": "15.6 V", "text": { "es": "15,6 V con 0,4 Vpp de rizado.", "en": "15.6 V with 0.4 Vpp of ripple." } } },
       { "parts": ["reg", "out"], "when": "f == 'l5'", "show": "0.0 V" },
       {
         "parts": ["reg", "out"],
         "when": "f == 'l8'",
-        "show": { "screen": "0.3 V", "text": { "es": "0,3 V: la salida está en cortocircuito." } }
+        "show": { "screen": "0.3 V", "text": { "es": "0,3 V: la salida está en cortocircuito.", "en": "0.3 V: the output is short-circuited." } }
       },
       {
         "parts": ["reg", "out"],
         "when": "f == 'l4'",
-        "show": { "screen": "4.1 V", "text": { "es": "5 V con caídas hasta 3 V cada 10 ms." } }
+        "show": { "screen": "4.1 V", "text": { "es": "5 V con caídas hasta 3 V cada 10 ms.", "en": "5 V with dips down to 3 V every 10 ms." } }
       },
       { "parts": ["reg", "out"], "show": "5.00 V" },
       {
         "when": "f == 'l7' && v5",
-        "show": { "screen": "5.00 V", "text": { "es": "5,00 V en el ánodo: no circula corriente y no hay caída en R1." } }
+        "show": { "screen": "5.00 V", "text": { "es": "5,00 V en el ánodo: no circula corriente y no hay caída en R1.", "en": "5.00 V at the anode: no current flows and there is no drop across R1." } }
       },
-      { "when": "li", "show": { "screen": "1.9 V", "text": { "es": "1,9 V en el ánodo del LED." } } },
+      { "when": "li", "show": { "screen": "1.9 V", "text": { "es": "1,9 V en el ánodo del LED.", "en": "1.9 V at the LED anode." } } },
       { "show": "0.0 V" }
     ],
     "ac": [
@@ -282,108 +283,108 @@
       { "parts": ["fus"], "show": "0.0 V~" },
       {
         "when": "ac1",
-        "show": { "screen": "0.0 V~", "text": { "es": "0 V en alterna. En este punto la tensión es continua: cambia a V continua." } }
+        "show": { "screen": "0.0 V~", "text": { "es": "0 V en alterna. En este punto la tensión es continua: cambia a V continua.", "en": "0 V AC. The voltage at this point is DC: switch to V DC." } }
       },
-      { "show": { "screen": "0.0 V~", "text": { "es": "0 V en alterna." } } }
+      { "show": { "screen": "0.0 V~", "text": { "es": "0 V en alterna.", "en": "0 V AC." } } }
     ]
   },
   "in": {
     "": {
-      "fus": { "screen": "0.2 Ω", "text": { "es": "0,2 Ω y pitido: fusible correcto." } },
-      "pte": { "screen": "0.60 V", "text": { "es": "0,6 V en cada diodo: correcto." } },
-      "cap": { "screen": "OL", "text": { "es": "La lectura sube hasta circuito abierto: correcto." } },
-      "reg": { "screen": "----", "text": { "es": "El regulador no se comprueba con el multímetro en modo óhmico. Mide sus tensiones." } },
-      "res": { "screen": "328 Ω", "text": { "es": "328 Ω: correcta." } },
-      "led": { "screen": "1.8 V", "text": { "es": "1,8 V y luce débilmente: correcto." } },
-      "out": { "screen": "12 kΩ", "text": { "es": "Más de 10 kΩ entre los bornes de salida: sin cortocircuito." } }
+      "fus": { "screen": "0.2 Ω", "text": { "es": "0,2 Ω y pitido: fusible correcto.", "en": "0.2 Ω and beep: fuse OK." } },
+      "pte": { "screen": "0.60 V", "text": { "es": "0,6 V en cada diodo: correcto.", "en": "0.6 V on each diode: OK." } },
+      "cap": { "screen": "OL", "text": { "es": "La lectura sube hasta circuito abierto: correcto.", "en": "The reading rises to open circuit: OK." } },
+      "reg": { "screen": "----", "text": { "es": "El regulador no se comprueba con el multímetro en modo óhmico. Mide sus tensiones.", "en": "The regulator is not checked with the multimeter in resistance mode. Measure its voltages." } },
+      "res": { "screen": "328 Ω", "text": { "es": "328 Ω: correcta.", "en": "328 Ω: OK." } },
+      "led": { "screen": "1.8 V", "text": { "es": "1,8 V y luce débilmente: correcto.", "en": "1.8 V and glows faintly: OK." } },
+      "out": { "screen": "12 kΩ", "text": { "es": "Más de 10 kΩ entre los bornes de salida: sin cortocircuito.", "en": "More than 10 kΩ between the output terminals: no short circuit." } }
     },
-    "l1": { "ent": { "screen": "OL", "text": { "es": "Sin continuidad entre el borne y su pista." } } },
-    "l2": { "fus": { "screen": "OL", "text": { "es": "Circuito abierto: fusible fundido." } } },
-    "l3": { "pte": { "screen": "OL", "text": { "es": "Tres diodos a 0,6 V y uno abierto en ambos sentidos." } } },
-    "l4": { "cap": { "screen": "OL", "text": { "es": "En modo óhmico parece correcto. Extráelo para medir su capacidad." } } },
-    "l6": { "res": { "screen": "OL", "text": { "es": "Circuito abierto: resistencia cortada." } } },
-    "l7": { "led": { "screen": "OL", "text": { "es": "Abierto en ambos sentidos." } } },
-    "l8": { "out": { "screen": "0.4 Ω", "text": { "es": "0,4 Ω entre los bornes de salida: cortocircuito." } } }
+    "l1": { "ent": { "screen": "OL", "text": { "es": "Sin continuidad entre el borne y su pista.", "en": "No continuity between the terminal and its trace." } } },
+    "l2": { "fus": { "screen": "OL", "text": { "es": "Circuito abierto: fusible fundido.", "en": "Open circuit: fuse blown." } } },
+    "l3": { "pte": { "screen": "OL", "text": { "es": "Tres diodos a 0,6 V y uno abierto en ambos sentidos.", "en": "Three diodes at 0.6 V and one open in both directions." } } },
+    "l4": { "cap": { "screen": "OL", "text": { "es": "En modo óhmico parece correcto. Extráelo para medir su capacidad.", "en": "In resistance mode it looks OK. Extract it to measure its capacitance." } } },
+    "l6": { "res": { "screen": "OL", "text": { "es": "Circuito abierto: resistencia cortada.", "en": "Open circuit: resistor open." } } },
+    "l7": { "led": { "screen": "OL", "text": { "es": "Abierto en ambos sentidos.", "en": "Open in both directions." } } },
+    "l8": { "out": { "screen": "0.4 Ω", "text": { "es": "0,4 Ω entre los bornes de salida: cortocircuito.", "en": "0.4 Ω between the output terminals: short circuit." } } }
   },
   "out": {
     "": {
-      "fus": { "screen": "0.2 Ω", "text": { "es": "0,2 Ω: fusible correcto." } },
-      "pte": { "screen": "0.60 V", "text": { "es": "0,6 V en cada uno de los cuatro diodos: correcto." } },
-      "cap": { "screen": "2150 µF", "text": { "es": "2150 µF de 2200 µF nominales y ESR de 0,05 Ω: correcto." } },
-      "reg": { "screen": "----", "text": { "es": "Fuera de placa necesita un banco de prueba: con 9 V en la entrada debe dar 5 V." } },
-      "res": { "screen": "330 Ω", "text": { "es": "330 Ω: correcta." } },
-      "led": { "screen": "1.8 V", "text": { "es": "1,8 V y luce: correcto." } }
+      "fus": { "screen": "0.2 Ω", "text": { "es": "0,2 Ω: fusible correcto.", "en": "0.2 Ω: fuse OK." } },
+      "pte": { "screen": "0.60 V", "text": { "es": "0,6 V en cada uno de los cuatro diodos: correcto.", "en": "0.6 V on each of the four diodes: OK." } },
+      "cap": { "screen": "2150 µF", "text": { "es": "2150 µF de 2200 µF nominales y ESR de 0,05 Ω: correcto.", "en": "2150 µF out of 2200 µF rated and ESR of 0.05 Ω: OK." } },
+      "reg": { "screen": "----", "text": { "es": "Fuera de placa necesita un banco de prueba: con 9 V en la entrada debe dar 5 V.", "en": "Off the board it needs a test bench: with 9 V at the input it must give 5 V." } },
+      "res": { "screen": "330 Ω", "text": { "es": "330 Ω: correcta.", "en": "330 Ω: OK." } },
+      "led": { "screen": "1.8 V", "text": { "es": "1,8 V y luce: correcto.", "en": "1.8 V and lights up: OK." } }
     },
-    "l2": { "fus": { "screen": "OL", "text": { "es": "Circuito abierto: fusible fundido." } } },
-    "l3": { "pte": { "screen": "OL", "text": { "es": "Un diodo abierto: avería confirmada." } } },
-    "l4": { "cap": { "screen": "180 µF", "text": { "es": "180 µF de 2200 µF y ESR de 12 Ω: seco, confirmado." } } },
-    "l6": { "res": { "screen": "OL", "text": { "es": "Circuito abierto: confirmada." } } },
-    "l7": { "led": { "screen": "OL", "text": { "es": "Abierto: confirmado." } } }
+    "l2": { "fus": { "screen": "OL", "text": { "es": "Circuito abierto: fusible fundido.", "en": "Open circuit: fuse blown." } } },
+    "l3": { "pte": { "screen": "OL", "text": { "es": "Un diodo abierto: avería confirmada.", "en": "One diode open: fault confirmed." } } },
+    "l4": { "cap": { "screen": "180 µF", "text": { "es": "180 µF de 2200 µF y ESR de 12 Ω: seco, confirmado.", "en": "180 µF out of 2200 µF and ESR of 12 Ω: dried out, confirmed." } } },
+    "l6": { "res": { "screen": "OL", "text": { "es": "Circuito abierto: confirmada.", "en": "Open circuit: confirmed." } } },
+    "l7": { "led": { "screen": "OL", "text": { "es": "Abierto: confirmado.", "en": "Open: confirmed." } } }
   },
   "faults": [
     {
       "id": "l1",
       "part": "ent",
-      "title": { "es": "CN1 · Borne de entrada flojo" },
-      "text": { "es": "La alterna llega al cable pero no a la placa. Ninguna pista tiene tensión." }
+      "title": { "es": "CN1 · Borne de entrada flojo", "en": "CN1 · Loose input terminal" },
+      "text": { "es": "La alterna llega al cable pero no a la placa. Ninguna pista tiene tensión.", "en": "The AC reaches the cable but not the board. No trace has voltage." }
     },
     {
       "id": "l2",
       "part": "fus",
-      "title": { "es": "F1 · Fusible fundido" },
-      "text": { "es": "Hay 12 V de alterna antes del fusible y nada después. Busca la causa antes de reponerlo." }
+      "title": { "es": "F1 · Fusible fundido", "en": "F1 · Blown fuse" },
+      "text": { "es": "Hay 12 V de alterna antes del fusible y nada después. Busca la causa antes de reponerlo.", "en": "There is 12 V AC before the fuse and nothing after it. Find the cause before replacing it." }
     },
     {
       "id": "l3",
       "part": "pte",
-      "title": { "es": "BD1 · Un diodo del puente abierto" },
-      "text": { "es": "La rectificación pasa a ser de media onda: la tensión baja y el rizado es de 50 Hz en lugar de 100 Hz." }
+      "title": { "es": "BD1 · Un diodo del puente abierto", "en": "BD1 · One bridge diode open" },
+      "text": { "es": "La rectificación pasa a ser de media onda: la tensión baja y el rizado es de 50 Hz en lugar de 100 Hz.", "en": "Rectification becomes half-wave: the voltage drops and the ripple is 50 Hz instead of 100 Hz." }
     },
     {
       "id": "l4",
       "part": "cap",
-      "title": { "es": "C1 · Condensador de filtro seco" },
-      "text": { "es": "Sin capacidad útil, la tensión cae entre semiciclos por debajo de lo que necesita el regulador y la salida tiene caídas." }
+      "title": { "es": "C1 · Condensador de filtro seco", "en": "C1 · Dried-out filter capacitor" },
+      "text": { "es": "Sin capacidad útil, la tensión cae entre semiciclos por debajo de lo que necesita el regulador y la salida tiene caídas.", "en": "With no useful capacitance, the voltage falls between half-cycles below what the regulator needs and the output has dips." }
     },
     {
       "id": "l5",
       "part": "reg",
-      "title": { "es": "U1 · Regulador abierto" },
-      "text": { "es": "Entrada correcta, salida nula y regulador frío. Sin carga, la tensión del condensador sube." }
+      "title": { "es": "U1 · Regulador abierto", "en": "U1 · Open regulator" },
+      "text": { "es": "Entrada correcta, salida nula y regulador frío. Sin carga, la tensión del condensador sube.", "en": "Correct input, no output and a cold regulator. With no load, the capacitor voltage rises." }
     },
     {
       "id": "l6",
       "part": "res",
-      "title": { "es": "R1 · Resistencia del LED abierta" },
-      "text": { "es": "Hay 5 V correctos en la salida, pero no llegan al LED." }
+      "title": { "es": "R1 · Resistencia del LED abierta", "en": "R1 · Open LED resistor" },
+      "text": { "es": "Hay 5 V correctos en la salida, pero no llegan al LED.", "en": "There is a correct 5 V on the output, but it does not reach the LED." }
     },
     {
       "id": "l7",
       "part": "led",
-      "title": { "es": "LED1 · LED abierto" },
-      "text": { "es": "La fuente funciona. Al no circular corriente no hay caída en R1 y en el ánodo del LED aparecen los 5 V completos." }
+      "title": { "es": "LED1 · LED abierto", "en": "LED1 · Open LED" },
+      "text": { "es": "La fuente funciona. Al no circular corriente no hay caída en R1 y en el ánodo del LED aparecen los 5 V completos.", "en": "The power supply works. Since no current flows there is no drop across R1, and the full 5 V appears at the LED anode." }
     },
     {
       "id": "l8",
       "part": "out",
-      "title": { "es": "CN2 · Cortocircuito en la salida" },
-      "text": { "es": "La salida está hundida a 0,3 V. El regulador limita la corriente, se calienta mucho y entra en protección térmica." }
+      "title": { "es": "CN2 · Cortocircuito en la salida", "en": "CN2 · Short circuit on the output" },
+      "text": { "es": "La salida está hundida a 0,3 V. El regulador limita la corriente, se calienta mucho y entra en protección térmica.", "en": "The output is pulled down to 0.3 V. The regulator limits the current, gets very hot and goes into thermal protection." }
     }
   ],
   "status": [
     {
-      "label": { "es": "LED" },
+      "label": { "es": "LED", "en": "LED" },
       "value": [
-        { "when": "li", "text": { "es": "encendido" } },
-        { "text": { "es": "apagado" } }
+        { "when": "li", "text": { "es": "encendido", "en": "on" } },
+        { "text": { "es": "apagado", "en": "off" } }
       ]
     },
     {
-      "label": { "es": "Regulador" },
+      "label": { "es": "Regulador", "en": "Regulator" },
       "value": [
-        { "when": "!ac1 || f == 'l5'", "text": { "es": "frío" } },
-        { "when": "f == 'l8'", "text": { "es": "muy caliente" } },
-        { "text": { "es": "templado" } }
+        { "when": "!ac1 || f == 'l5'", "text": { "es": "frío", "en": "cold" } },
+        { "when": "f == 'l8'", "text": { "es": "muy caliente", "en": "very hot" } },
+        { "text": { "es": "templado", "en": "warm" } }
       ]
     }
   ],

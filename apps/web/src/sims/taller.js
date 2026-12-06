@@ -1,6 +1,10 @@
 // Taller de averías: medir en un montaje y acertar el diagnóstico
 import { $ } from '../lib/page.js';
-import BOARDS from './taller-montajes.js';
+import { lang, t } from '../lib/i18n.js';
+import BOARDS_EN from './taller-montajes.en.js';
+import BOARDS_ES from './taller-montajes.js';
+
+const BOARDS = lang === 'en' ? BOARDS_EN : BOARDS_ES;
 
 export default function taller() {
   let board = BOARDS[0], fault, measures, solved, hits = 0, tries = 0;
@@ -20,7 +24,7 @@ export default function taller() {
   function drawing() {
     const blocks = board.b.map(([x, y, a, b]) => `<rect class="b" x="${x}" y="${y}" width="80" height="44"/><text x="${x + 6}" y="${y + (b ? 19 : 27)}">${a}</text>`
       + (b ? `<text x="${x + 6}" y="${y + 36}">${b}</text>` : ''));
-    const points = board.tp.map(([name, x, y], i) => `<g class="tp" data-i="${i}" tabindex="0" role="button" aria-label="Punto de prueba ${i + 1}: ${name}"><circle cx="${x}" cy="${y}" r="12"/><text x="${x}" y="${y + 5}">${i + 1}</text></g>`);
+    const points = board.tp.map(([name, x, y], i) => `<g class="tp" data-i="${i}" tabindex="0" role="button" aria-label="${t('Punto de prueba {n}:', { n: i + 1 })} ${name}"><circle cx="${x}" cy="${y}" r="12"/><text x="${x}" y="${y + 5}">${i + 1}</text></g>`);
     return `<path class="w" d="${board.wr}"/>` + blocks.join('') + points.join('');
   }
 
@@ -30,7 +34,7 @@ export default function taller() {
     solved = false;
     $('tlLog').replaceChildren();
     result('');
-    $('tlSym').textContent = 'Síntoma: ' + fault.s;
+    $('tlSym').textContent = t('Síntoma:') + ' ' + fault.s;
     $('tlSvg').setAttribute('viewBox', `0 0 ${board.w} ${board.h}`);
     $('tlSvg').setAttribute('width', board.w);
     $('tlSvg').innerHTML = drawing();
@@ -38,10 +42,10 @@ export default function taller() {
       const b = document.createElement('button');
       b.type = 'button';
       b.textContent = name;
-      b.onclick = () => log(`Sin alimentación · ${name}: ${fault.o[i] ?? normal}`);
+      b.onclick = () => log(`${t('Sin alimentación')} · ${name}: ${fault.o[i] ?? normal}`);
       return b;
     }));
-    $('tlD').innerHTML = '<option value="">Elige una avería</option>';
+    $('tlD').innerHTML = '<option value="">' + t('Elige una avería') + '</option>';
     $('tlD').append(...board.f.map(f => f.n).sort().map(n => new Option(n)));
   }
 
@@ -50,13 +54,13 @@ export default function taller() {
     if (!point || (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ')) return;
     e.preventDefault();
     const i = +point.dataset.i, [name, , , normal] = board.tp[i];
-    log(`Punto ${i + 1} · ${name}: ${fault.t[i] ?? normal}`);
+    log(`${t('Punto {n}', { n: i + 1 })} · ${name}: ${fault.t[i] ?? normal}`);
   }
 
   function check() {
     const answer = $('tlD').value;
     if (!answer) {
-      result('Elige primero un diagnóstico.', 'ko');
+      result(t('Elige primero un diagnóstico.'), 'ko');
       return;
     }
     if (solved) return;
@@ -64,9 +68,9 @@ export default function taller() {
     if (answer === fault.n) {
       hits++;
       solved = true;
-      result(`Correcto con ${measures} medidas. ${fault.e} Pulsa «Nueva avería» para seguir.`, 'ok');
-    } else result('No es esa avería. Revisa tus lecturas, compáralas con los valores normales y sigue midiendo.', 'ko');
-    $('tlScore').innerHTML = `Aciertos: <span>${hits}</span> de <span>${tries}</span> diagnósticos`;
+      result(t('Correcto con {n} medidas.', { n: measures }) + ` ${fault.e} ` + t('Pulsa «Nueva avería» para seguir.'), 'ok');
+    } else result(t('No es esa avería. Revisa tus lecturas, compáralas con los valores normales y sigue midiendo.'), 'ko');
+    $('tlScore').innerHTML = t('Aciertos: <span>{hits}</span> de <span>{tries}</span> diagnósticos', { hits, tries });
   }
 
   $('tlSvg').addEventListener('click', measure);

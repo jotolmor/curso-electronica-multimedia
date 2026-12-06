@@ -1,0 +1,142 @@
+{
+  "apps/web/en/index.html": {
+    "origen": "apps/web/index.html",
+    "huella": "38f234b7ce4084db",
+    "revisada": false
+  },
+  "apps/web/src/boards/conmutada.json#en": {
+    "origen": "apps/web/src/boards/conmutada.json",
+    "huella": "68f8c23fd111e00f",
+    "revisada": false
+  },
+  "apps/web/src/boards/lineal.json#en": {
+    "origen": "apps/web/src/boards/lineal.json",
+    "huella": "86605deecbcaa367",
+    "revisada": false
+  },
+  "apps/web/src/boards/transistor.json#en": {
+    "origen": "apps/web/src/boards/transistor.json",
+    "huella": "0509ad035ae9e3a8",
+    "revisada": false
+  },
+  "apps/web/src/i18n/en.json": {
+    "origen": "textos t() de apps/web/src",
+    "huella": "82d64036e3b63e47",
+    "revisada": false
+  },
+  "apps/web/src/lessons/en/00-inicio.html": {
+    "origen": "apps/web/src/lessons/es/00-inicio.html",
+    "huella": "2f18e269e2b487e2",
+    "revisada": false
+  },
+  "apps/web/src/lessons/en/01-seguridad.html": {
+    "origen": "apps/web/src/lessons/es/01-seguridad.html",
+    "huella": "6f7d557f893646be",
+    "revisada": false
+  },
+  "apps/web/src/lessons/en/02-fundamentos.html": {
+    "origen": "apps/web/src/lessons/es/02-fundamentos.html",
+    "huella": "d1c8c7dfb910e2af",
+    "revisada": false
+  },
+  "apps/web/src/lessons/en/03-pasivos.html": {
+    "origen": "apps/web/src/lessons/es/03-pasivos.html",
+    "huella": "61425eaf683588ed",
+    "revisada": false
+  },
+  "apps/web/src/lessons/en/04-instrumentos.html": {
+    "origen": "apps/web/src/lessons/es/04-instrumentos.html",
+    "huella": "d4fbff93c666a320",
+    "revisada": false
+  },
+  "apps/web/src/lessons/en/05-soldadura.html": {
+    "origen": "apps/web/src/lessons/es/05-soldadura.html",
+    "huella": "a09e7d265b1bc49c",
+    "revisada": false
+  },
+  "apps/web/src/lessons/en/06-semiconductores.html": {
+    "origen": "apps/web/src/lessons/es/06-semiconductores.html",
+    "huella": "7bdff76602e99a49",
+    "revisada": false
+  },
+  "apps/web/src/lessons/en/07-analogica.html": {
+    "origen": "apps/web/src/lessons/es/07-analogica.html",
+    "huella": "4b1f188c6cfb2595",
+    "revisada": false
+  },
+  "apps/web/src/lessons/en/08-digital.html": {
+    "origen": "apps/web/src/lessons/es/08-digital.html",
+    "huella": "80f141d9fd6ebbb8",
+    "revisada": false
+  },
+  "apps/web/src/lessons/en/09-fuentes.html": {
+    "origen": "apps/web/src/lessons/es/09-fuentes.html",
+    "huella": "6f4fa3f324d730b2",
+    "revisada": false
+  },
+  "apps/web/src/lessons/en/10-micro.html": {
+    "origen": "apps/web/src/lessons/es/10-micro.html",
+    "huella": "17380b65aa945b25",
+    "revisada": false
+  },
+  "apps/web/src/lessons/en/11-diagnostico.html": {
+    "origen": "apps/web/src/lessons/es/11-diagnostico.html",
+    "huella": "a46fed114bab67c4",
+    "revisada": false
+  },
+  "apps/web/src/lessons/en/12-averias.html": {
+    "origen": "apps/web/src/lessons/es/12-averias.html",
+    "huella": "20d5e291f1f1721e",
+    "revisada": false
+  },
+  "apps/web/src/lessons/en/13-avanzado.html": {
+    "origen": "apps/web/src/lessons/es/13-avanzado.html",
+    "huella": "c7388fb154e691fe",
+    "revisada": false
+  },
+  "apps/web/src/lessons/en/14-proyectos.html": {
+    "origen": "apps/web/src/lessons/es/14-proyectos.html",
+    "huella": "40c23c5819aebbd1",
+    "revisada": false
+  },
+  "apps/web/src/lessons/en/15-sim2d.html": {
+    "origen": "apps/web/src/lessons/es/15-sim2d.html",
+    "huella": "c04143dba26c753a",
+    "revisada": false
+  },
+  "apps/web/src/lessons/en/16-placa3d.html": {
+    "origen": "apps/web/src/lessons/es/16-placa3d.html",
+    "huella": "865f2ba7edc77d43",
+    "revisada": false
+  },
+  "apps/web/src/lessons/en/17-taller.html": {
+    "origen": "apps/web/src/lessons/es/17-taller.html",
+    "huella": "2f31eaedad2feb88",
+    "revisada": false
+  },
+  "apps/web/src/lessons/en/18-modelos.html": {
+    "origen": "apps/web/src/lessons/es/18-modelos.html",
+    "huella": "22bd1602f4abeb8e",
+    "revisada": false
+  },
+  "apps/web/src/lessons/en/cuestionarios.js": {
+    "origen": "apps/web/src/lessons/es/cuestionarios.js",
+    "huella": "115600dfd7c42453",
+    "revisada": false
+  },
+  "apps/web/src/sims/asistente-preguntas.en.js": {
+    "origen": "apps/web/src/sims/asistente-preguntas.js",
+    "huella": "54aefb99f6402bda",
+    "revisada": false
+  },
+  "apps/web/src/sims/taller-montajes.en.js": {
+    "origen": "apps/web/src/sims/taller-montajes.js",
+    "huella": "7c5752787535ad53",
+    "revisada": false
+  },
+  "packages/board-engine/src/en.json": {
+    "origen": "textos t() de packages/board-engine/src",
+    "huella": "da31d8e961650054",
+    "revisada": false
+  }
+}

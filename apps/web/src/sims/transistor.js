@@ -1,4 +1,5 @@
 // Zonas de trabajo de un transistor
+import { t } from '../lib/i18n.js';
 import { $, css, dec, fmt, num, on } from '../lib/page.js';
 
 const GAIN = 100;
@@ -16,7 +17,7 @@ export default () => on(['trV', 'trB', 'trC'], () => {
   x.fillStyle = css('--mute');
   x.font = '12px monospace';
   x.fillText('0', 10, 22);
-  x.fillText('Ic de saturación: ' + fmt(saturation, 'A'), 440, 22);
-  x.fillText('Corriente de colector', 10, 80);
-  $('trOut').innerHTML = `Ib = <span>${fmt(ib, 'A')}</span> &nbsp; Ic = <span>${fmt(ic, 'A')}</span> &nbsp; Vce = <span>${dec(5 - ic * num('trC'), 2)} V</span> &nbsp; Estado: <span>${state}</span>`;
+  x.fillText(t('Ic de saturación:') + ' ' + fmt(saturation, 'A'), 440, 22);
+  x.fillText(t('Corriente de colector'), 10, 80);
+  $('trOut').innerHTML = `Ib = <span>${fmt(ib, 'A')}</span> &nbsp; Ic = <span>${fmt(ic, 'A')}</span> &nbsp; Vce = <span>${dec(5 - ic * num('trC'), 2)} V</span> &nbsp; ${t('Estado:')} <span>${{ Corte: t('Corte'), Saturación: t('Saturación'), 'Zona activa': t('Zona activa') }[state]}</span>`;
 });

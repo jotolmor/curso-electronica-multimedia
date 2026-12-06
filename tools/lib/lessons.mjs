@@ -38,7 +38,8 @@ async function tour(id) {
     copy.querySelectorAll('.sim').forEach(x => { if (x.matches(labs) || x.querySelector(labs)) x.remove(); });
     copy.querySelectorAll('canvas').forEach(c => c.removeAttribute('data-engine'));
     const drawings = [...s.querySelectorAll('canvas')].filter(c => !inLab(c)).map(c => c.toDataURL());
-    const values = [...s.querySelectorAll('input, select')].filter(x => !inLab(x)).map(x => x.value).join('|');
+    // De un desplegable cuenta la opción elegida: en algunos el valor es el propio texto, que cambia con el idioma
+    const values = [...s.querySelectorAll('input, select')].filter(x => !inLab(x)).map(x => (x.tagName === 'SELECT' ? '#' + x.selectedIndex : x.value)).join('|');
     log.push([name, copy.innerHTML, digest(drawings.join()), values, tip.style.display === 'block' ? tip.innerHTML : '', C.esperas.splice(0).join()]);
     C.azar = 1000 + log.length; // three.js gasta números al crear objetos: cada acción empieza en un punto conocido
   };
@@ -105,16 +106,26 @@ async function tour(id) {
 }
 
 // Devuelve { lección: [[situación, HTML, dibujos, valores, etiqueta, temporizadores]...] }
-export async function tourLessons(browser, target) {
-  const { page, errors, close } = await openCourse(browser, target, { initScript: control, viewport: TALL });
+// target y start como en openCourse (start: la página de un idioma, por ejemplo '/en/')
+export async function tourLessons(browser, target, start) {
+  const { page, errors, close } = await openCourse(browser, target, { initScript: control, viewport: TALL, start });
   try {
     page.setDefaultTimeout(0);
-    const out = { indice: [['índice', await page.evaluate(() => document.querySelector('nav').innerHTML)]] };
+    // El índice sin el cambio de idioma, que la página original no tiene
+    const nav = () => {
+      const copy = document.querySelector('nav').cloneNode(true);
+      copy.querySelectorAll('a[data-lang]').forEach(a => {
+        if (a.nextSibling?.nodeType === 3 && !a.nextSibling.textContent.trim()) a.nextSibling.remove();
+        a.remove();
+      });
+      return copy.innerHTML;
+    };
+    const out = { indice: [['índice', await page.evaluate(nav)]] };
     for (const id of await page.$$eval('section.mod', a => a.map(s => s.id))) {
       await openLesson(page, id);
       out[id] = await page.evaluate(tour, id);
     }
-    out.indice.push(['índice al final', await page.evaluate(() => document.querySelector('nav').innerHTML + localStorage.getItem('curso-elec'))]);
+    out.indice.push(['índice al final', await page.evaluate(nav) + await page.evaluate(() => localStorage.getItem('curso-elec'))]);
     if (errors.length) throw new Error('Errores en la página:\n' + errors.join('\n'));
     return out;
   } finally {

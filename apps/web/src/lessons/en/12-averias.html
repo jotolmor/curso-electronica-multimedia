@@ -1,0 +1,24 @@
+<section class="mod" id="averias">
+<div class="eyebrow">Lesson 12 · Repair</div>
+<h2>Common faults</h2>
+<div class="tw"><table><tr><th>Symptom</th><th>Likely cause</th><th>Check</th><th>Solution</th></tr>
+<tr><td>Does not turn on, blown fuse</td><td>Shorted primary MOSFET or bridge rectifier</td><td>Diode mode, unpowered</td><td>Replace along with the sense resistor and, if needed, the controller</td></tr>
+<tr><td>Turns on and off, or blinks</td><td>Secondary electrolytics with high ESR</td><td>ESR meter, ripple on the oscilloscope</td><td>Replace with low-ESR 105 °C parts</td></tr>
+<tr><td>Power supply tries to start with a periodic click</td><td>Short on the output or dried-out controller supply capacitor</td><td>Output resistance to ground, controller voltage oscillating</td><td>Clear the short or replace the small capacitor on the primary</td></tr>
+<tr><td>Television with sound but no picture</td><td>LED backlight failure</td><td>Flashlight on the screen: if you see a faint picture, it is the backlight</td><td>Replace the LED strips or repair the boost converter</td></tr>
+<tr><td>Intermittent fault when moved or warmed up</td><td>Cold or cracked solder joint</td><td>Magnifier, gentle pressure, freeze spray</td><td>Resolder with flux</td></tr>
+<tr><td>Device got wet</td><td>Corrosion and shorts</td><td>Inspection with a magnifier under the shields</td><td>Cleaning with isopropyl and a brush, replacing corroded parts</td></tr>
+<tr><td>Device does not charge</td><td>Worn connector, charging chip or exhausted battery</td><td>USB meter: zero or abnormal current draw</td><td>Replace the connector, chip or battery</td></tr>
+<tr><td>Amplifier in protection</td><td>Shorted output transistors, DC voltage on the output</td><td>Diode mode on the output stage</td><td>Replace transistors in matched pairs and check emitter resistors and drivers</td></tr>
+<tr><td>Remote control or keypad with unresponsive keys</td><td>Dirty or worn carbon contacts</td><td>Bridge the contact on the board</td><td>Cleaning or conductive paint</td></tr>
+</table></div>
+<h3>Electrolytic capacitors</h3>
+<p>With heat they lose electrolyte, their ESR rises and their capacitance drops. Signs: bulging top, brown leaks at the base, devices that are slow to start when cold. When replacing, respect the capacitance, an equal or higher voltage, a 105 °C rating, a low-ESR type and the polarity.</p>
+<h3>After repairing a power supply</h3>
+<ol>
+<li>Check everything the original fault may have damaged: sense resistor, gate zener diode, controller and optocoupler.</li>
+<li>First power-up with a 40 to 60 W incandescent bulb in series. A brief flash and then off or dim is correct. If it stays brightly lit, there is still a short.</li>
+<li>Measure the outputs under load and leave the device running for an hour.</li>
+</ol>
+<div class="warn"><b>Remember.</b> A blown fuse is the consequence of another fault. Replacing it without finding the cause leads to a second failure, sometimes a violent one.</div>
+</section>

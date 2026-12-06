@@ -1,17 +1,18 @@
 {
   "schema": 1,
   "id": "conmutada",
-  "ficha": { "name": { "es": "Fuente conmutada de 12 V" }, "didactic": true },
+  "ficha": { "name": { "es": "Fuente conmutada de 12 V", "en": "12 V switch-mode power supply" }, "didactic": true },
   "size": [14.6, 7],
   "camera": [0, 12.5, 14],
   "meter": [-4.8, 5.9],
   "seq": ["ent", "fus", "emi", "pte", "cap", "rar", "pwm", "mos", "tra", "dio", "ocap", "out", "led", "tl", "opt"],
   "state": { "plug": false },
   "buttons": [
-    { "k": "plug", "off": { "es": "Enchufar a la red" }, "on": { "es": "Desenchufar" }, "power": true }
+    { "k": "plug", "off": { "es": "Enchufar a la red", "en": "Plug into the mains" }, "on": { "es": "Desenchufar", "en": "Unplug" }, "power": true }
   ],
   "ok": {
-    "es": "Funcionamiento normal. La red se rectifica, el condensador principal se carga a 322 V, el MOSFET conmuta sobre el transformador y el secundario entrega 12 V regulados por el TL431 y el optoacoplador."
+    "es": "Funcionamiento normal. La red se rectifica, el condensador principal se carga a 322 V, el MOSFET conmuta sobre el transformador y el secundario entrega 12 V regulados por el TL431 y el optoacoplador.",
+    "en": "Normal operation. The mains is rectified, the main capacitor charges to 322 V, the MOSFET switches the transformer and the secondary delivers 12 V regulated by the TL431 and the optocoupler."
   },
   "live": "plug",
   "vars": {
@@ -38,10 +39,10 @@
     {
       "k": "ent",
       "ref": "CN1",
-      "name": { "es": "Entrada de red" },
-      "info": { "es": "Aquí llegan los 230 V de alterna del enchufe." },
-      "bad": { "es": "Bornes flojos o recalentados." },
-      "props": { "es": "Regleta de 2 polos, 250 V~ y 10 A" },
+      "name": { "es": "Entrada de red", "en": "Mains input" },
+      "info": { "es": "Aquí llegan los 230 V de alterna del enchufe.", "en": "The 230 V AC from the wall socket arrives here." },
+      "bad": { "es": "Bornes flojos o recalentados.", "en": "Loose or overheated terminals." },
+      "props": { "es": "Regleta de 2 polos, 250 V~ y 10 A", "en": "2-pole terminal block, 250 V~ and 10 A" },
       "x": -6.4,
       "z": 1.6,
       "h": 0.9,
@@ -54,10 +55,10 @@
     {
       "k": "fus",
       "ref": "F1",
-      "name": { "es": "Fusible" },
-      "info": { "es": "Corta la entrada si la corriente es excesiva. Es una protección contra incendio, no protege a los semiconductores." },
-      "bad": { "es": "Fundido como consecuencia de un cortocircuito aguas abajo." },
-      "props": { "es": "T2A 250 V, retardado, 5×20 mm" },
+      "name": { "es": "Fusible", "en": "Fuse" },
+      "info": { "es": "Corta la entrada si la corriente es excesiva. Es una protección contra incendio, no protege a los semiconductores.", "en": "Cuts the input if the current is excessive. It is fire protection; it does not protect the semiconductors." },
+      "bad": { "es": "Fundido como consecuencia de un cortocircuito aguas abajo.", "en": "Blown as a result of a short circuit downstream." },
+      "props": { "es": "T2A 250 V, retardado, 5×20 mm", "en": "T2A 250 V, time-delay, 5×20 mm" },
       "x": -6.2,
       "z": -1.7,
       "h": 0.7,
@@ -78,10 +79,10 @@
     {
       "k": "emi",
       "ref": "L1",
-      "name": { "es": "Filtro EMI" },
-      "info": { "es": "Bobina de modo común y condensador X2. Impide que el ruido de conmutación salga a la red." },
-      "bad": { "es": "Condensador X2 agrietado o bobina con soldaduras rotas." },
-      "props": { "es": "Bobina de modo común de 2×10 mH y condensador X2 de 100 nF" },
+      "name": { "es": "Filtro EMI", "en": "EMI filter" },
+      "info": { "es": "Bobina de modo común y condensador X2. Impide que el ruido de conmutación salga a la red.", "en": "Common-mode choke and X2 capacitor. Stops the switching noise from getting out to the mains." },
+      "bad": { "es": "Condensador X2 agrietado o bobina con soldaduras rotas.", "en": "Cracked X2 capacitor or choke with broken solder joints." },
+      "props": { "es": "Bobina de modo común de 2×10 mH y condensador X2 de 100 nF", "en": "2×10 mH common-mode choke and 100 nF X2 capacitor" },
       "x": -4.5,
       "z": -1.8,
       "h": 1,
@@ -94,10 +95,10 @@
     {
       "k": "pte",
       "ref": "BD1",
-      "name": { "es": "Puente rectificador" },
-      "info": { "es": "Convierte la alterna en continua pulsante que carga el condensador principal." },
-      "bad": { "es": "Uno o varios diodos en corto: funde el fusible al instante." },
-      "props": { "es": "Puente de 2 A y 600 V" },
+      "name": { "es": "Puente rectificador", "en": "Bridge rectifier" },
+      "info": { "es": "Convierte la alterna en continua pulsante que carga el condensador principal.", "en": "Converts AC into pulsating DC that charges the main capacitor." },
+      "bad": { "es": "Uno o varios diodos en corto: funde el fusible al instante.", "en": "One or more diodes shorted: blows the fuse instantly." },
+      "props": { "es": "Puente de 2 A y 600 V", "en": "2 A, 600 V bridge" },
       "x": -3,
       "z": -1.8,
       "h": 0.8,
@@ -110,12 +111,13 @@
     {
       "k": "cap",
       "ref": "C1",
-      "name": { "es": "Condensador principal" },
+      "name": { "es": "Condensador principal", "en": "Main capacitor" },
       "info": {
-        "es": "Almacena la energía rectificada a unos 322 V. Es el componente más peligroso de la placa: conserva la carga con el equipo desenchufado."
+        "es": "Almacena la energía rectificada a unos 322 V. Es el componente más peligroso de la placa: conserva la carga con el equipo desenchufado.",
+        "en": "Stores the rectified energy at about 322 V. It is the most dangerous component on the board: it keeps its charge with the equipment unplugged."
       },
-      "bad": { "es": "Pérdida de capacidad o tapa abombada: zumbido y reinicios." },
-      "props": { "es": "100 µF, 400 V, 105 °C" },
+      "bad": { "es": "Pérdida de capacidad o tapa abombada: zumbido y reinicios.", "en": "Loss of capacitance or bulging top: hum and restarts." },
+      "props": { "es": "100 µF, 400 V, 105 °C", "en": "100 µF, 400 V, 105 °C" },
       "x": -1.6,
       "z": 1.1,
       "h": 2.5,
@@ -131,10 +133,10 @@
     {
       "k": "rar",
       "ref": "R1-R2",
-      "name": { "es": "Resistencias de arranque" },
-      "info": { "es": "Llevan una pequeña corriente desde los 322 V al control PWM para que pueda dar el primer impulso." },
-      "bad": { "es": "Se abren con los años: la fuente queda muerta con el condensador cargado." },
-      "props": { "es": "2 × 330 kΩ, 0,5 W" },
+      "name": { "es": "Resistencias de arranque", "en": "Startup resistors" },
+      "info": { "es": "Llevan una pequeña corriente desde los 322 V al control PWM para que pueda dar el primer impulso.", "en": "Carry a small current from the 322 V to the PWM controller so it can give the first pulse." },
+      "bad": { "es": "Se abren con los años: la fuente queda muerta con el condensador cargado.", "en": "They go open over the years: the power supply is dead with the capacitor charged." },
+      "props": { "es": "2 × 330 kΩ, 0,5 W", "en": "2 × 330 kΩ, 0.5 W" },
       "x": -3.2,
       "z": 0.4,
       "h": 0.4,
@@ -148,10 +150,10 @@
     {
       "k": "pwm",
       "ref": "U1",
-      "name": { "es": "Control PWM" },
-      "info": { "es": "Integrado que decide cuánto tiempo conduce el MOSFET en cada ciclo, según la realimentación." },
-      "bad": { "es": "Dañado tras un corto del MOSFET, o sin alimentación por su condensador seco." },
-      "props": { "es": "Controlador PWM en modo corriente, SO-8, 65 kHz" },
+      "name": { "es": "Control PWM", "en": "PWM controller" },
+      "info": { "es": "Integrado que decide cuánto tiempo conduce el MOSFET en cada ciclo, según la realimentación.", "en": "Integrated circuit that decides how long the MOSFET conducts in each cycle, according to the feedback." },
+      "bad": { "es": "Dañado tras un corto del MOSFET, o sin alimentación por su condensador seco.", "en": "Damaged after a MOSFET short, or unpowered because its capacitor is dried out." },
+      "props": { "es": "Controlador PWM en modo corriente, SO-8, 65 kHz", "en": "Current-mode PWM controller, SO-8, 65 kHz" },
       "x": -4.2,
       "z": 2.2,
       "h": 0.4,
@@ -164,10 +166,10 @@
     {
       "k": "mos",
       "ref": "Q1",
-      "name": { "es": "MOSFET de conmutación" },
-      "info": { "es": "Interruptor que conecta y desconecta el transformador decenas de miles de veces por segundo." },
-      "bad": { "es": "Cortocircuito entre drenador y fuente: funde el fusible." },
-      "props": { "es": "MOSFET de canal N, 650 V y 7 A, Rds(on) 1,2 Ω, TO-220" },
+      "name": { "es": "MOSFET de conmutación", "en": "Switching MOSFET" },
+      "info": { "es": "Interruptor que conecta y desconecta el transformador decenas de miles de veces por segundo.", "en": "Switch that connects and disconnects the transformer tens of thousands of times per second." },
+      "bad": { "es": "Cortocircuito entre drenador y fuente: funde el fusible.", "en": "Short circuit between drain and source: blows the fuse." },
+      "props": { "es": "MOSFET de canal N, 650 V y 7 A, Rds(on) 1,2 Ω, TO-220", "en": "N-channel MOSFET, 650 V and 7 A, Rds(on) 1.2 Ω, TO-220" },
       "x": -0.3,
       "z": -2.2,
       "h": 1.9,
@@ -185,10 +187,10 @@
     {
       "k": "tra",
       "ref": "T1",
-      "name": { "es": "Transformador" },
-      "info": { "es": "Transfiere la energía al secundario, adapta la tensión y aísla al usuario de la red." },
-      "bad": { "es": "Rara vez falla. Espiras en corto provocan calentamiento y protección." },
-      "props": { "es": "Flyback con núcleo de ferrita EE25, aislamiento de 3 kV" },
+      "name": { "es": "Transformador", "en": "Transformer" },
+      "info": { "es": "Transfiere la energía al secundario, adapta la tensión y aísla al usuario de la red.", "en": "Transfers the energy to the secondary, adapts the voltage and isolates the user from the mains." },
+      "bad": { "es": "Rara vez falla. Espiras en corto provocan calentamiento y protección.", "en": "It rarely fails. Shorted turns cause overheating and protection." },
+      "props": { "es": "Flyback con núcleo de ferrita EE25, aislamiento de 3 kV", "en": "Flyback with EE25 ferrite core, 3 kV insulation" },
       "x": 1.15,
       "z": -0.8,
       "h": 2.1,
@@ -201,10 +203,10 @@
     {
       "k": "opt",
       "ref": "U2",
-      "name": { "es": "Optoacoplador" },
-      "info": { "es": "Envía la señal de realimentación del secundario al primario mediante luz, sin contacto eléctrico." },
-      "bad": { "es": "LED interno agotado o abierto: la salida sube sin control." },
-      "props": { "es": "PC817, aislamiento de 5 kV" },
+      "name": { "es": "Optoacoplador", "en": "Optocoupler" },
+      "info": { "es": "Envía la señal de realimentación del secundario al primario mediante luz, sin contacto eléctrico.", "en": "Sends the feedback signal from the secondary to the primary by light, with no electrical contact." },
+      "bad": { "es": "LED interno agotado o abierto: la salida sube sin control.", "en": "Internal LED worn out or open: the output rises out of control." },
+      "props": { "es": "PC817, aislamiento de 5 kV", "en": "PC817, 5 kV insulation" },
       "x": 1.15,
       "z": 2.3,
       "h": 0.5,
@@ -216,10 +218,10 @@
     {
       "k": "dio",
       "ref": "D1",
-      "name": { "es": "Diodo rectificador del secundario" },
-      "info": { "es": "Diodo Schottky o rápido que rectifica los impulsos del transformador." },
-      "bad": { "es": "En cortocircuito: la fuente intenta arrancar y se protege con un chasquido periódico." },
-      "props": { "es": "Schottky de 10 A y 100 V, TO-220" },
+      "name": { "es": "Diodo rectificador del secundario", "en": "Secondary rectifier diode" },
+      "info": { "es": "Diodo Schottky o rápido que rectifica los impulsos del transformador.", "en": "Schottky or fast diode that rectifies the transformer pulses." },
+      "bad": { "es": "En cortocircuito: la fuente intenta arrancar y se protege con un chasquido periódico.", "en": "Short-circuited: the power supply tries to start and protects itself with a periodic ticking." },
+      "props": { "es": "Schottky de 10 A y 100 V, TO-220", "en": "10 A, 100 V Schottky, TO-220" },
       "x": 3.4,
       "z": -2.2,
       "h": 1.5,
@@ -233,10 +235,10 @@
     {
       "k": "ocap",
       "ref": "C2-C3",
-      "name": { "es": "Condensadores de salida" },
-      "info": { "es": "Filtran el rizado de alta frecuencia. Trabajan calientes y son la avería más común." },
-      "bad": { "es": "ESR alta y tapa abombada: rizado, reinicios y arranque difícil en frío." },
-      "props": { "es": "2 × 1000 µF, 25 V, baja ESR, 105 °C" },
+      "name": { "es": "Condensadores de salida", "en": "Output capacitors" },
+      "info": { "es": "Filtran el rizado de alta frecuencia. Trabajan calientes y son la avería más común.", "en": "Filter the high-frequency ripple. They run hot and are the most common fault." },
+      "bad": { "es": "ESR alta y tapa abombada: rizado, reinicios y arranque difícil en frío.", "en": "High ESR and bulging top: ripple, restarts and hard starting when cold." },
+      "props": { "es": "2 × 1000 µF, 25 V, baja ESR, 105 °C", "en": "2 × 1000 µF, 25 V, low ESR, 105 °C" },
       "x": 4.8,
       "z": 0,
       "h": 1.8,
@@ -267,10 +269,10 @@
     {
       "k": "tl",
       "ref": "U3",
-      "name": { "es": "Referencia TL431" },
-      "info": { "es": "Compara la salida con 2,50 V y gobierna el LED del optoacoplador." },
-      "bad": { "es": "Poco frecuente. Si falla, la salida queda mal regulada." },
-      "props": { "es": "TL431, referencia de 2,50 V, TO-92" },
+      "name": { "es": "Referencia TL431", "en": "TL431 reference" },
+      "info": { "es": "Compara la salida con 2,50 V y gobierna el LED del optoacoplador.", "en": "Compares the output with 2.50 V and drives the optocoupler LED." },
+      "bad": { "es": "Poco frecuente. Si falla, la salida queda mal regulada.", "en": "Uncommon. If it fails, the output is poorly regulated." },
+      "props": { "es": "TL431, referencia de 2,50 V, TO-92", "en": "TL431, 2.50 V reference, TO-92" },
       "x": 3.3,
       "z": 2.3,
       "h": 0.7,
@@ -282,10 +284,10 @@
     {
       "k": "out",
       "ref": "CN2",
-      "name": { "es": "Salida de 12 V" },
-      "info": { "es": "Bornes de salida hacia el equipo alimentado." },
-      "bad": { "es": "Si la carga está en corto, la fuente se protege." },
-      "props": { "es": "Regleta de 2 polos, 12 V y 3 A" },
+      "name": { "es": "Salida de 12 V", "en": "12 V output" },
+      "info": { "es": "Bornes de salida hacia el equipo alimentado.", "en": "Output terminals to the powered equipment." },
+      "bad": { "es": "Si la carga está en corto, la fuente se protege.", "en": "If the load is shorted, the power supply protects itself." },
+      "props": { "es": "Regleta de 2 polos, 12 V y 3 A", "en": "2-pole terminal block, 12 V and 3 A" },
       "x": 6.5,
       "z": 0.6,
       "h": 0.9,
@@ -297,10 +299,10 @@
     {
       "k": "led",
       "ref": "LED1",
-      "name": { "es": "LED indicador" },
-      "info": { "es": "Se enciende cuando hay tensión correcta en la salida." },
-      "bad": { "es": "Apagado no significa que la placa esté sin tensión: mira siempre el primario." },
-      "props": { "es": "LED verde de 3 mm con resistencia de 1 kΩ" },
+      "name": { "es": "LED indicador", "en": "Indicator LED" },
+      "info": { "es": "Se enciende cuando hay tensión correcta en la salida.", "en": "Lights up when there is correct voltage on the output." },
+      "bad": { "es": "Apagado no significa que la placa esté sin tensión: mira siempre el primario.", "en": "Off does not mean the board has no voltage: always check the primary." },
+      "props": { "es": "LED verde de 3 mm con resistencia de 1 kΩ", "en": "3 mm green LED with a 1 kΩ resistor" },
       "x": 6.2,
       "z": 2.5,
       "h": 0.8,
@@ -458,25 +460,25 @@
     "dc": [
       {
         "parts": ["tra"],
-        "show": { "screen": "----", "text": { "es": "El transformador se comprueba sin tensión, en modo de continuidad." } }
+        "show": { "screen": "----", "text": { "es": "El transformador se comprueba sin tensión, en modo de continuidad.", "en": "The transformer is checked unpowered, in continuity mode." } }
       },
       {
         "parts": ["ent", "fus", "emi"],
         "when": "plug",
-        "show": { "screen": "0.0 V", "text": { "es": "0 V en continua. Cuidado: aquí la tensión es alterna. Cambia a V alterna." } }
+        "show": { "screen": "0.0 V", "text": { "es": "0 V en continua. Cuidado: aquí la tensión es alterna. Cambia a V alterna.", "en": "0 V DC. Careful: the voltage here is AC. Switch to V AC." } }
       },
-      { "parts": ["ent", "fus", "emi"], "show": { "screen": "0.0 V", "text": { "es": "0 V en continua." } } },
+      { "parts": ["ent", "fus", "emi"], "show": { "screen": "0.0 V", "text": { "es": "0 V en continua.", "en": "0 V DC." } } },
       {
         "parts": ["pwm"],
         "when": "f == 'f11' && v > 100",
-        "show": { "screen": "16 V", "text": { "es": "16 V de alimentación presentes, pero el integrado no genera impulsos." } }
+        "show": { "screen": "16 V", "text": { "es": "16 V de alimentación presentes, pero el integrado no genera impulsos.", "en": "16 V supply present, but the IC does not generate pulses." } }
       },
       {
         "parts": ["pte", "cap", "mos", "rar"],
         "when": "f == 'f10' && plug && V > 100",
         "show": {
           "screen": "290 V",
-          "text": { "es": "Media de 290 V con 60 Vpp de rizado a 100 Hz: el condensador principal ha perdido capacidad." }
+          "text": { "es": "Media de 290 V con 60 Vpp de rizado a 100 Hz: el condensador principal ha perdido capacidad.", "en": "290 V average with 60 Vpp of ripple at 100 Hz: the main capacitor has lost capacitance." }
         }
       },
       { "parts": ["pte", "cap", "mos", "rar"], "show": "{V} V" },
@@ -484,7 +486,7 @@
       {
         "parts": ["pwm"],
         "when": "f == 'f3'",
-        "show": { "screen": "8-15 V", "text": { "es": "Oscila entre 8 y 15 V: el control arranca y se protege." } }
+        "show": { "screen": "8-15 V", "text": { "es": "Oscila entre 8 y 15 V: el control arranca y se protege.", "en": "Swings between 8 and 15 V: the controller starts and protects itself." } }
       },
       { "parts": ["dio"], "when": "f == 'f3'", "show": "0.1 V" },
       { "parts": ["ocap"], "when": "f == 'f3'", "show": "0.1 V" },
@@ -494,59 +496,59 @@
       {
         "parts": ["dio"],
         "when": "f == 'f4'",
-        "show": { "screen": "11.4 V", "text": { "es": "11,4 V con 1,6 Vpp de rizado: filtrado deficiente." } }
+        "show": { "screen": "11.4 V", "text": { "es": "11,4 V con 1,6 Vpp de rizado: filtrado deficiente.", "en": "11.4 V with 1.6 Vpp of ripple: poor filtering." } }
       },
       {
         "parts": ["ocap"],
         "when": "f == 'f4'",
-        "show": { "screen": "11.4 V", "text": { "es": "11,4 V con 1,6 Vpp de rizado: filtrado deficiente." } }
+        "show": { "screen": "11.4 V", "text": { "es": "11,4 V con 1,6 Vpp de rizado: filtrado deficiente.", "en": "11.4 V with 1.6 Vpp of ripple: poor filtering." } }
       },
       {
         "parts": ["out", "led"],
         "when": "f == 'f4'",
-        "show": { "screen": "11.4 V", "text": { "es": "11,4 V con 1,6 Vpp de rizado: filtrado deficiente." } }
+        "show": { "screen": "11.4 V", "text": { "es": "11,4 V con 1,6 Vpp de rizado: filtrado deficiente.", "en": "11.4 V with 1.6 Vpp of ripple: poor filtering." } }
       },
-      { "parts": ["pwm"], "when": "f == 'f5'", "show": { "screen": "22 V", "text": { "es": "Sube a 22 V y la protección corta." } } },
+      { "parts": ["pwm"], "when": "f == 'f5'", "show": { "screen": "22 V", "text": { "es": "Sube a 22 V y la protección corta.", "en": "Rises to 22 V and the protection cuts in." } } },
       {
         "parts": ["dio"],
         "when": "f == 'f5'",
-        "show": { "screen": "16 V", "text": { "es": "Sube a 16 V y se corta: no hay regulación." } }
+        "show": { "screen": "16 V", "text": { "es": "Sube a 16 V y se corta: no hay regulación.", "en": "Rises to 16 V and cuts out: there is no regulation." } }
       },
       {
         "parts": ["ocap"],
         "when": "f == 'f5'",
-        "show": { "screen": "16 V", "text": { "es": "Sube a 16 V y se corta: no hay regulación." } }
+        "show": { "screen": "16 V", "text": { "es": "Sube a 16 V y se corta: no hay regulación.", "en": "Rises to 16 V and cuts out: there is no regulation." } }
       },
       {
         "parts": ["out", "led"],
         "when": "f == 'f5'",
-        "show": { "screen": "16 V", "text": { "es": "Sube a 16 V y se corta: no hay regulación." } }
+        "show": { "screen": "16 V", "text": { "es": "Sube a 16 V y se corta: no hay regulación.", "en": "Rises to 16 V and cuts out: there is no regulation." } }
       },
       {
         "parts": ["tl"],
         "when": "f == 'f5'",
-        "show": { "screen": "3.3 V", "text": { "es": "3,3 V: por encima de la referencia de 2,50 V." } }
+        "show": { "screen": "3.3 V", "text": { "es": "3,3 V: por encima de la referencia de 2,50 V.", "en": "3.3 V: above the 2.50 V reference." } }
       },
-      { "parts": ["opt"], "when": "f == 'f5'", "show": { "screen": "0.0 V", "text": { "es": "0 V: el LED interno no conduce." } } },
+      { "parts": ["opt"], "when": "f == 'f5'", "show": { "screen": "0.0 V", "text": { "es": "0 V: el LED interno no conduce.", "en": "0 V: the internal LED does not conduct." } } },
       {
         "parts": ["dio"],
         "when": "f == 'f10'",
-        "show": { "screen": "11.8 V", "text": { "es": "11,8 V con rizado de 100 Hz: el condensador principal ya no filtra." } }
+        "show": { "screen": "11.8 V", "text": { "es": "11,8 V con rizado de 100 Hz: el condensador principal ya no filtra.", "en": "11.8 V with 100 Hz ripple: the main capacitor no longer filters." } }
       },
       {
         "parts": ["ocap"],
         "when": "f == 'f10'",
-        "show": { "screen": "11.8 V", "text": { "es": "11,8 V con rizado de 100 Hz: el condensador principal ya no filtra." } }
+        "show": { "screen": "11.8 V", "text": { "es": "11,8 V con rizado de 100 Hz: el condensador principal ya no filtra.", "en": "11.8 V with 100 Hz ripple: the main capacitor no longer filters." } }
       },
       {
         "parts": ["out", "led"],
         "when": "f == 'f10'",
-        "show": { "screen": "11.8 V", "text": { "es": "11,8 V con rizado de 100 Hz: el condensador principal ya no filtra." } }
+        "show": { "screen": "11.8 V", "text": { "es": "11,8 V con rizado de 100 Hz: el condensador principal ya no filtra.", "en": "11.8 V with 100 Hz ripple: the main capacitor no longer filters." } }
       },
       {
         "parts": ["pwm"],
         "when": "f == 'f12'",
-        "show": { "screen": "8-15 V", "text": { "es": "Oscila entre 8 y 15 V: el control arranca y se protege." } }
+        "show": { "screen": "8-15 V", "text": { "es": "Oscila entre 8 y 15 V: el control arranca y se protege.", "en": "Swings between 8 and 15 V: the controller starts and protects itself." } }
       },
       { "parts": ["dio"], "when": "f == 'f12'", "show": "0.3 V" },
       { "parts": ["ocap"], "when": "f == 'f12'", "show": "0.3 V" },
@@ -556,39 +558,39 @@
       {
         "parts": ["dio"],
         "when": "f == 'f13'",
-        "show": { "screen": "5.2 V", "text": { "es": "5,2 V: la fuente regula muy por debajo de 12 V." } }
+        "show": { "screen": "5.2 V", "text": { "es": "5,2 V: la fuente regula muy por debajo de 12 V.", "en": "5.2 V: the power supply regulates far below 12 V." } }
       },
       {
         "parts": ["ocap"],
         "when": "f == 'f13'",
-        "show": { "screen": "5.2 V", "text": { "es": "5,2 V: la fuente regula muy por debajo de 12 V." } }
+        "show": { "screen": "5.2 V", "text": { "es": "5,2 V: la fuente regula muy por debajo de 12 V.", "en": "5.2 V: the power supply regulates far below 12 V." } }
       },
       {
         "parts": ["out", "led"],
         "when": "f == 'f13'",
-        "show": { "screen": "5.2 V", "text": { "es": "5,2 V: la fuente regula muy por debajo de 12 V." } }
+        "show": { "screen": "5.2 V", "text": { "es": "5,2 V: la fuente regula muy por debajo de 12 V.", "en": "5.2 V: the power supply regulates far below 12 V." } }
       },
       {
         "parts": ["tl"],
         "when": "f == 'f13'",
-        "show": { "screen": "0.9 V", "text": { "es": "0,9 V en lugar de 2,50 V: el TL431 conduce siempre." } }
+        "show": { "screen": "0.9 V", "text": { "es": "0,9 V en lugar de 2,50 V: el TL431 conduce siempre.", "en": "0.9 V instead of 2.50 V: the TL431 always conducts." } }
       },
       {
         "parts": ["opt"],
         "when": "f == 'f13'",
-        "show": { "screen": "1.2 V", "text": { "es": "1,2 V: el LED del optoacoplador está siempre encendido." } }
+        "show": { "screen": "1.2 V", "text": { "es": "1,2 V: el LED del optoacoplador está siempre encendido.", "en": "1.2 V: the optocoupler LED is always on." } }
       },
       {
         "parts": ["pwm"],
         "when": "f == 'f14'",
-        "show": { "screen": "8-15 V", "text": { "es": "Oscila entre 8 y 15 V: el control arranca y se protege." } }
+        "show": { "screen": "8-15 V", "text": { "es": "Oscila entre 8 y 15 V: el control arranca y se protege.", "en": "Swings between 8 and 15 V: the controller starts and protects itself." } }
       },
       { "parts": ["dio"], "when": "f == 'f14'", "show": "0.1 V" },
       { "parts": ["ocap"], "when": "f == 'f14'", "show": "0.1 V" },
       {
         "parts": ["out", "led"],
         "when": "f == 'f14'",
-        "show": { "screen": "0.0 V", "text": { "es": "0 V: la salida está en cortocircuito." } }
+        "show": { "screen": "0.0 V", "text": { "es": "0 V: la salida está en cortocircuito.", "en": "0 V: the output is short-circuited." } }
       },
       { "parts": ["tl"], "when": "f == 'f14'", "show": "0.0 V" },
       { "parts": ["opt"], "when": "f == 'f14'", "show": "0.0 V" },
@@ -602,7 +604,7 @@
     "ac": [
       {
         "parts": ["tra"],
-        "show": { "screen": "----", "text": { "es": "El transformador se comprueba sin tensión, en modo de continuidad." } }
+        "show": { "screen": "----", "text": { "es": "El transformador se comprueba sin tensión, en modo de continuidad.", "en": "The transformer is checked unpowered, in continuity mode." } }
       },
       { "parts": ["ent"], "when": "plug", "show": "230 V~" },
       { "parts": ["fus"], "when": "acFused", "show": "230 V~" },
@@ -610,17 +612,17 @@
       {
         "parts": ["pte", "cap", "mos", "rar", "pwm"],
         "when": "v > 5",
-        "show": { "screen": "0.0 V~", "text": { "es": "0 V en alterna. Cuidado: en este punto la tensión es continua. Cambia a V continua." } }
+        "show": { "screen": "0.0 V~", "text": { "es": "0 V en alterna. Cuidado: en este punto la tensión es continua. Cambia a V continua.", "en": "0 V AC. Careful: the voltage at this point is DC. Switch to V DC." } }
       },
-      { "show": { "screen": "0.0 V~", "text": { "es": "0 V en alterna." } } }
+      { "show": { "screen": "0.0 V~", "text": { "es": "0 V en alterna.", "en": "0 V AC." } } }
     ],
     "across": {
       "dc": [
-        { "parts": ["cap"], "show": { "screen": "{V} V", "text": { "es": "{V} V entre los terminales del condensador." } } },
-        { "parts": ["mos"], "show": { "screen": "{V} V", "text": { "es": "{V} V de valor medio entre drenador y fuente." } } },
+        { "parts": ["cap"], "show": { "screen": "{V} V", "text": { "es": "{V} V entre los terminales del condensador.", "en": "{V} V between the capacitor terminals." } } },
+        { "parts": ["mos"], "show": { "screen": "{V} V", "text": { "es": "{V} V de valor medio entre drenador y fuente.", "en": "{V} V average between drain and source." } } },
         {
           "parts": ["rar"],
-          "show": { "screen": "{rarDrop} V", "text": { "es": "{rarDrop} V de caída en las resistencias de arranque." } }
+          "show": { "screen": "{rarDrop} V", "text": { "es": "{rarDrop} V de caída en las resistencias de arranque.", "en": "{rarDrop} V drop across the startup resistors." } }
         },
         { "when": "!converts", "show": "0.0 V", "parts": ["ocap", "out", "led"] },
         { "parts": ["ocap"], "when": "f == 'f3'", "show": "0.1 V" },
@@ -628,297 +630,311 @@
         {
           "parts": ["ocap"],
           "when": "f == 'f4'",
-          "show": { "screen": "11.4 V", "text": { "es": "11,4 V con 1,6 Vpp de rizado: filtrado deficiente." } }
+          "show": { "screen": "11.4 V", "text": { "es": "11,4 V con 1,6 Vpp de rizado: filtrado deficiente.", "en": "11.4 V with 1.6 Vpp of ripple: poor filtering." } }
         },
         {
           "parts": ["out", "led"],
           "when": "f == 'f4'",
-          "show": { "screen": "11.4 V", "text": { "es": "11,4 V con 1,6 Vpp de rizado: filtrado deficiente." } }
+          "show": { "screen": "11.4 V", "text": { "es": "11,4 V con 1,6 Vpp de rizado: filtrado deficiente.", "en": "11.4 V with 1.6 Vpp of ripple: poor filtering." } }
         },
         {
           "parts": ["ocap"],
           "when": "f == 'f5'",
-          "show": { "screen": "16 V", "text": { "es": "Sube a 16 V y se corta: no hay regulación." } }
+          "show": { "screen": "16 V", "text": { "es": "Sube a 16 V y se corta: no hay regulación.", "en": "Rises to 16 V and cuts out: there is no regulation." } }
         },
         {
           "parts": ["out", "led"],
           "when": "f == 'f5'",
-          "show": { "screen": "16 V", "text": { "es": "Sube a 16 V y se corta: no hay regulación." } }
+          "show": { "screen": "16 V", "text": { "es": "Sube a 16 V y se corta: no hay regulación.", "en": "Rises to 16 V and cuts out: there is no regulation." } }
         },
         {
           "parts": ["ocap"],
           "when": "f == 'f10'",
-          "show": { "screen": "11.8 V", "text": { "es": "11,8 V con rizado de 100 Hz: el condensador principal ya no filtra." } }
+          "show": { "screen": "11.8 V", "text": { "es": "11,8 V con rizado de 100 Hz: el condensador principal ya no filtra.", "en": "11.8 V with 100 Hz ripple: the main capacitor no longer filters." } }
         },
         {
           "parts": ["out", "led"],
           "when": "f == 'f10'",
-          "show": { "screen": "11.8 V", "text": { "es": "11,8 V con rizado de 100 Hz: el condensador principal ya no filtra." } }
+          "show": { "screen": "11.8 V", "text": { "es": "11,8 V con rizado de 100 Hz: el condensador principal ya no filtra.", "en": "11.8 V with 100 Hz ripple: the main capacitor no longer filters." } }
         },
         { "parts": ["ocap"], "when": "f == 'f12'", "show": "0.3 V" },
         { "parts": ["out", "led"], "when": "f == 'f12'", "show": "0.3 V" },
         {
           "parts": ["ocap"],
           "when": "f == 'f13'",
-          "show": { "screen": "5.2 V", "text": { "es": "5,2 V: la fuente regula muy por debajo de 12 V." } }
+          "show": { "screen": "5.2 V", "text": { "es": "5,2 V: la fuente regula muy por debajo de 12 V.", "en": "5.2 V: the power supply regulates far below 12 V." } }
         },
         {
           "parts": ["out", "led"],
           "when": "f == 'f13'",
-          "show": { "screen": "5.2 V", "text": { "es": "5,2 V: la fuente regula muy por debajo de 12 V." } }
+          "show": { "screen": "5.2 V", "text": { "es": "5,2 V: la fuente regula muy por debajo de 12 V.", "en": "5.2 V: the power supply regulates far below 12 V." } }
         },
         { "parts": ["ocap"], "when": "f == 'f14'", "show": "0.1 V" },
         {
           "parts": ["out", "led"],
           "when": "f == 'f14'",
-          "show": { "screen": "0.0 V", "text": { "es": "0 V: la salida está en cortocircuito." } }
+          "show": { "screen": "0.0 V", "text": { "es": "0 V: la salida está en cortocircuito.", "en": "0 V: the output is short-circuited." } }
         },
         { "parts": ["ocap"], "show": "12.1 V" },
         { "parts": ["out", "led"], "show": "12.1 V" },
         {
           "parts": ["dio"],
           "when": "converts",
-          "show": { "screen": "0.4 V", "text": { "es": "0,4 V de caída media: el diodo conduce." } }
+          "show": { "screen": "0.4 V", "text": { "es": "0,4 V de caída media: el diodo conduce.", "en": "0.4 V average drop: the diode conducts." } }
         },
         { "parts": ["dio"], "show": "0.0 V" },
-        { "parts": ["fus"], "show": { "screen": "0.0 V", "text": { "es": "0 V de caída en continua. Prueba en V alterna." } } }
+        { "parts": ["fus"], "show": { "screen": "0.0 V", "text": { "es": "0 V de caída en continua. Prueba en V alterna.", "en": "0 V DC drop. Try V AC." } } }
       ],
       "ac": [
         {
           "parts": ["fus"],
           "when": "acIn && blown",
-          "show": { "screen": "230 V~", "text": { "es": "230 V sobre el fusible: está abierto y toda la tensión de red cae en él." } }
+          "show": { "screen": "230 V~", "text": { "es": "230 V sobre el fusible: está abierto y toda la tensión de red cae en él.", "en": "230 V across the fuse: it is open and the whole mains voltage drops across it." } }
         },
-        { "show": { "screen": "0.0 V~", "text": { "es": "0 V en alterna sobre este componente." } } }
+        { "show": { "screen": "0.0 V~", "text": { "es": "0 V en alterna sobre este componente.", "en": "0 V AC across this component." } } }
       ]
     }
   },
   "in": {
     "": {
-      "ent": { "screen": "----", "text": { "es": "Sin lectura útil en este punto." } },
-      "fus": { "screen": "0.1 Ω", "text": { "es": "0,1 Ω y pitido: fusible correcto." } },
-      "emi": { "screen": "0.3 Ω", "text": { "es": "0,3 Ω: devanados con continuidad, correcto." } },
-      "pte": { "screen": "0.55 V", "text": { "es": "0,55 V en cada diodo del puente: correcto." } },
-      "cap": { "screen": "OL", "text": { "es": "La lectura sube hasta circuito abierto mientras el multímetro carga el condensador: correcto." } },
+      "ent": { "screen": "----", "text": { "es": "Sin lectura útil en este punto.", "en": "No useful reading at this point." } },
+      "fus": { "screen": "0.1 Ω", "text": { "es": "0,1 Ω y pitido: fusible correcto.", "en": "0.1 Ω and beep: fuse OK." } },
+      "emi": { "screen": "0.3 Ω", "text": { "es": "0,3 Ω: devanados con continuidad, correcto.", "en": "0.3 Ω: windings have continuity, OK." } },
+      "pte": { "screen": "0.55 V", "text": { "es": "0,55 V en cada diodo del puente: correcto.", "en": "0.55 V on each bridge diode: OK." } },
+      "cap": { "screen": "OL", "text": { "es": "La lectura sube hasta circuito abierto mientras el multímetro carga el condensador: correcto.", "en": "The reading rises to open circuit while the multimeter charges the capacitor: OK." } },
       "rar": {
         "screen": "210 kΩ",
         "text": {
-          "es": "En placa marca 210 kΩ en lugar de 330 kΩ: otros componentes en paralelo falsean la lectura. Extráelas para medirlas bien."
+          "es": "En placa marca 210 kΩ en lugar de 330 kΩ: otros componentes en paralelo falsean la lectura. Extráelas para medirlas bien.",
+          "en": "On the board it reads 210 kΩ instead of 330 kΩ: other components in parallel distort the reading. Extract them to measure them properly."
         }
       },
-      "pwm": { "screen": "----", "text": { "es": "Sin lectura útil: es un integrado." } },
-      "mos": { "screen": "0.52 V", "text": { "es": "0,52 V en un sentido y abierto en el otro: correcto." } },
-      "tra": { "screen": "0.4 Ω", "text": { "es": "0,4 Ω en el primario: continuidad correcta." } },
-      "opt": { "screen": "1.1 V", "text": { "es": "1,1 V en el LED interno: correcto." } },
+      "pwm": { "screen": "----", "text": { "es": "Sin lectura útil: es un integrado.", "en": "No useful reading: it is an integrated circuit." } },
+      "mos": { "screen": "0.52 V", "text": { "es": "0,52 V en un sentido y abierto en el otro: correcto.", "en": "0.52 V in one direction and open in the other: OK." } },
+      "tra": { "screen": "0.4 Ω", "text": { "es": "0,4 Ω en el primario: continuidad correcta.", "en": "0.4 Ω on the primary: continuity OK." } },
+      "opt": { "screen": "1.1 V", "text": { "es": "1,1 V en el LED interno: correcto.", "en": "1.1 V on the internal LED: OK." } },
       "dio": {
         "screen": "0.12 V",
-        "text": { "es": "En placa marca 0,12 V: el devanado del transformador queda en paralelo. Extráelo para una medida fiable." }
+        "text": { "es": "En placa marca 0,12 V: el devanado del transformador queda en paralelo. Extráelo para una medida fiable.", "en": "On the board it reads 0.12 V: the transformer winding is in parallel. Extract it for a reliable measurement." }
       },
-      "ocap": { "screen": "OL", "text": { "es": "Sube hasta circuito abierto: correcto." } },
-      "tl": { "screen": "----", "text": { "es": "Sin lectura útil en este punto." } },
-      "out": { "screen": "1.2 kΩ", "text": { "es": "Más de 1 kΩ entre salida y masa: correcto." } },
-      "led": { "screen": "1.8 V", "text": { "es": "1,8 V y luce débilmente: correcto." } }
+      "ocap": { "screen": "OL", "text": { "es": "Sube hasta circuito abierto: correcto.", "en": "Rises to open circuit: OK." } },
+      "tl": { "screen": "----", "text": { "es": "Sin lectura útil en este punto.", "en": "No useful reading at this point." } },
+      "out": { "screen": "1.2 kΩ", "text": { "es": "Más de 1 kΩ entre salida y masa: correcto.", "en": "More than 1 kΩ between output and ground: OK." } },
+      "led": { "screen": "1.8 V", "text": { "es": "1,8 V y luce débilmente: correcto.", "en": "1.8 V and glows faintly: OK." } }
     },
     "f1": {
-      "fus": { "screen": "OL", "text": { "es": "Circuito abierto: fusible fundido." } },
-      "mos": { "screen": "0.00 V", "text": { "es": "0,00 V en ambos sentidos: MOSFET en cortocircuito." } }
+      "fus": { "screen": "OL", "text": { "es": "Circuito abierto: fusible fundido.", "en": "Open circuit: fuse blown." } },
+      "mos": { "screen": "0.00 V", "text": { "es": "0,00 V en ambos sentidos: MOSFET en cortocircuito.", "en": "0.00 V in both directions: MOSFET short-circuited." } }
     },
     "f2": {
       "rar": {
         "screen": "1.9 MΩ",
-        "text": { "es": "En placa marca 1,9 MΩ en lugar de los 210 kΩ habituales: sospechosa. Extráela para confirmar." }
+        "text": { "es": "En placa marca 1,9 MΩ en lugar de los 210 kΩ habituales: sospechosa. Extráela para confirmar.", "en": "On the board it reads 1.9 MΩ instead of the usual 210 kΩ: suspicious. Extract it to confirm." }
       }
     },
     "f3": {
-      "dio": { "screen": "0.00 V", "text": { "es": "0,00 V en placa. Puede ser el diodo o algo en paralelo: extráelo para confirmar." } },
-      "out": { "screen": "0.3 Ω", "text": { "es": "0,3 Ω entre salida y masa: hay un corto." } }
+      "dio": { "screen": "0.00 V", "text": { "es": "0,00 V en placa. Puede ser el diodo o algo en paralelo: extráelo para confirmar.", "en": "0.00 V on the board. It may be the diode or something in parallel: extract it to confirm." } },
+      "out": { "screen": "0.3 Ω", "text": { "es": "0,3 Ω entre salida y masa: hay un corto.", "en": "0.3 Ω between output and ground: there is a short." } }
     },
-    "f4": { "ocap": { "screen": "2.8 Ω", "text": { "es": "ESR de 2,8 Ω: condensadores agotados." } } },
-    "f5": { "opt": { "screen": "OL", "text": { "es": "Abierto en el LED interno del optoacoplador." } } },
-    "f6": { "ent": { "screen": "OL", "text": { "es": "Sin continuidad entre el borne y su pista: borne quemado o soldadura rota." } } },
-    "f7": { "fus": { "screen": "OL", "text": { "es": "Circuito abierto: fusible fundido." } } },
-    "f8": { "emi": { "screen": "OL", "text": { "es": "Devanado abierto." } } },
+    "f4": { "ocap": { "screen": "2.8 Ω", "text": { "es": "ESR de 2,8 Ω: condensadores agotados.", "en": "ESR of 2.8 Ω: capacitors worn out." } } },
+    "f5": { "opt": { "screen": "OL", "text": { "es": "Abierto en el LED interno del optoacoplador.", "en": "Open at the optocoupler's internal LED." } } },
+    "f6": { "ent": { "screen": "OL", "text": { "es": "Sin continuidad entre el borne y su pista: borne quemado o soldadura rota.", "en": "No continuity between the terminal and its trace: burnt terminal or broken solder joint." } } },
+    "f7": { "fus": { "screen": "OL", "text": { "es": "Circuito abierto: fusible fundido.", "en": "Open circuit: fuse blown." } } },
+    "f8": { "emi": { "screen": "OL", "text": { "es": "Devanado abierto.", "en": "Open winding." } } },
     "f9": {
-      "fus": { "screen": "OL", "text": { "es": "Circuito abierto: fusible fundido." } },
-      "pte": { "screen": "0.00 V", "text": { "es": "0,00 V en dos de los diodos: puente en cortocircuito." } }
+      "fus": { "screen": "OL", "text": { "es": "Circuito abierto: fusible fundido.", "en": "Open circuit: fuse blown." } },
+      "pte": { "screen": "0.00 V", "text": { "es": "0,00 V en dos de los diodos: puente en cortocircuito.", "en": "0.00 V on two of the diodes: bridge short-circuited." } }
     },
-    "f10": { "cap": { "screen": "OL", "text": { "es": "En modo óhmico parece correcto. Extráelo para medir su capacidad." } } },
+    "f10": { "cap": { "screen": "OL", "text": { "es": "En modo óhmico parece correcto. Extráelo para medir su capacidad.", "en": "In resistance mode it looks OK. Extract it to measure its capacitance." } } },
     "f11": {
       "pwm": {
         "screen": "----",
-        "text": { "es": "No se comprueba con el multímetro. Se diagnostica por descarte: alimentación presente y sin impulsos de puerta." }
+        "text": { "es": "No se comprueba con el multímetro. Se diagnostica por descarte: alimentación presente y sin impulsos de puerta.", "en": "It is not checked with the multimeter. It is diagnosed by elimination: supply present and no gate pulses." }
       }
     },
     "f12": {
-      "tra": { "screen": "0.4 Ω", "text": { "es": "0,4 Ω: la continuidad no revela espiras en corto. Extráelo para medir su inductancia." } }
+      "tra": { "screen": "0.4 Ω", "text": { "es": "0,4 Ω: la continuidad no revela espiras en corto. Extráelo para medir su inductancia.", "en": "0.4 Ω: continuity does not reveal shorted turns. Extract it to measure its inductance." } }
     },
-    "f13": { "tl": { "screen": "0.02 V", "text": { "es": "0,02 V entre cátodo y ánodo: en cortocircuito." } } },
-    "f14": { "out": { "screen": "0.2 Ω", "text": { "es": "0,2 Ω entre los bornes de salida: cortocircuito en el borne o en la carga." } } },
-    "f15": { "led": { "screen": "OL", "text": { "es": "Abierto en ambos sentidos: LED averiado." } } }
+    "f13": { "tl": { "screen": "0.02 V", "text": { "es": "0,02 V entre cátodo y ánodo: en cortocircuito.", "en": "0.02 V between cathode and anode: short-circuited." } } },
+    "f14": { "out": { "screen": "0.2 Ω", "text": { "es": "0,2 Ω entre los bornes de salida: cortocircuito en el borne o en la carga.", "en": "0.2 Ω between the output terminals: short circuit at the terminal or in the load." } } },
+    "f15": { "led": { "screen": "OL", "text": { "es": "Abierto en ambos sentidos: LED averiado.", "en": "Open in both directions: LED faulty." } } }
   },
   "out": {
     "": {
-      "fus": { "screen": "0.1 Ω", "text": { "es": "0,1 Ω: fusible correcto." } },
-      "emi": { "screen": "0.3 Ω", "text": { "es": "0,3 Ω por devanado y aislamiento entre ambos: correcto." } },
-      "pte": { "screen": "0.55 V", "text": { "es": "0,55 V en cada uno de los cuatro diodos: correcto." } },
-      "cap": { "screen": "98 µF", "text": { "es": "98 µF de 100 µF nominales y ESR de 0,2 Ω: correcto." } },
-      "rar": { "screen": "330 kΩ", "text": { "es": "330 kΩ exactos: correctas." } },
-      "mos": { "screen": "0.52 V", "text": { "es": "Diodo interno a 0,52 V y puerta aislada: correcto." } },
-      "tra": { "screen": "0.4 Ω", "text": { "es": "Primario 0,4 Ω, secundario 0,1 Ω y aislamiento abierto entre ellos: correcto." } },
-      "opt": { "screen": "1.1 V", "text": { "es": "LED interno a 1,1 V y transistor abierto en reposo: correcto." } },
-      "dio": { "screen": "0.25 V", "text": { "es": "0,25 V en directa y abierto en inversa: correcto." } },
-      "ocap": { "screen": "990 µF", "text": { "es": "990 µF de 1000 µF y ESR de 0,03 Ω: correctos." } },
-      "led": { "screen": "1.8 V", "text": { "es": "1,8 V y luce: correcto." } }
+      "fus": { "screen": "0.1 Ω", "text": { "es": "0,1 Ω: fusible correcto.", "en": "0.1 Ω: fuse OK." } },
+      "emi": { "screen": "0.3 Ω", "text": { "es": "0,3 Ω por devanado y aislamiento entre ambos: correcto.", "en": "0.3 Ω per winding and insulation between them: OK." } },
+      "pte": { "screen": "0.55 V", "text": { "es": "0,55 V en cada uno de los cuatro diodos: correcto.", "en": "0.55 V on each of the four diodes: OK." } },
+      "cap": { "screen": "98 µF", "text": { "es": "98 µF de 100 µF nominales y ESR de 0,2 Ω: correcto.", "en": "98 µF out of 100 µF rated and ESR of 0.2 Ω: OK." } },
+      "rar": { "screen": "330 kΩ", "text": { "es": "330 kΩ exactos: correctas.", "en": "Exactly 330 kΩ: OK." } },
+      "mos": { "screen": "0.52 V", "text": { "es": "Diodo interno a 0,52 V y puerta aislada: correcto.", "en": "Internal diode at 0.52 V and gate isolated: OK." } },
+      "tra": { "screen": "0.4 Ω", "text": { "es": "Primario 0,4 Ω, secundario 0,1 Ω y aislamiento abierto entre ellos: correcto.", "en": "Primary 0.4 Ω, secondary 0.1 Ω and open insulation between them: OK." } },
+      "opt": { "screen": "1.1 V", "text": { "es": "LED interno a 1,1 V y transistor abierto en reposo: correcto.", "en": "Internal LED at 1.1 V and transistor open at rest: OK." } },
+      "dio": { "screen": "0.25 V", "text": { "es": "0,25 V en directa y abierto en inversa: correcto.", "en": "0.25 V forward and open in reverse: OK." } },
+      "ocap": { "screen": "990 µF", "text": { "es": "990 µF de 1000 µF y ESR de 0,03 Ω: correctos.", "en": "990 µF out of 1000 µF and ESR of 0.03 Ω: OK." } },
+      "led": { "screen": "1.8 V", "text": { "es": "1,8 V y luce: correcto.", "en": "1.8 V and lights up: OK." } }
     },
     "f1": {
-      "fus": { "screen": "OL", "text": { "es": "Circuito abierto: fusible fundido." } },
-      "mos": { "screen": "0.00 V", "text": { "es": "0,00 V entre los tres terminales: MOSFET destruido." } }
+      "fus": { "screen": "OL", "text": { "es": "Circuito abierto: fusible fundido.", "en": "Open circuit: fuse blown." } },
+      "mos": { "screen": "0.00 V", "text": { "es": "0,00 V entre los tres terminales: MOSFET destruido.", "en": "0.00 V between all three terminals: MOSFET destroyed." } }
     },
-    "f2": { "rar": { "screen": "OL", "text": { "es": "Circuito abierto: avería confirmada." } } },
-    "f3": { "dio": { "screen": "0.00 V", "text": { "es": "0,00 V en ambos sentidos: diodo en corto, confirmado." } } },
-    "f4": { "ocap": { "screen": "610 µF", "text": { "es": "610 µF de 1000 µF y ESR de 2,8 Ω: agotados." } } },
-    "f5": { "opt": { "screen": "OL", "text": { "es": "LED interno abierto: avería confirmada." } } },
-    "f6": { "ent": { "screen": "OL", "text": { "es": "Borne quemado: sin continuidad entre tornillo y patilla." } } },
-    "f7": { "fus": { "screen": "OL", "text": { "es": "Circuito abierto: fusible fundido." } } },
-    "f8": { "emi": { "screen": "OL", "text": { "es": "Devanado abierto." } } },
+    "f2": { "rar": { "screen": "OL", "text": { "es": "Circuito abierto: avería confirmada.", "en": "Open circuit: fault confirmed." } } },
+    "f3": { "dio": { "screen": "0.00 V", "text": { "es": "0,00 V en ambos sentidos: diodo en corto, confirmado.", "en": "0.00 V in both directions: diode shorted, confirmed." } } },
+    "f4": { "ocap": { "screen": "610 µF", "text": { "es": "610 µF de 1000 µF y ESR de 2,8 Ω: agotados.", "en": "610 µF out of 1000 µF and ESR of 2.8 Ω: worn out." } } },
+    "f5": { "opt": { "screen": "OL", "text": { "es": "LED interno abierto: avería confirmada.", "en": "Internal LED open: fault confirmed." } } },
+    "f6": { "ent": { "screen": "OL", "text": { "es": "Borne quemado: sin continuidad entre tornillo y patilla.", "en": "Burnt terminal: no continuity between screw and pin." } } },
+    "f7": { "fus": { "screen": "OL", "text": { "es": "Circuito abierto: fusible fundido.", "en": "Open circuit: fuse blown." } } },
+    "f8": { "emi": { "screen": "OL", "text": { "es": "Devanado abierto.", "en": "Open winding." } } },
     "f9": {
-      "fus": { "screen": "OL", "text": { "es": "Circuito abierto: fusible fundido." } },
-      "pte": { "screen": "0.00 V", "text": { "es": "0,00 V en dos diodos: puente en corto, confirmado." } }
+      "fus": { "screen": "OL", "text": { "es": "Circuito abierto: fusible fundido.", "en": "Open circuit: fuse blown." } },
+      "pte": { "screen": "0.00 V", "text": { "es": "0,00 V en dos diodos: puente en corto, confirmado.", "en": "0.00 V on two diodes: bridge shorted, confirmed." } }
     },
-    "f10": { "cap": { "screen": "22 µF", "text": { "es": "22 µF de 100 µF nominales y ESR de 4 Ω: seco, confirmado." } } },
+    "f10": { "cap": { "screen": "22 µF", "text": { "es": "22 µF de 100 µF nominales y ESR de 4 Ω: seco, confirmado.", "en": "22 µF out of 100 µF rated and ESR of 4 Ω: dried out, confirmed." } } },
     "f12": {
-      "tra": { "screen": "0.1 Ω", "text": { "es": "Inductancia del primario muy por debajo de la nominal: espiras en corto, confirmado." } }
+      "tra": { "screen": "0.1 Ω", "text": { "es": "Inductancia del primario muy por debajo de la nominal: espiras en corto, confirmado.", "en": "Primary inductance far below the rated value: shorted turns, confirmed." } }
     },
-    "f13": { "tl": { "screen": "0.02 V", "text": { "es": "0,02 V entre cátodo y ánodo fuera de placa: confirmado." } } },
-    "f14": { "out": { "screen": "0.2 Ω", "text": { "es": "Puente de estaño entre los dos polos del borne." } } },
-    "f15": { "led": { "screen": "OL", "text": { "es": "Abierto en ambos sentidos: LED averiado." } } }
+    "f13": { "tl": { "screen": "0.02 V", "text": { "es": "0,02 V entre cátodo y ánodo fuera de placa: confirmado.", "en": "0.02 V between cathode and anode off the board: confirmed." } } },
+    "f14": { "out": { "screen": "0.2 Ω", "text": { "es": "Puente de estaño entre los dos polos del borne.", "en": "Solder bridge between the two poles of the terminal." } } },
+    "f15": { "led": { "screen": "OL", "text": { "es": "Abierto en ambos sentidos: LED averiado.", "en": "Open in both directions: LED faulty." } } }
   },
   "faults": [
     {
       "id": "f6",
       "part": "ent",
-      "title": { "es": "CN1 · Borne de entrada quemado" },
-      "text": { "es": "El borne de entrada está quemado. Hay 230 V en el cable, pero no llegan a la placa: ninguna pista tiene tensión." },
+      "title": { "es": "CN1 · Borne de entrada quemado", "en": "CN1 · Burnt input terminal" },
+      "text": { "es": "El borne de entrada está quemado. Hay 230 V en el cable, pero no llegan a la placa: ninguna pista tiene tensión.", "en": "The input terminal is burnt. There is 230 V on the cable, but it does not reach the board: no trace has voltage." },
       "set": { "dead": "ent", "conv": "no" }
     },
     {
       "id": "f7",
       "part": "fus",
-      "title": { "es": "F1 · Fusible abierto por fatiga" },
+      "title": { "es": "F1 · Fusible abierto por fatiga", "en": "F1 · Fuse open from fatigue" },
       "text": {
-        "es": "El fusible se ha abierto por envejecimiento, sin cortocircuito detrás. Es el único caso en que basta con reponerlo, y solo después de comprobar que el puente y el MOSFET miden bien."
+        "es": "El fusible se ha abierto por envejecimiento, sin cortocircuito detrás. Es el único caso en que basta con reponerlo, y solo después de comprobar que el puente y el MOSFET miden bien.",
+        "en": "The fuse has opened from ageing, with no short circuit behind it. It is the only case where replacing it is enough, and only after checking that the bridge and the MOSFET measure correctly."
       },
       "set": { "blown": true, "conv": "no" }
     },
     {
       "id": "f8",
       "part": "emi",
-      "title": { "es": "L1 · Bobina del filtro EMI abierta" },
+      "title": { "es": "L1 · Bobina del filtro EMI abierta", "en": "L1 · Open EMI filter choke" },
       "text": {
-        "es": "Un devanado de la bobina del filtro está abierto, a menudo por una soldadura agrietada. La alterna llega hasta el fusible y se detiene en L1."
+        "es": "Un devanado de la bobina del filtro está abierto, a menudo por una soldadura agrietada. La alterna llega hasta el fusible y se detiene en L1.",
+        "en": "One winding of the filter choke is open, often because of a cracked solder joint. The AC gets as far as the fuse and stops at L1."
       },
       "set": { "dead": "emi", "conv": "no" }
     },
     {
       "id": "f9",
       "part": "pte",
-      "title": { "es": "BD1 · Puente rectificador en corto" },
-      "text": { "es": "El puente rectificador está en corto y ha fundido el fusible. No lo repongas sin cambiar antes el puente." },
+      "title": { "es": "BD1 · Puente rectificador en corto", "en": "BD1 · Shorted bridge rectifier" },
+      "text": { "es": "El puente rectificador está en corto y ha fundido el fusible. No lo repongas sin cambiar antes el puente.", "en": "The bridge rectifier is shorted and has blown the fuse. Do not replace the fuse without replacing the bridge first." },
       "set": { "blown": true, "conv": "no" }
     },
     {
       "id": "f10",
       "part": "cap",
-      "title": { "es": "C1 · Condensador principal seco" },
+      "title": { "es": "C1 · Condensador principal seco", "en": "C1 · Dried-out main capacitor" },
       "text": {
-        "es": "El condensador principal ha perdido capacidad. La alta tensión tiene mucho rizado de 100 Hz, que aparece también en la salida como zumbido."
+        "es": "El condensador principal ha perdido capacidad. La alta tensión tiene mucho rizado de 100 Hz, que aparece también en la salida como zumbido.",
+        "en": "The main capacitor has lost capacitance. The high voltage has a lot of 100 Hz ripple, which also appears on the output as hum."
       }
     },
     {
       "id": "f2",
       "part": "rar",
-      "title": { "es": "R1-R2 · Resistencia de arranque abierta" },
+      "title": { "es": "R1-R2 · Resistencia de arranque abierta", "en": "R1-R2 · Open startup resistor" },
       "text": {
-        "es": "El control PWM nunca recibe su alimentación inicial. El condensador principal está a 322 V pero nada conmuta. Al desenchufar, la carga permanece mucho tiempo."
+        "es": "El control PWM nunca recibe su alimentación inicial. El condensador principal está a 322 V pero nada conmuta. Al desenchufar, la carga permanece mucho tiempo.",
+        "en": "The PWM controller never receives its startup supply. The main capacitor is at 322 V but nothing switches. When unplugged, the charge remains for a long time."
       },
       "set": { "conv": "no" }
     },
     {
       "id": "f11",
       "part": "pwm",
-      "title": { "es": "U1 · Control PWM averiado" },
+      "title": { "es": "U1 · Control PWM averiado", "en": "U1 · Faulty PWM controller" },
       "text": {
-        "es": "El control PWM tiene alimentación pero no genera impulsos. Nada conmuta y el condensador principal queda cargado al desenchufar."
+        "es": "El control PWM tiene alimentación pero no genera impulsos. Nada conmuta y el condensador principal queda cargado al desenchufar.",
+        "en": "The PWM controller has power but does not generate pulses. Nothing switches and the main capacitor stays charged when unplugged."
       },
       "set": { "conv": "no" }
     },
     {
       "id": "f1",
       "part": "mos",
-      "title": { "es": "Q1 · MOSFET en corto y fusible fundido" },
+      "title": { "es": "Q1 · MOSFET en corto y fusible fundido", "en": "Q1 · Shorted MOSFET and blown fuse" },
       "text": {
-        "es": "El MOSFET quedó en cortocircuito y el fusible se fundió. Hay 230 V hasta el fusible y nada después. En modo diodo el MOSFET marca 0 V en ambos sentidos."
+        "es": "El MOSFET quedó en cortocircuito y el fusible se fundió. Hay 230 V hasta el fusible y nada después. En modo diodo el MOSFET marca 0 V en ambos sentidos.",
+        "en": "The MOSFET went short-circuited and the fuse blew. There is 230 V up to the fuse and nothing after it. In diode mode the MOSFET reads 0 V in both directions."
       },
       "set": { "blown": true, "conv": "no" }
     },
     {
       "id": "f12",
       "part": "tra",
-      "title": { "es": "T1 · Transformador con espiras en corto" },
+      "title": { "es": "T1 · Transformador con espiras en corto", "en": "T1 · Transformer with shorted turns" },
       "text": {
-        "es": "El transformador tiene espiras en corto. El MOSFET ve una sobrecorriente en cada intento y el control se protege en ráfagas."
+        "es": "El transformador tiene espiras en corto. El MOSFET ve una sobrecorriente en cada intento y el control se protege en ráfagas.",
+        "en": "The transformer has shorted turns. The MOSFET sees an overcurrent on every attempt and the controller protects itself in bursts."
       },
       "set": { "conv": "hic" }
     },
     {
       "id": "f5",
       "part": "opt",
-      "title": { "es": "U2 · Optoacoplador abierto" },
+      "title": { "es": "U2 · Optoacoplador abierto", "en": "U2 · Open optocoupler" },
       "text": {
-        "es": "Sin realimentación el control entrega toda la potencia, la salida sube a 16 V y actúa la protección de sobretensión, en ciclos."
+        "es": "Sin realimentación el control entrega toda la potencia, la salida sube a 16 V y actúa la protección de sobretensión, en ciclos.",
+        "en": "With no feedback the controller delivers full power, the output rises to 16 V and the overvoltage protection trips, in cycles."
       },
       "set": { "conv": "ovp", "nofb": true }
     },
     {
       "id": "f3",
       "part": "dio",
-      "title": { "es": "D1 · Diodo del secundario en corto" },
+      "title": { "es": "D1 · Diodo del secundario en corto", "en": "D1 · Shorted secondary diode" },
       "text": {
-        "es": "El diodo del secundario está en corto. El control arranca, detecta sobrecorriente y se detiene, en ráfagas. La salida no supera 0,1 V."
+        "es": "El diodo del secundario está en corto. El control arranca, detecta sobrecorriente y se detiene, en ráfagas. La salida no supera 0,1 V.",
+        "en": "The secondary diode is shorted. The controller starts, detects overcurrent and stops, in bursts. The output does not exceed 0.1 V."
       },
       "set": { "conv": "hic" }
     },
     {
       "id": "f4",
       "part": "ocap",
-      "title": { "es": "C2-C3 · Condensadores de salida agotados" },
+      "title": { "es": "C2-C3 · Condensadores de salida agotados", "en": "C2-C3 · Worn-out output capacitors" },
       "text": {
-        "es": "Los condensadores de salida han perdido sus propiedades. La fuente conmuta bien pero la salida tiene mucho rizado y cae con carga."
+        "es": "Los condensadores de salida han perdido sus propiedades. La fuente conmuta bien pero la salida tiene mucho rizado y cae con carga.",
+        "en": "The output capacitors have lost their properties. The power supply switches properly but the output has a lot of ripple and drops under load."
       }
     },
     {
       "id": "f13",
       "part": "tl",
-      "title": { "es": "U3 · TL431 en corto" },
+      "title": { "es": "U3 · TL431 en corto", "en": "U3 · Shorted TL431" },
       "text": {
-        "es": "El TL431 está en corto y mantiene encendido el optoacoplador. El control cree que la salida está alta y la reduce a unos 5 V."
+        "es": "El TL431 está en corto y mantiene encendido el optoacoplador. El control cree que la salida está alta y la reduce a unos 5 V.",
+        "en": "The TL431 is shorted and keeps the optocoupler on. The controller thinks the output is high and lowers it to about 5 V."
       }
     },
     {
       "id": "f14",
       "part": "out",
-      "title": { "es": "CN2 · Cortocircuito en la salida" },
+      "title": { "es": "CN2 · Cortocircuito en la salida", "en": "CN2 · Short circuit on the output" },
       "text": {
-        "es": "Hay un cortocircuito en la salida. La fuente intenta arrancar, detecta sobrecorriente y se detiene, en ráfagas. Desconecta la carga para saber si el corto está en la placa."
+        "es": "Hay un cortocircuito en la salida. La fuente intenta arrancar, detecta sobrecorriente y se detiene, en ráfagas. Desconecta la carga para saber si el corto está en la placa.",
+        "en": "There is a short circuit on the output. The power supply tries to start, detects overcurrent and stops, in bursts. Disconnect the load to find out whether the short is on the board."
       },
       "set": { "conv": "hic" }
     },
     {
       "id": "f15",
       "part": "led",
-      "title": { "es": "LED1 · LED indicador abierto" },
+      "title": { "es": "LED1 · LED indicador abierto", "en": "LED1 · Open indicator LED" },
       "text": {
-        "es": "El LED indicador está abierto. La fuente funciona y entrega 12 V, pero parece muerta: nunca te fíes del piloto para decidir si hay tensión."
+        "es": "El LED indicador está abierto. La fuente funciona y entrega 12 V, pero parece muerta: nunca te fíes del piloto para decidir si hay tensión.",
+        "en": "The indicator LED is open. The power supply works and delivers 12 V, but it looks dead: never trust the pilot light to decide whether there is voltage."
       },
       "set": { "noled": true }
     }
@@ -931,8 +947,8 @@
       { "parts": ["pte", "cap", "mos", "rar"], "when": "v > 50" }
     ],
     "zones": [
-      { "text": { "es": "PRIMARIO · hasta 325 V" }, "x3d": -3.4, "x2d": -4.4, "width": 6 },
-      { "text": { "es": "SECUNDARIO · aislado" }, "x3d": 4.6, "x2d": 4.6, "width": 5 }
+      { "text": { "es": "PRIMARIO · hasta 325 V", "en": "PRIMARY · up to 325 V" }, "x3d": -3.4, "x2d": -4.4, "width": 6 },
+      { "text": { "es": "SECUNDARIO · aislado", "en": "SECONDARY · isolated" }, "x3d": 4.6, "x2d": 4.6, "width": 5 }
     ],
     "slot": [1.05, 1.75, 1.25, 3.3]
   },
@@ -949,17 +965,18 @@
   "decimals": 1,
   "dangerInRed": false,
   "texts": {
-    "state": { "es": "Estado de la fuente" },
-    "canvas": { "es": "Trazado de pistas de la fuente conmutada con el sentido de la corriente" },
+    "state": { "es": "Estado de la fuente", "en": "Power supply state" },
+    "canvas": { "es": "Trazado de pistas de la fuente conmutada con el sentido de la corriente", "en": "Trace layout of the switch-mode power supply with the current direction" },
     "legend": {
-      "es": "Los trazos discontinuos en movimiento y las flechas indican el sentido convencional de la corriente. Naranja: red de alterna (se dibuja un semiciclo; en la realidad se invierte 50 veces por segundo). Rojo: alta tensión continua. Verde: secundario. Azul: señales de control y realimentación. Gris claro: retorno por masa. Los números amarillos, también visibles en el 3D, marcan el orden en que la corriente recorre los quince componentes. El aro rojo señala el componente averiado. Debajo de la placa está el multímetro: elige el modo y la punta en el propio multímetro y pulsa un componente o un punto de soldadura (las pastillas de cobre) para apoyar ahí la punta. Con las dos puntas en las soldaduras de un mismo componente mides ese componente; en dos puntos de una misma pista compruebas su continuidad. En los modos de continuidad y diodo el multímetro pita cuando hay continuidad o un componente en cortocircuito. Para ver los detalles, acerca la placa con la rueda del ratón o los botones. Puedes moverla en cualquier dirección arrastrándola con el ratón, con los botones de flecha o con las flechas del teclado después de pulsar sobre ella."
+      "es": "Los trazos discontinuos en movimiento y las flechas indican el sentido convencional de la corriente. Naranja: red de alterna (se dibuja un semiciclo; en la realidad se invierte 50 veces por segundo). Rojo: alta tensión continua. Verde: secundario. Azul: señales de control y realimentación. Gris claro: retorno por masa. Los números amarillos, también visibles en el 3D, marcan el orden en que la corriente recorre los quince componentes. El aro rojo señala el componente averiado. Debajo de la placa está el multímetro: elige el modo y la punta en el propio multímetro y pulsa un componente o un punto de soldadura (las pastillas de cobre) para apoyar ahí la punta. Con las dos puntas en las soldaduras de un mismo componente mides ese componente; en dos puntos de una misma pista compruebas su continuidad. En los modos de continuidad y diodo el multímetro pita cuando hay continuidad o un componente en cortocircuito. Para ver los detalles, acerca la placa con la rueda del ratón o los botones. Puedes moverla en cualquier dirección arrastrándola con el ratón, con los botones de flecha o con las flechas del teclado después de pulsar sobre ella.",
+      "en": "The moving dashed lines and the arrows show the conventional direction of the current. Orange: AC mains (one half-cycle is drawn; in reality it reverses 50 times per second). Red: high-voltage DC. Green: secondary. Blue: control and feedback signals. Light gray: ground return. The yellow numbers, also visible in 3D, mark the order in which the current flows through the fifteen components. The red ring marks the faulty component. Below the board is the multimeter: choose the mode and the probe on the multimeter itself and click a component or a solder point (the copper pads) to rest the probe there. With both probes on the solder joints of the same component you measure that component; on two points of the same trace you check its continuity. In continuity and diode modes the multimeter beeps when there is continuity or a short-circuited component. To see the details, zoom in on the board with the mouse wheel or the buttons. You can move it in any direction by dragging it with the mouse, with the arrow buttons or with the keyboard arrow keys after clicking on it."
     },
-    "live": { "es": "Nunca midas continuidad ni diodos con el equipo enchufado: puedes destruir el multímetro y recibir una descarga." },
-    "danger": { "es": " Zona primaria con tensión peligrosa: una sola mano y sin tocar la placa." },
-    "remount": { "es": "Vuelve a montar el componente extraído antes de enchufar." },
-    "extractLive": { "es": "Nunca desueldes con tensión: desenchufa y descarga el condensador principal antes de extraer un componente." },
-    "repairLive": { "es": "Desenchufa y descarga el condensador principal antes de reparar: nunca se suelda con tensión." },
-    "repairStart": { "es": "Con la fuente desenchufada y el condensador principal descargado" },
-    "repairEnd": { "es": " Primer arranque con bombilla en serie." }
+    "live": { "es": "Nunca midas continuidad ni diodos con el equipo enchufado: puedes destruir el multímetro y recibir una descarga.", "en": "Never measure continuity or diodes with the equipment plugged in: you can destroy the multimeter and get an electric shock." },
+    "danger": { "es": " Zona primaria con tensión peligrosa: una sola mano y sin tocar la placa.", "en": " Primary zone with dangerous voltage: one hand only and do not touch the board." },
+    "remount": { "es": "Vuelve a montar el componente extraído antes de enchufar.", "en": "Refit the extracted component before plugging in." },
+    "extractLive": { "es": "Nunca desueldes con tensión: desenchufa y descarga el condensador principal antes de extraer un componente.", "en": "Never desolder with power applied: unplug and discharge the main capacitor before extracting a component." },
+    "repairLive": { "es": "Desenchufa y descarga el condensador principal antes de reparar: nunca se suelda con tensión.", "en": "Unplug and discharge the main capacitor before repairing: never solder with power applied." },
+    "repairStart": { "es": "Con la fuente desenchufada y el condensador principal descargado", "en": "With the power supply unplugged and the main capacitor discharged" },
+    "repairEnd": { "es": " Primer arranque con bombilla en serie.", "en": " First start-up with a series light bulb." }
   }
 }

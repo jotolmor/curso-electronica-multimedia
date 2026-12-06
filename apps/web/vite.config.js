@@ -2,25 +2,27 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { defineConfig } from 'vite';
 
-const LESSONS = path.join(import.meta.dirname, 'src/lessons/es');
+const LESSONS = path.join(import.meta.dirname, 'src/lessons');
 const PRIVATE = path.resolve(import.meta.dirname, '../../private-boards');
 
-// Pone las lecciones en index.html, por el orden de su número. Así la página se lee antes de cargar el JavaScript.
+// Pone las lecciones de cada idioma en su página (index.html y en/index.html), por el orden de su número. Así la página
+// se lee antes de cargar el JavaScript. El comentario inicial de una lección traducida (su huella) no se publica.
 const lessons = {
   name: 'lecciones',
   transformIndexHtml: {
     order: 'pre',
-    handler: html => html.replace('<!-- lecciones: src/lessons/es -->', () => fs.readdirSync(LESSONS)
+    handler: html => html.replace(/<!-- lecciones: src\/lessons\/(\w+) -->/, (m, lang) => fs.readdirSync(path.join(LESSONS, lang))
       .filter(f => f.endsWith('.html')).sort()
-      .map(f => fs.readFileSync(path.join(LESSONS, f), 'utf8')).join('\n')),
+      .map(f => fs.readFileSync(path.join(LESSONS, lang, f), 'utf8').replace(/^<!--[\s\S]*?-->\n/, '')).join('\n')),
   },
   handleHotUpdate({ file, server }) {
-    if (path.dirname(path.resolve(file)) === LESSONS) server.ws.send({ type: 'full-reload' });
+    if (path.dirname(path.dirname(path.resolve(file))) === LESSONS) server.ws.send({ type: 'full-reload' });
   },
 };
 
-/* Placas de equipos reales, que no están en git: private-boards/<placa>/ con placa.json, practica.html (texto de la
-   práctica 18) y grabacion.json (raiz: el elemento donde se monta). Sin placas, la práctica 18 se queda como está. */
+/* Placas de equipos reales, que no están en git: private-boards/<placa>/ con placa.json, practica.html y practica.en.html
+   (texto de la práctica 18 en cada idioma) y grabacion.json (raiz: el elemento donde se monta). Sin placas, la práctica
+   18 se queda como está. */
 const boardFile = dir => path.join(dir, 'placa.json');
 function privateBoards(include) {
   const boards = !include || !fs.existsSync(PRIVATE) ? [] : fs.readdirSync(PRIVATE)
@@ -38,9 +40,10 @@ function privateBoards(include) {
     },
     transformIndexHtml(html) {
       if (!boards.length) return html;
-      const gap = '<p>No hay placas reales disponibles en esta copia.</p>\n';
+      const en = /<html lang="en"/.test(html);
+      const gap = en ? '<p>No real boards are available in this copy.</p>\n' : '<p>No hay placas reales disponibles en esta copia.</p>\n';
       if (!html.includes(gap)) throw new Error('La práctica 18 no tiene el hueco de las placas privadas');
-      return html.replace(gap, () => boards.map(d => read(d, 'practica.html')).join(''));
+      return html.replace(gap, () => boards.map(d => read(d, en ? 'practica.en.html' : 'practica.html')).join(''));
     },
   };
 }
@@ -50,6 +53,8 @@ function privateBoards(include) {
 export default defineConfig(({ command, mode }) => ({
   plugins: [lessons, privateBoards(command === 'serve' || mode === 'privado')],
   build: {
+    // Una página por idioma
+    rollupOptions: { input: { es: path.join(import.meta.dirname, 'index.html'), en: path.join(import.meta.dirname, 'en/index.html') } },
     ...(mode === 'privado' && { outDir: path.join(PRIVATE, 'sitio'), emptyOutDir: true }),
     // three.js ocupa unos 600 KB sin comprimir: es lo esperado, y solo se carga en las lecciones con laboratorio
     chunkSizeWarningLimit: 900,

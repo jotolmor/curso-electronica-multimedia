@@ -1,16 +1,17 @@
 // Navegación por #hash, pie de cada lección y barra de progreso
+import { chooseLanguage, t } from './i18n.js';
 import { $ } from './page.js';
 import { isDone, toggleDone } from './progress.js';
 
 const ids = [...document.querySelectorAll('section.mod')].map(s => s.id);
-const links = [...document.querySelectorAll('nav a')];
+const links = [...document.querySelectorAll('nav a[href^="#"]')];
 const target = a => a.getAttribute('href').slice(1);
 
 function showProgress() {
   links.forEach(a => a.classList.toggle('done', isDone(target(a))));
   const total = ids.length - 1, n = links.filter(a => isDone(target(a))).length; // la portada no cuenta
   $('pbar').style.width = n / total * 100 + '%';
-  $('ptxt').textContent = `${n} de ${total} lecciones completadas`;
+  $('ptxt').textContent = t('{n} de {total} lecciones completadas', { n, total });
 }
 
 function addFooter(id, next) {
@@ -19,7 +20,7 @@ function addFooter(id, next) {
   const button = document.createElement('button');
   button.type = 'button';
   const label = () => {
-    button.textContent = isDone(id) ? 'Lección completada ✓' : 'Marcar como completada';
+    button.textContent = isDone(id) ? t('Lección completada ✓') : t('Marcar como completada');
     button.className = isDone(id) ? 'ghost' : '';
   };
   button.onclick = () => {
@@ -32,7 +33,7 @@ function addFooter(id, next) {
   if (next) {
     const a = document.createElement('a');
     a.href = '#' + next;
-    a.textContent = 'Siguiente lección →';
+    a.textContent = t('Siguiente lección →');
     foot.append(a);
   }
   $(id).append(foot);
@@ -48,6 +49,12 @@ export function startNavigation(onShow) {
     window.scrollTo(0, 0);
     onShow(current);
   }
+  // Cambio de idioma: recuerda la elección y abre la misma lección en el otro idioma
+  document.querySelectorAll('a[data-lang]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    chooseLanguage(a.dataset.lang);
+    location.href = a.getAttribute('href') + location.hash;
+  }));
   document.body.classList.add('js');
   window.addEventListener('hashchange', route);
   showProgress();

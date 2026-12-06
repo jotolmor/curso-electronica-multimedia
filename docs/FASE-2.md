@@ -15,7 +15,7 @@ Cada placa pasa a ser un documento JSON validado con un esquema, sin código. El
 
 - **Todo como datos.** El comportamiento se describe con un lenguaje de expresiones propio y limitado, que el motor analiza e interpreta. Las formas 3D se describen con piezas básicas y formas de biblioteca.
 - **Base de datos.** Local: la de XAMPP (MariaDB 10.11). Producción: MySQL en Hetzner. El SQL tiene que funcionar en los dos; GitHub Actions lo prueba en MySQL 8. Las credenciales van en `.env`, que git ignora. Mientras no exista la API (fase 3), el sitio sigue leyendo las placas de archivos JSON.
-- **Traducción.** Los textos llevan `es` y `en` desde el principio; mientras falte `en`, se muestra el español. La herramienta de traducción (Google Cloud Translation, edición Advanced, con glosario) se hace en el último paso y necesita una cuenta de Google Cloud con facturación y una clave fuera del repositorio. Los textos de la placa Samsung se envían a Google para traducirlos, nunca al repositorio.
+- **Traducción.** Los textos llevan `es` y `en` desde el principio; mientras falte `en`, se muestra el español. Traduce Claude en la sesión de trabajo, con el glosario `i18n/glosario.csv`; no se usa ninguna API de traducción (antes estaba previsto Google Cloud Translation). Los textos de la placa Samsung se traducen en su propio documento, fuera del repositorio.
 - **Sin HTML en los documentos.** Lo que hoy es HTML (la línea de estado, por ejemplo) pasa a ser datos estructurados que el motor convierte en elementos.
 
 ## Formato del documento
@@ -95,10 +95,13 @@ Al terminar, quita el adaptador y comprueba la puerta 3: busca en `packages/boar
 
 ### 5. Inglés
 
-- Requiere la cuenta de Google Cloud. Sin ella, este paso espera y la fase no se cierra.
-- `tools/translate.mjs`: traduce los campos `es` que no tengan `en`, y las lecciones a `apps/web/src/lessons/en/`, usando un glosario de electrónica (`tools/glosario.csv`). No sobrescribe una traducción revisada.
-- Las traducciones se revisan antes de publicarse. Se marcan como revisadas en el propio documento o archivo.
-- Selector de idioma en el sitio. Se guarda en `localStorage`, junto al progreso.
+Hecho, falta la revisión humana:
+- Traduce Claude en la sesión: el campo `en` de cada texto de las placas, las lecciones y los cuestionarios en `apps/web/src/lessons/en/`, la página `apps/web/en/index.html`, los datos de los simuladores (`*.en.js`), los textos de la interfaz en `apps/web/src/i18n/en.json` y los del motor en `packages/board-engine/src/en.json`, con el glosario `i18n/glosario.csv` (columna `evitar`: palabras que el inglés no debe usar).
+- Los textos del código se escriben en español dentro de `t('…')`; el diccionario inglés usa el español como clave.
+- Cada traducción tiene su huella del español y si está revisada en `i18n/traducciones.json` (las privadas en `private-boards/traducciones.json`). `node tools/traducciones.mjs` dice cuáles faltan, cuáles se han quedado atrás, cuáles están sin revisar y si queda español o una palabra del glosario a evitar; `--sellar RUTA` guarda la huella después de traducir y `--revisada RUTA` marca la revisión. `tools/traducciones.test.mjs` falla si falta una o se ha quedado atrás.
+- `apps/web/test/ingles.test.mjs` recorre el sitio inglés: mismos valores y temporizadores que el español, sin español en lecciones ni laboratorios y sin errores; y el cambio de idioma conserva la lección y se recuerda.
+- Selector de idioma en el índice. Se guarda en `localStorage` (clave `curso-elec-idioma`); el progreso es común a los dos idiomas.
+- Las traducciones se revisan antes de publicarse (fase 4): ahora están todas «sin revisar».
 
 ### 6. Documentación y cierre
 

@@ -1,0 +1,28 @@
+<section class="mod" id="sim2d">
+<div class="eyebrow">Practice 15 · 2D simulation</div>
+<h2>Animated 2D circuits</h2>
+<p>Three circuits that respond in real time. Change the values, cause the fault and watch what happens before doing it with real components.</p>
+<div class="sim"><h4>Circuit 1: current flow in an LED</h4>
+<p>The dots show the conventional direction of the current and their speed is proportional to the current. The LED withstands 30 mA at most.</p>
+<div class="row"><label for="cfV">Battery: <span id="cfVt">5 V</span><input type="range" id="cfV" min="0" max="12" step="0.5" value="5"></label>
+<label for="cfR">Resistor<select id="cfR"><option value="100">100 Ω</option><option value="220">220 Ω</option><option value="470" selected>470 Ω</option><option value="1000">1 kΩ</option></select></label>
+<button type="button" id="cfS">Open switch</button><button type="button" class="ghost" id="cfX">Replace LED</button></div>
+<canvas id="cfCv" width="640" height="260" aria-label="Animated circuit with battery, switch, resistor and LED"></canvas>
+<div class="out" id="cfOut"></div>
+<p><b>Exercise.</b> With the 220 Ω resistor, how high can you raise the voltage without destroying the LED? Work it out first and check it afterwards.</p></div>
+<div class="sim"><h4>Circuit 2: rectifier with filter and faults</h4>
+<p>12 V RMS input at 50 Hz. The thin line is the input and the thick one the voltage across the load.</p>
+<div class="row"><label for="rfT">Rectifier<select id="rfT"><option value="full">Bridge (full wave)</option><option value="half">One diode (half wave)</option></select></label>
+<label for="rfC">Capacitor (µF)<input type="number" id="rfC" value="1000" min="0" step="100"></label>
+<label for="rfL">Load (Ω)<input type="number" id="rfL" value="100" min="1"></label>
+<label for="rfF">Simulated fault<select id="rfF" class="wide"><option value="">None</option><option value="d">One bridge diode open</option><option value="c">Dried-out capacitor</option></select></label></div>
+<canvas id="rfCv" width="640" height="260" aria-label="Rectifier waveforms"></canvas>
+<div class="out" id="rfOut"></div>
+<p><b>Exercise.</b> Enable each fault and note how the average voltage and the ripple change. It is exactly what you will see on the oscilloscope of a faulty power supply.</p></div>
+<div class="sim"><h4>Circuit 3: NPN transistor as a switch</h4>
+<p>5 V supply and gain β = 100. Raise the control voltage and watch the transition from cutoff to saturation.</p>
+<div class="row"><label for="trV">Control voltage: <span id="trVt">0 V</span><input type="range" id="trV" min="0" max="5" step="0.1" value="0"></label>
+<label for="trB">Rb (Ω)<input type="number" id="trB" value="10000" min="100"></label><label for="trC">Rc (Ω)<input type="number" id="trC" value="220" min="10"></label></div>
+<canvas id="trCv" width="640" height="90" aria-label="Collector current bar"></canvas>
+<div class="out" id="trOut"></div></div>
+</section>

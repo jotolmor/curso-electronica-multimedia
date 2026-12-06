@@ -1,0 +1,37 @@
+<section class="mod" id="micro">
+<div class="eyebrow">Lesson 10 · Intermediate</div>
+<h2>Microcontrollers</h2>
+<p>A microcontroller brings together a processor, memory and peripherals on one chip. For learning, Arduino boards (ATmega328P, 5 V) and ESP32 (3.3 V, with Wi-Fi and Bluetooth) are the best documented.</p>
+<h3>Essential peripherals</h3>
+<ul>
+<li><b>GPIO:</b> digital inputs and outputs. Each pin delivers only a few milliamps. For larger loads use a transistor.</li>
+<li><b>ADC:</b> converts a voltage into a number. With 10 bits and a 5 V reference, each step is worth 5 / 1024 ≈ 4.9 mV.</li>
+<li><b>PWM:</b> a square wave with a variable duty cycle controls LED brightness and motor speed.</li>
+<li><b>Timers and interrupts:</b> respond to events without blocking the program.</li>
+</ul>
+<h3>First program: non-blocking blink</h3>
+<pre>const int LED = 13;
+unsigned long previous = 0;
+bool state = false;
+
+void setup() { pinMode(LED, OUTPUT); }
+
+void loop() {
+  if (millis() - previous >= 500) {
+    previous = millis();
+    state = !state;
+    digitalWrite(LED, state);
+  }
+}</pre>
+<h3>Reading an analog sensor</h3>
+<pre>void setup() { Serial.begin(9600); }
+
+void loop() {
+  int reading = analogRead(A0);
+  float volts = reading * 5.0 / 1024.0;
+  Serial.println(volts);
+  delay(200);
+}</pre>
+<h3>Microcontrollers in repair work</h3>
+<p>When a board with a microcontroller does not respond, check in this order: supply on its pins, reset signal at its inactive level, crystal oscillation and activity on the buses. If everything is correct, the cause may be the firmware or the memory.</p>
+</section>

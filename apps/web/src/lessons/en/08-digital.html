@@ -1,0 +1,21 @@
+<section class="mod" id="digital">
+<div class="eyebrow">Lesson 08 · Intermediate</div>
+<h2>Digital electronics</h2>
+<p>Information is represented with two levels: 0 and 1. Current logic families work at 5 V, 3.3 V or 1.8 V. Connecting a 5 V output to a 3.3 V input that does not tolerate it damages the chip.</p>
+<h3>Logic gates</h3>
+<div class="sim"><h4>Simulator: logic gates</h4>
+<div class="row"><label for="gT">Gate<select id="gT"><option>AND</option><option>OR</option><option>NAND</option><option>NOR</option><option>XOR</option><option>NOT</option></select></label>
+<button type="button" class="ghost" id="gA">A = 0</button><button type="button" class="ghost" id="gB">B = 0</button></div>
+<div class="out" id="gOut"></div></div>
+<h3>Number systems</h3>
+<div class="sim"><h4>Decimal, binary and hexadecimal converter</h4>
+<div class="row"><label for="nD">Decimal (0 to 65535)<input type="number" id="nD" value="202" min="0" max="65535"></label></div><div class="out" id="nOut"></div></div>
+<h3>Sequential logic</h3>
+<p>A flip-flop stores one bit and updates it on the clock edge. Registers, counters and memories are built from them. Every synchronous system depends on a clean clock: checking the crystal or oscillator with the oscilloscope is one of the first steps when repairing a digital board.</p>
+<h3>Communication buses</h3>
+<div class="tw"><table><tr><th>Bus</th><th>Lines</th><th>Typical use</th></tr>
+<tr><td>UART</td><td>TX, RX</td><td>Debug console, GPS and Bluetooth modules</td></tr>
+<tr><td>I²C</td><td>SDA, SCL with pull-up resistors</td><td>Sensors, EEPROM memories, displays</td></tr>
+<tr><td>SPI</td><td>MOSI, MISO, SCK, CS</td><td>Flash memories, displays, SD cards</td></tr></table></div>
+<p>An inexpensive 8-channel logic analyzer decodes these buses and is a great help for diagnosis.</p>
+</section>

@@ -1,0 +1,26 @@
+<section class="mod" id="semiconductores">
+<div class="eyebrow">Lesson 06 · Intermediate</div>
+<h2>Semiconductors</h2>
+<h3>Diode</h3>
+<p>It conducts in one direction, from anode to cathode, with a drop of about 0.7 V for silicon. Uses: rectifying AC, protecting against reverse polarity and absorbing the voltage spike when the current through an inductor or relay is cut off.</p>
+<ul>
+<li><b>Schottky:</b> low drop and fast switching. Outputs of switch-mode power supplies.</li>
+<li><b>Zener:</b> holds a fixed voltage in reverse. References and protection.</li>
+<li><b>TVS:</b> absorbs overvoltages. When it fails it usually ends up shorted.</li>
+</ul>
+<h3>LED</h3>
+<div class="formula">R = (Vsupply − Vled) / Iled</div>
+<div class="sim"><h4>Simulator: resistor for an LED</h4>
+<div class="row"><label for="lV">Supply (V)<input type="number" id="lV" value="5" step="0.1"></label><label for="lF">LED drop (V)<input type="number" id="lF" value="2" step="0.1"></label><label for="lI">Current (mA)<input type="number" id="lI" value="10" min="0.1" step="0.1"></label></div>
+<div class="out" id="lOut"></div></div>
+<h3>Bipolar junction transistor (BJT)</h3>
+<p>A small current into the base controls a larger current between collector and emitter: Ic = β · Ib. As a switch it is driven into saturation with a base current of at least Ic / 10. In diode mode a healthy NPN shows about 0.6 V from base to emitter and from base to collector, and an open circuit between collector and emitter.</p>
+<h3>MOSFET</h3>
+<p>It is controlled by the voltage on the gate. An N-channel MOSFET conducts between drain and source when Vgs exceeds the threshold. The key parameters are the maximum voltage Vds, the on-resistance Rds(on) and the gate charge. It is the switch in switch-mode power supplies and power stages, and it usually fails as a short between drain and source.</p>
+<div class="tw"><table><tr><th>Component</th><th>Unpowered test</th><th>Faulty result</th></tr>
+<tr><td>Diode</td><td>Diode mode in both directions</td><td>Close to 0 V in both: short. Open in both: open</td></tr>
+<tr><td>BJT</td><td>Two junctions from the base</td><td>Collector to emitter with a low reading: short</td></tr>
+<tr><td>MOSFET</td><td>Drain to source</td><td>Reading close to 0 in both directions: short</td></tr></table></div>
+<h3>Other devices</h3>
+<p>Optocoupler (transmits a signal with isolation), triac and thyristor (AC control), linear regulator (78xx, LM317, LDO) and the TL431 reference, found in almost every switch-mode power supply.</p>
+</section>

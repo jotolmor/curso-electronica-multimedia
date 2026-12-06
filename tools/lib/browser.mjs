@@ -26,8 +26,9 @@ export async function launch() {
 // Ventana muy alta para las mediciones: el motor no dibuja los laboratorios que quedan fuera de la pantalla
 export const TALL = { width: 1280, height: 12000 };
 
-// target: archivo .html o carpeta con index.html. Devuelve la página y la lista viva de errores.
-export async function openCourse(browser, target, { initScript, viewport = { width: 1280, height: 900 } } = {}) {
+// target: archivo .html o carpeta con index.html. start: ruta que se abre, por ejemplo '/en/' para la página en inglés.
+// Devuelve la página y la lista viva de errores.
+export async function openCourse(browser, target, { initScript, viewport = { width: 1280, height: 900 }, start = '/' } = {}) {
   const file = fs.statSync(target).isDirectory() ? path.join(target, 'index.html') : target;
   const dir = path.resolve(path.dirname(file));
   const context = await browser.newContext({ viewport });
@@ -41,7 +42,7 @@ export async function openCourse(browser, target, { initScript, viewport = { wid
     const url = new URL(route.request().url());
     if (url.protocol === 'data:' || url.protocol === 'blob:') return route.continue();
     if (url.origin === ORIGIN) {
-      const f = path.join(dir, decodeURIComponent(url.pathname === '/' ? path.basename(file) : url.pathname));
+      const f = path.join(dir, decodeURIComponent(url.pathname === '/' ? path.basename(file) : url.pathname.endsWith('/') ? url.pathname + 'index.html' : url.pathname));
       if (url.pathname === '/favicon.ico') return route.fulfill({ status: 204 });
       if (!f.startsWith(dir + path.sep) || !fs.existsSync(f)) {
         errors.push('no encontrado: ' + url.pathname);
@@ -56,7 +57,7 @@ export async function openCourse(browser, target, { initScript, viewport = { wid
   });
   if (initScript) await page.addInitScript(initScript);
   // Con varias pruebas a la vez el equipo va cargado y la carga puede pasar de los 30 s de Playwright
-  await page.goto(ORIGIN + '/', { waitUntil: 'load', timeout: 120_000 });
+  await page.goto(ORIGIN + start, { waitUntil: 'load', timeout: 120_000 });
   return { page, errors, close: () => context.close() };
 }
 

@@ -1,4 +1,5 @@
 // Flujo de corriente en un circuito con interruptor, resistencia y LED
+import { t } from '../lib/i18n.js';
 import { $, css, dec, fmt, num } from '../lib/page.js';
 
 const LED_DROP = 2, LED_MAX = 0.03;
@@ -17,10 +18,10 @@ export default function flujoCorriente() {
       burnt = true;
       I = 0;
     }
-    $('cfS').textContent = closed ? 'Abrir interruptor' : 'Cerrar interruptor';
+    $('cfS').textContent = closed ? t('Abrir interruptor') : t('Cerrar interruptor');
     $('cfOut').innerHTML = burnt
-      ? '<span style="color:var(--warn)">LED destruido por exceso de corriente. Baja la tensión o sube la resistencia y repón el LED.</span>'
-      : `I = <span>${fmt(I, 'A')}</span> &nbsp; ` + (I > 0 ? 'LED encendido' : !closed ? 'Circuito abierto' : v > LED_DROP ? '' : 'Tensión insuficiente para el LED (necesita 2 V)');
+      ? '<span style="color:var(--warn)">' + t('LED destruido por exceso de corriente. Baja la tensión o sube la resistencia y repón el LED.') + '</span>'
+      : `I = <span>${fmt(I, 'A')}</span> &nbsp; ` + (I > 0 ? t('LED encendido') : !closed ? t('Circuito abierto') : v > LED_DROP ? '' : t('Tensión insuficiente para el LED (necesita 2 V)'));
   }
   $('cfV').addEventListener('input', update);
   $('cfR').addEventListener('input', update);
@@ -72,7 +73,7 @@ export default function flujoCorriente() {
     if (closed) x.lineTo(240, T);
     else x.lineTo(232, T - 26);
     x.stroke();
-    x.fillText('Interruptor', 168, T - 26);
+    x.fillText(t('Interruptor'), 168, T - 26);
 
     // Resistencia
     x.fillStyle = css('--panel');
@@ -95,7 +96,7 @@ export default function flujoCorriente() {
     dot(R, 130, 17);
     x.stroke();
     x.fillStyle = ink;
-    x.fillText(burnt ? 'LED roto' : 'LED', R + 24, 134);
+    x.fillText(burnt ? t('LED roto') : 'LED', R + 24, 134);
 
     // Cargas en movimiento
     if (!(I > 0)) return;

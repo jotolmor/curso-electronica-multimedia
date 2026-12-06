@@ -1,5 +1,6 @@
 // Pone en marcha los simuladores de una lección la primera vez que se muestra y anima solo los de la lección visible.
 // Al salir de la lección se conservan como estaban.
+import { t } from './i18n.js';
 import { $ } from './page.js';
 import { LABS, SIMS } from '../sims/index.js';
 
@@ -22,7 +23,7 @@ async function startLabs(id, ticks) {
       const p = document.createElement('p');
       p.className = 'msg ko';
       p.dataset.error = '';
-      p.textContent = 'No se pudo cargar el motor 3D en este navegador.';
+      p.textContent = t('No se pudo cargar el motor 3D en este navegador.');
       $(box).append(p);
     }
   }

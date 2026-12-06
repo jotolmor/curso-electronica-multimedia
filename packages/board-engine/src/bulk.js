@@ -20,12 +20,12 @@ export function stepBulk(c, S, dt) {
 
 /* Motivo por el que no se puede medir continuidad en una zona, o null */
 export const chargeBlock = (c, S, zone) => (zone === 'p' && isCharged(c, S)
-  ? 'El condensador principal sigue cargado a ' + Math.round(S.v) + ' V. Descárgalo antes de medir en el primario.' : null);
+  ? c.t('El condensador principal sigue cargado a {v} V. Descárgalo antes de medir en el primario.', { v: Math.round(S.v) }) : null);
 
 export function bulkStatus(c, S) {
   if (!c.bulk) return '';
   const V = Math.round(S.v);
-  return 'Condensador principal: <span style="color:var(' + (V > 50 ? '--warn' : '--ok') + ')">' + V + ' V</span> &nbsp; '
-    + (V > 50 ? 'PELIGRO: no tocar' : V > SAFE ? 'Aún con carga' : 'Descargado')
-    + (c.live(S) ? ' &nbsp; Red conectada' : ' &nbsp; Desenchufada');
+  return c.t('Condensador principal:') + ' <span style="color:var(' + (V > 50 ? '--warn' : '--ok') + ')">' + V + ' V</span> &nbsp; '
+    + (V > 50 ? c.t('PELIGRO: no tocar') : V > SAFE ? c.t('Aún con carga') : c.t('Descargado'))
+    + ' &nbsp; ' + (c.live(S) ? c.t('Red conectada') : c.t('Desenchufada'));
 }

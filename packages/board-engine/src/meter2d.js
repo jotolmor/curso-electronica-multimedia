@@ -48,13 +48,13 @@ export function meter2d(x, CW, CH, o) {
   x.fillStyle = '#1a1a1a';
   x.textAlign = 'left';
   x.font = 'bold 12px monospace';
-  x.fillText({ dc: 'V DC', ac: 'V AC', ohm: 'CONTINUIDAD', dio: 'DIODO' }[o.mode], X + 20, Y + 36);
+  x.fillText({ dc: 'V DC', ac: 'V AC', ohm: o.t('CONTINUIDAD'), dio: o.t('DIODO') }[o.mode], X + 20, Y + 36);
   x.textAlign = 'right';
-  if (o.beep) x.fillText('))) PITIDO', X + 204, Y + 36);
+  if (o.beep) x.fillText(o.t('))) PITIDO'), X + 204, Y + 36);
   x.font = 'bold ' + (o.disp.length > 7 ? 26 : 34) + 'px monospace';
   x.fillText(o.disp, X + 204, Y + 70);
 
-  [['dc', 'V continua'], ['ac', 'V alterna'], ['ohm', 'Continuidad'], ['dio', 'Diodo']].forEach((m, i) => {
+  [['dc', o.t('V continua')], ['ac', o.t('V alterna')], ['ohm', o.t('Continuidad')], ['dio', o.t('Diodo')]].forEach((m, i) => {
     const bx = X + 218, by = Y + 20 + i * 22, on = o.mode === m[0];
     x.fillStyle = on ? '#4fc4b4' : '#3a4248';
     x.fillRect(bx, by, 104, 19);
@@ -64,7 +64,7 @@ export function meter2d(x, CW, CH, o) {
     x.fillText(m[1], bx + 52, by + 14);
     zones.push([bx, by, 104, 19, 'm', m[0]]);
   });
-  [['r', 'Punta roja', '#d50000'], ['b', 'Punta negra', '#000']].forEach((q, i) => {
+  [['r', o.t('Punta roja'), '#d50000'], ['b', o.t('Punta negra'), '#000']].forEach((q, i) => {
     const bx = X + 14 + i * 100, by = Y + 86, on = o.act === q[0];
     x.fillStyle = q[2];
     x.fillRect(bx, by, 96, 22);

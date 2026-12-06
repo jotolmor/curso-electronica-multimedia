@@ -1,0 +1,25 @@
+<section class="mod" id="diagnostico">
+<div class="eyebrow">Lesson 11 · Repair</div>
+<h2>Diagnostic method</h2>
+<p>Repairing means applying a method. Swapping parts at random costs money and can add new faults.</p>
+<ol>
+<li><b>Gather information.</b> What the symptom is, when it started, whether there was a knock, liquid or a storm.</li>
+<li><b>Visual and smell inspection.</b> Swollen capacitors, blackened areas, cracked joints, corrosion, burst components.</li>
+<li><b>Unpowered measurements.</b> Fuse, shorts on rails, power semiconductors in diode mode.</li>
+<li><b>Controlled power-up.</b> A current-limited supply or a series light bulb.</li>
+<li><b>Follow the voltages.</b> From the input towards the load. The fault lies between the last correct point and the first incorrect one.</li>
+<li><b>Follow the signal.</b> With the oscilloscope, stage by stage.</li>
+<li><b>Repair, test under load and take notes.</b> Always find out why the part failed before calling the job done.</li>
+</ol>
+<div class="tip">Split the device into blocks and rule out half of them with each measurement. It is the fastest way to narrow down a fault.</div>
+<div class="sim"><h4>Interactive assistant: the device does not turn on</h4>
+<p id="dgQ" style="font-weight:600;margin:0 0 10px"></p>
+<div class="row"><button type="button" id="dgY">Yes</button><button type="button" id="dgN">No</button><button type="button" class="ghost" id="dgR">Start over</button></div></div>
+<h3>Locating a short circuit on a rail</h3>
+<ol>
+<li>Measure the resistance from the rail to ground. A value of a few ohms or less confirms the short.</li>
+<li>Inject into the rail a voltage equal to or lower than the rated one with the bench supply limited to 1 or 2 A.</li>
+<li>Find the component that heats up with a thermal camera, or by wetting the area with isopropyl alcohol and watching where it evaporates first.</li>
+<li>The usual culprits are ceramic capacitors, TVS diodes and integrated circuits.</li>
+</ol>
+</section>

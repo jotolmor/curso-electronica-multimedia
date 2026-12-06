@@ -89,7 +89,7 @@ export function createView2d(canvas, zoomButtons, { c, S, parts, measure, CW, CH
     }
     const i = padAt(e);
     if (i >= 0) {
-      tipShow(e, measure.name({ pad: pads[i] }), 'Pulsa para apoyar aquí la punta ' + (S.act === 'b' ? 'negra' : 'roja') + '.');
+      tipShow(e, measure.name({ pad: pads[i] }), S.act === 'b' ? c.t('Pulsa para apoyar aquí la punta negra.') : c.t('Pulsa para apoyar aquí la punta roja.'));
       return;
     }
     const u = partAt(e);
@@ -329,14 +329,14 @@ export function createView2d(canvas, zoomButtons, { c, S, parts, measure, CW, CH
     x2.font = 'bold 13px sans-serif';
     x2.fillStyle = '#fff';
     x2.textAlign = S.mir ? 'right' : 'left';
-    x2.fillText(S.mir ? 'CARA DE COBRE (en espejo)' : 'CARA DE COMPONENTES', S.mir ? CW - 10 : 10, 16);
+    x2.fillText(S.mir ? c.t('CARA DE COBRE (en espejo)') : c.t('CARA DE COMPONENTES'), S.mir ? CW - 10 : 10, 16);
     const [red, black] = drawProbes();
     x2.restore();
     const r = S.rd;
     zones = meter2d(x2, CW, CH, {
       mode: S.mode, act: S.act,
       disp: r ? r[0] : '----',
-      text: r ? r[1] : 'Pulsa un componente del trazado para medirlo. El modo y la punta se eligen en el propio multímetro.',
+      text: r ? r[1] : c.t('Pulsa un componente del trazado para medirlo. El modo y la punta se eligen en el propio multímetro.'), t: c.t,
       warn: r ? r[2] : 0, beep: r ? r[3] : 0,
       red: toView(red), black: toView(black),
     });

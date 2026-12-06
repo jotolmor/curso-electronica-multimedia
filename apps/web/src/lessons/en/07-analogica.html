@@ -1,0 +1,24 @@
+<section class="mod" id="analogica">
+<div class="eyebrow">Lesson 07 · Intermediate</div>
+<h2>Analog electronics</h2>
+<h3>Operational amplifier</h3>
+<p>Two rules solve most circuits with negative feedback: the inputs draw no current, and the output adjusts itself so that both inputs sit at the same voltage.</p>
+<div class="formula">Inverting: G = −Rf / Rin &nbsp;&nbsp;&nbsp; Non-inverting: G = 1 + Rf / Rin</div>
+<div class="sim"><h4>Simulator: op amp gain</h4>
+<div class="row"><label for="aM">Configuration<select id="aM"><option value="inv">Inverting</option><option value="non">Non-inverting</option></select></label><label for="aF">Rf (Ω)<input type="number" id="aF" value="100000" min="0"></label><label for="aI">Rin (Ω)<input type="number" id="aI" value="10000" min="1"></label><label for="aV">Vin (V)<input type="number" id="aV" value="0.1" step="0.01"></label></div>
+<div class="out" id="aOut"></div></div>
+<p>The real output cannot exceed the supply voltages. If the calculation gives more, the op amp saturates.</p>
+<h3>Other configurations</h3>
+<ul>
+<li><b>Follower:</b> gain 1, isolates a weak signal source from its load.</li>
+<li><b>Comparator:</b> without feedback, the output indicates which of the inputs is larger.</li>
+<li><b>Active filters:</b> low-pass, high-pass and band-pass by combining resistors and capacitors.</li>
+</ul>
+<h3>555 timer in astable mode</h3>
+<div class="formula">f = 1.44 / ((R1 + 2·R2) · C) &nbsp;&nbsp;&nbsp; Duty = (R1 + R2) / (R1 + 2·R2)</div>
+<div class="sim"><h4>Simulator: 555 oscillator</h4>
+<div class="row"><label for="tR1">R1 (Ω)<input type="number" id="tR1" value="10000" min="1"></label><label for="tR2">R2 (Ω)<input type="number" id="tR2" value="68000" min="1"></label><label for="tC">C (µF)<input type="number" id="tC" value="10" min="0.000001" step="any"></label></div>
+<div class="out" id="tOut"></div><div>Output LED <span class="led" id="tLed"></span></div></div>
+<h3>Audio amplification</h3>
+<p>Output stages are classified by how they operate: class A (linear, inefficient), class AB (the usual one in audio equipment) and class D (switching, very efficient). When repairing amplifiers the typical faults are shorted output transistors and open emitter resistors.</p>
+</section>

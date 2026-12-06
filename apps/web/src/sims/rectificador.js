@@ -1,4 +1,5 @@
 // Rectificador con condensador de filtro, y sus averías
+import { t } from '../lib/i18n.js';
 import { $, css, curve, dec, fmt, line, num, on } from '../lib/page.js';
 
 const N = 1500, DT = 0.06 / N; // tres ciclos de 50 Hz
@@ -40,5 +41,5 @@ export default () => on(['rfT', 'rfC', 'rfL', 'rfF'], () => {
   x.strokeStyle = css('--accent');
   x.lineWidth = 2.5;
   curve(x, N, i => [i / N * W, Y(output[i])]);
-  $('rfOut').innerHTML = `Tensión media = <span>${dec(average, 1)} V</span> &nbsp; Rizado = <span>${dec(ripple, 2)} Vpp</span> &nbsp; Corriente en la carga = <span>${fmt(average / load, 'A')}</span>`;
+  $('rfOut').innerHTML = `${t('Tensión media')} = <span>${dec(average, 1)} V</span> &nbsp; ${t('Rizado')} = <span>${dec(ripple, 2)} Vpp</span> &nbsp; ${t('Corriente en la carga')} = <span>${fmt(average / load, 'A')}</span>`;
 });

@@ -1,0 +1,27 @@
+<section class="mod" id="fundamentos">
+<div class="eyebrow">Lesson 02 · Basic</div>
+<h2>Electrical fundamentals</h2>
+<p>Three quantities describe almost everything. <b>Voltage</b> (V, volts) is the difference in energy between two points and pushes the charges. <b>Current</b> (I, amperes) is the amount of charge that flows per second. <b>Resistance</b> (R, ohms) is the opposition to the flow of current.</p>
+<h3>Ohm’s law and power</h3>
+<div class="formula">V = I · R &nbsp;&nbsp;&nbsp; P = V · I = I² · R = V² / R</div>
+<p>Power (watts) is the energy a component converts into heat every second. A 0.25 W resistor that dissipates 0.5 W burns out.</p>
+<div class="sim"><h4>Simulator: Ohm’s law</h4>
+<div class="row"><label for="oV">Voltage (V)<input type="number" id="oV" value="12" step="0.1"></label>
+<label for="oR">Resistance (Ω)<input type="number" id="oR" value="470" min="0.01" step="1"></label></div>
+<div class="out" id="oOut"></div></div>
+<h3>Kirchhoff’s laws</h3>
+<ul>
+<li><b>Currents.</b> The sum of the currents entering a node equals the sum of the currents leaving it.</li>
+<li><b>Voltages.</b> The sum of the voltages around a closed loop is zero.</li>
+</ul>
+<h3>Series and parallel</h3>
+<div class="formula">Series: R = R1 + R2 &nbsp;&nbsp;&nbsp; Parallel: R = (R1 · R2) / (R1 + R2)</div>
+<p>In series the current is the same and the voltages are shared. In parallel the voltage is the same and the currents are shared.</p>
+<h3>DC and AC</h3>
+<p>Direct current keeps its polarity (batteries, power supply outputs). Alternating current reverses it periodically. The European mains is 230 V RMS at 50 Hz, and its peak value is 230 × √2 ≈ 325 V. That is why the capacitor of a power supply charges to that voltage.</p>
+<h3>Prefixes you will use every day</h3>
+<div class="tw"><table><tr><th>Prefix</th><th>Factor</th><th>Example</th></tr>
+<tr><td>M (mega)</td><td class="v">10⁶</td><td>1 MΩ</td></tr><tr><td>k (kilo)</td><td class="v">10³</td><td>4.7 kΩ</td></tr>
+<tr><td>m (milli)</td><td class="v">10⁻³</td><td>20 mA</td></tr><tr><td>µ (micro)</td><td class="v">10⁻⁶</td><td>100 µF</td></tr>
+<tr><td>n (nano)</td><td class="v">10⁻⁹</td><td>100 nF</td></tr><tr><td>p (pico)</td><td class="v">10⁻¹²</td><td>22 pF</td></tr></table></div>
+</section>

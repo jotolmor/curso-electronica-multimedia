@@ -1,4 +1,5 @@
 // Osciloscopio
+import { t } from '../lib/i18n.js';
 import { $, css, curve, fmt, line, num, on, short } from '../lib/page.js';
 
 const WAVES = {
@@ -23,5 +24,5 @@ export default () => on(['scW', 'scF', 'scA', 'scV', 'scT'], () => {
     const v = wave(p / W * 10 * timeDiv * f % 1);
     return [p, Math.max(1, Math.min(H - 1, H / 2 - v * A / voltsDiv * (H / 8)))];
   });
-  $('scOut').innerHTML = `Periodo = <span>${fmt(1 / f, 's')}</span> &nbsp; Pico a pico = <span>${fmt(2 * A, 'V')}</span> &nbsp; Un ciclo ocupa <span>${short(1 / f / timeDiv)} div</span>`;
+  $('scOut').innerHTML = `${t('Periodo')} = <span>${fmt(1 / f, 's')}</span> &nbsp; ${t('Pico a pico')} = <span>${fmt(2 * A, 'V')}</span> &nbsp; ${t('Un ciclo ocupa')} <span>${short(1 / f / timeDiv)} div</span>`;
 });

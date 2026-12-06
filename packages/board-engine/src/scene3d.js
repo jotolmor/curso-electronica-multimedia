@@ -142,7 +142,7 @@ export function createScene(box, c, parts) {
     x.fillStyle = '#1a1a1a';
     x.font = 'bold 18px monospace';
     x.textAlign = 'left';
-    x.fillText({ dc: 'V DC', ac: 'V AC', ohm: 'CONTINUIDAD', dio: 'DIODO' }[mode], 10, 24);
+    x.fillText({ dc: 'V DC', ac: 'V AC', ohm: c.t('CONTINUIDAD'), dio: c.t('DIODO') }[mode], 10, 24);
     x.font = 'bold ' + (text.length > 7 ? 44 : 56) + 'px monospace';
     x.textAlign = 'right';
     x.fillText(text, 246, 92);
@@ -164,7 +164,7 @@ export function createScene(box, c, parts) {
       if (u) fn(u);
     });
     hover(el, camera, scene, ray);
-    keys3(el, camera, orbit);
+    keys3(el, camera, orbit, c.lang);
   }
 
   let width = 0;

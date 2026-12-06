@@ -1,0 +1,36 @@
+<section class="mod" id="pasivos">
+<div class="eyebrow">Lesson 03 · Basic</div>
+<h2>Passive components</h2>
+<h3>Resistors</h3>
+<p>They limit current, set voltages and bias other components. Their value is marked with color bands, or with a three- or four-digit code in surface mount: <span class="v">472</span> means 47 followed by two zeros, that is, 4.7 kΩ.</p>
+<div class="sim"><h4>Simulator: 4-band color code</h4>
+<div class="row"><label for="c1">1st digit<select id="c1"></select></label><label for="c2">2nd digit<select id="c2"></select></label>
+<label for="c3">Multiplier<select id="c3"></select></label><label for="c4">Tolerance<select id="c4"><option value="5">Gold ±5%</option><option value="10">Silver ±10%</option><option value="1">Brown ±1%</option></select></label></div>
+<div class="res" id="resBands"></div><div class="out" id="cOut"></div></div>
+<h3>Voltage divider</h3>
+<svg class="dg" viewBox="0 0 360 200" width="360" role="img" aria-label="Schematic of a voltage divider with R1 and R2">
+<path class="w" d="M60 30H180V50M180 90V110M180 150V170H60M180 100H280"/>
+<rect class="b" x="165" y="50" width="30" height="40"/><rect class="b" x="165" y="110" width="30" height="40"/>
+<text x="20" y="35">Vin</text><text x="20" y="175">GND</text><text x="205" y="75">R1</text><text x="205" y="135">R2</text><text x="290" y="105">Vout</text></svg>
+<div class="formula">Vout = Vin · R2 / (R1 + R2)</div>
+<div class="sim"><h4>Simulator: voltage divider</h4>
+<div class="row"><label for="dV">Vin (V)<input type="number" id="dV" value="5" step="0.1"></label><label for="dR1">R1 (Ω)<input type="number" id="dR1" value="10000" min="1"></label><label for="dR2">R2 (Ω)<input type="number" id="dR2" value="10000" min="1"></label></div>
+<div class="out" id="dOut"></div></div>
+<p>The divider only holds its voltage if the load draws much less than the current flowing through R1 and R2.</p>
+<h3>Capacitors</h3>
+<p>They store charge. They block DC and let AC through, more so the higher the frequency. Common types:</p>
+<ul>
+<li><b>Ceramic</b> (pF to µF): decoupling next to each integrated circuit, usually 100 nF.</li>
+<li><b>Electrolytic</b> (µF to mF): filtering in power supplies. They are polarized and age with heat. They are the most common cause of failure.</li>
+<li><b>Film</b>: filters, audio and mains suppression (X2 and Y types, which must not be replaced with other types).</li>
+</ul>
+<p>The code <span class="v">104</span> means 10 followed by four zeros in picofarads: 100 nF.</p>
+<h3>RC circuit</h3>
+<div class="formula">τ = R · C &nbsp;&nbsp;&nbsp; fc = 1 / (2π · R · C)</div>
+<p>After a time τ the capacitor reaches 63% of the applied voltage. After 5τ it is considered charged.</p>
+<div class="sim"><h4>Simulator: charging a capacitor</h4>
+<div class="row"><label for="rcR">R (Ω)<input type="number" id="rcR" value="10000" min="1"></label><label for="rcC">C (µF)<input type="number" id="rcC" value="100" min="0.000001" step="any"></label></div>
+<div class="out" id="rcOut"></div><canvas id="rcCv" width="640" height="220" aria-label="Capacitor charging curve"></canvas></div>
+<h3>Inductors and transformers</h3>
+<p>An inductor stores energy in a magnetic field and opposes changes in current. It is the core part of switching converters. A transformer transfers energy between windings and changes the voltage according to the turns ratio, while also providing isolation.</p>
+</section>

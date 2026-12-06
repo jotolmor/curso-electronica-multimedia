@@ -46,7 +46,7 @@ export function createLab(root, board, options = {}) {
     scene = createScene(box, c, parts);
   } catch (error) {
     console.error(error);
-    note('Este navegador no admite gráficos 3D (WebGL).');
+    note(c.t('Este navegador no admite gráficos 3D (WebGL).'));
     return { tick() {}, destroy() { root.replaceChildren(); } };
   }
   const measure = createMeasure(c, S, parts);
@@ -76,8 +76,8 @@ export function createLab(root, board, options = {}) {
     all('[data-v]').forEach(b => b.classList.toggle('on', (b.dataset.v === 's') === S.mir));
     all('[data-s]').forEach(li => li.classList.toggle('on', li.dataset.s === S.sel));
     $('g').className = S.blk ? 'ghost' : '';
-    $('x').textContent = S.ext ? 'Volver a montar ' + parts[S.ext].ref : 'Extraer componente seleccionado';
-    $('snd').textContent = isMuted() ? 'Pitido: silenciado' : 'Pitido: activado';
+    $('x').textContent = S.ext ? c.t('Volver a montar {ref}', { ref: parts[S.ext].ref }) : c.t('Extraer componente seleccionado');
+    $('snd').textContent = isMuted() ? c.t('Pitido: silenciado') : c.t('Pitido: activado');
     S.last = '';
     if (measure.read()?.[0][3]) beep();
   }
@@ -85,7 +85,7 @@ export function createLab(root, board, options = {}) {
   /* Apoya la punta activa en un componente o en una pastilla */
   function choosePart(u) {
     const e = escapeHtml;
-    info.innerHTML = '<b>' + e(u.ref) + ' · ' + e(u.name) + '.</b> ' + e(u.info) + ' <b>Propiedades:</b> ' + e(u.pr) + '. <b>Avería típica:</b> ' + e(u.bad);
+    info.innerHTML = '<b>' + e(u.ref) + ' · ' + e(u.name) + '.</b> ' + e(u.info) + ' <b>' + e(c.t('Propiedades:')) + '</b> ' + e(u.pr) + '. <b>' + e(c.t('Avería típica:')) + '</b> ' + e(u.bad);
     if (S.act === 'b') {
       S.blk = u.key;
       S.bp = null;
@@ -107,7 +107,7 @@ export function createLab(root, board, options = {}) {
       S.sel = null;
     }
     S.hold = 0;
-    info.textContent = measure.name({ pad: measure.pads[i] }) + '. Punto de conexión sobre el cobre: aquí puedes apoyar una punta del multímetro.';
+    info.textContent = measure.name({ pad: measure.pads[i] }) + '. ' + c.t('Punto de conexión sobre el cobre: aquí puedes apoyar una punta del multímetro.');
     place();
     ui();
   }
@@ -127,7 +127,7 @@ export function createLab(root, board, options = {}) {
     ui();
   });
   onClick('[data-r="dis"]', () => {
-    if (c.live(S)) note('Desenchufa primero: no se descarga un condensador con la red conectada.');
+    if (c.live(S)) note(c.t('Desenchufa primero: no se descarga un condensador con la red conectada.'));
     else S.dis = true;
   });
   onClick('[data-m]', b => { S.mode = b.dataset.m; ui(); });
@@ -140,7 +140,7 @@ export function createLab(root, board, options = {}) {
   };
   $('fix').onclick = () => {
     if (!S.f) {
-      note('No hay ninguna avería activa que reparar.');
+      note(c.t('No hay ninguna avería activa que reparar.'));
       return;
     }
     if (unsafe()) {
@@ -165,7 +165,7 @@ export function createLab(root, board, options = {}) {
   $('x').onclick = () => {
     if (S.ext) S.ext = null;
     else if (!S.sel) {
-      note('Selecciona primero un componente con la punta roja.');
+      note(c.t('Selecciona primero un componente con la punta roja.'));
       return;
     } else if (unsafe()) {
       note(text.extractLive);
@@ -178,8 +178,8 @@ export function createLab(root, board, options = {}) {
     ui();
   };
   $('snd').onclick = () => { toggleMute(); ui(); };
-  $('mv').onclick = () => { $('mv').textContent = scene.toggleDrag() ? 'Arrastre en 3D: mover' : 'Arrastre en 3D: girar'; };
-  $('l').onclick = () => { $('l').textContent = scene.toggleLabels() ? 'Ocultar etiquetas' : 'Mostrar etiquetas'; };
+  $('mv').onclick = () => { $('mv').textContent = scene.toggleDrag() ? c.t('Arrastre en 3D: mover') : c.t('Arrastre en 3D: girar'); };
+  $('l').onclick = () => { $('l').textContent = scene.toggleLabels() ? c.t('Ocultar etiquetas') : c.t('Mostrar etiquetas'); };
   scene.bindButtons(all('button[data-p3]'));
   scene.onPick(choosePart);
 

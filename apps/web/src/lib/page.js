@@ -1,4 +1,6 @@
-// Ayudas para los simuladores: elementos de la página y números en español
+// Ayudas para los simuladores: elementos de la página y números en el idioma de la página
+import { LOCALE } from './i18n.js';
+
 export const $ = id => document.getElementById(id);
 export const num = id => parseFloat($(id).value);
 
@@ -16,10 +18,10 @@ export const css = name => getComputedStyle(document.documentElement).getPropert
 
 const PREFIXES = [[1e6, 'M'], [1e3, 'k'], [1, ''], [1e-3, 'm'], [1e-6, 'µ'], [1e-9, 'n'], [1e-12, 'p']];
 
-export const short = x => x.toLocaleString('es-ES', { maximumFractionDigits: 2 });
+export const short = x => x.toLocaleString(LOCALE, { maximumFractionDigits: 2 });
 
 /* Número con n decimales */
-export const dec = (x, n) => x.toLocaleString('es-ES', { minimumFractionDigits: n, maximumFractionDigits: n });
+export const dec = (x, n) => x.toLocaleString(LOCALE, { minimumFractionDigits: n, maximumFractionDigits: n });
 
 /* Valor con su unidad y prefijo: fmt(0.0047, 'A') da «4,7 mA» */
 export function fmt(x, unit) {

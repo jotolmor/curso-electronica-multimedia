@@ -1,0 +1,17 @@
+<section class="mod" id="taller">
+<div class="eyebrow">Practice 17 · Simulated diagnosis</div>
+<h2>Troubleshooting workshop</h2>
+<p>Each exercise hides a random fault. You have the symptom, the numbered test points on the schematic and several unpowered checks. Measure what you need, reason it out and give your diagnosis. The fewer measurements you need, the better a technician you are.</p>
+<div class="sim"><h4>Test bench</h4>
+<div class="row"><label for="tlS">Device<select id="tlS" class="wide"></select></label><button type="button" id="tlN">New fault</button></div>
+<div class="sym" id="tlSym"></div>
+<div class="tw"><svg class="dg" id="tlSvg" role="img" aria-label="Block diagram with test points"></svg></div>
+<p style="margin:6px 0 0;font-size:14px;color:var(--mute)">Click a numbered test point to measure with the device powered on.</p>
+<div class="chips" id="tlU"></div>
+<ol class="log" id="tlLog" aria-live="polite"></ol>
+<div class="row"><label for="tlD">Your diagnosis<select id="tlD" class="wide"></select></label><button type="button" id="tlC">Check</button></div>
+<div class="msg" id="tlRes"></div>
+<div class="out" id="tlScore"></div></div>
+<p>The first two devices in this workshop have their complete board in practice 16, and the switch-mode power supply in lesson 01: there you can measure for yourself with the multimeter, extract components and see the copper traces.</p>
+<div class="tip">Recommended method: start with the unpowered checks, then measure in the middle of the chain and rule out half of the circuit with each reading.</div>
+</section>

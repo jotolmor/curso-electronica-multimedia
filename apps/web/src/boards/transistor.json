@@ -1,21 +1,22 @@
 {
   "schema": 1,
   "id": "transistor",
-  "ficha": { "name": { "es": "LED controlado por un transistor NPN" }, "didactic": true },
+  "ficha": { "name": { "es": "LED controlado por un transistor NPN", "en": "LED driven by an NPN transistor" }, "didactic": true },
   "size": [8.4, 5.4],
   "gnd": [2.2, 1.9],
   "seq": ["pwr", "r1", "led", "q", "ctl", "rb"],
   "state": { "on": false, "ctl": true },
   "buttons": [
-    { "k": "on", "off": { "es": "Conectar 5 V" }, "on": { "es": "Desconectar 5 V" }, "power": true },
+    { "k": "on", "off": { "es": "Conectar 5 V", "en": "Connect 5 V" }, "on": { "es": "Desconectar 5 V", "en": "Disconnect 5 V" }, "power": true },
     {
       "k": "ctl",
-      "off": { "es": "Orden de control: apagar (pulsa para encender)" },
-      "on": { "es": "Orden de control: encender (pulsa para apagar)" }
+      "off": { "es": "Orden de control: apagar (pulsa para encender)", "en": "Control command: off (click to turn on)" },
+      "on": { "es": "Orden de control: encender (pulsa para apagar)", "en": "Control command: on (click to turn off)" }
     }
   ],
   "ok": {
-    "es": "Funcionamiento normal. Con la orden de encender, una corriente de base de casi 1 mA satura el transistor y deja pasar unos 19 mA de colector por R1 y el LED."
+    "es": "Funcionamiento normal. Con la orden de encender, una corriente de base de casi 1 mA satura el transistor y deja pasar unos 19 mA de colector por R1 y el LED.",
+    "en": "Normal operation. With the on command, a base current of almost 1 mA saturates the transistor and lets about 19 mA of collector current flow through R1 and the LED."
   },
   "live": "on",
   "vars": {
@@ -34,10 +35,10 @@
     {
       "k": "pwr",
       "ref": "CN1",
-      "name": { "es": "Entrada de 5 V" },
-      "info": { "es": "Alimentación de continua de la etapa." },
-      "bad": { "es": "Borne flojo o fuente externa sin tensión." },
-      "props": { "es": "Regleta de 2 polos, 5 V de continua" },
+      "name": { "es": "Entrada de 5 V", "en": "5 V input" },
+      "info": { "es": "Alimentación de continua de la etapa.", "en": "DC supply for the stage." },
+      "bad": { "es": "Borne flojo o fuente externa sin tensión.", "en": "Loose terminal or external supply with no voltage." },
+      "props": { "es": "Regleta de 2 polos, 5 V de continua", "en": "2-pole terminal block, 5 V DC" },
       "x": -3.2,
       "z": -1.2,
       "h": 0.9,
@@ -49,10 +50,10 @@
     {
       "k": "ctl",
       "ref": "CN2",
-      "name": { "es": "Entrada de control" },
-      "info": { "es": "Recibe la orden lógica de 5 V desde un microcontrolador." },
-      "bad": { "es": "Salida del microcontrolador dañada: no alcanza el nivel alto." },
-      "props": { "es": "Tira de 2 pines, señal lógica de 0 o 5 V" },
+      "name": { "es": "Entrada de control", "en": "Control input" },
+      "info": { "es": "Recibe la orden lógica de 5 V desde un microcontrolador.", "en": "Receives the 5 V logic command from a microcontroller." },
+      "bad": { "es": "Salida del microcontrolador dañada: no alcanza el nivel alto.", "en": "Damaged microcontroller output: it does not reach the high level." },
+      "props": { "es": "Tira de 2 pines, señal lógica de 0 o 5 V", "en": "2-pin header, 0 or 5 V logic signal" },
       "x": -3.2,
       "z": 1.25,
       "h": 0.8,
@@ -66,10 +67,10 @@
     {
       "k": "rb",
       "ref": "R2",
-      "name": { "es": "Resistencia de base" },
-      "info": { "es": "Limita la corriente de base a casi 1 mA." },
-      "bad": { "es": "Abierta: el transistor nunca conduce." },
-      "props": { "es": "4,7 kΩ, 0,25 W, 5 %" },
+      "name": { "es": "Resistencia de base", "en": "Base resistor" },
+      "info": { "es": "Limita la corriente de base a casi 1 mA.", "en": "Limits the base current to almost 1 mA." },
+      "bad": { "es": "Abierta: el transistor nunca conduce.", "en": "Open: the transistor never conducts." },
+      "props": { "es": "4,7 kΩ, 0,25 W, 5 %", "en": "4.7 kΩ, 0.25 W, 5%" },
       "x": -0.6,
       "z": 0.6,
       "h": 0.6,
@@ -81,10 +82,10 @@
     {
       "k": "q",
       "ref": "Q1",
-      "name": { "es": "Transistor NPN" },
-      "info": { "es": "Actúa como interruptor: con corriente de base une el colector con el emisor." },
-      "bad": { "es": "En corto entre colector y emisor, o abierto." },
-      "props": { "es": "BC547: 45 V, 100 mA, ganancia de 110 a 800, TO-92" },
+      "name": { "es": "Transistor NPN", "en": "NPN transistor" },
+      "info": { "es": "Actúa como interruptor: con corriente de base une el colector con el emisor.", "en": "Acts as a switch: with base current it connects the collector to the emitter." },
+      "bad": { "es": "En corto entre colector y emisor, o abierto.", "en": "Shorted between collector and emitter, or open." },
+      "props": { "es": "BC547: 45 V, 100 mA, ganancia de 110 a 800, TO-92", "en": "BC547: 45 V, 100 mA, gain 110 to 800, TO-92" },
       "x": 2.1,
       "z": -0.4,
       "h": 0.9,
@@ -99,10 +100,10 @@
     {
       "k": "r1",
       "ref": "R1",
-      "name": { "es": "Resistencia del LED" },
-      "info": { "es": "Limita la corriente del LED a unos 19 mA." },
-      "bad": { "es": "Abierta por sobrecarga." },
-      "props": { "es": "150 Ω, 0,25 W, 5 %" },
+      "name": { "es": "Resistencia del LED", "en": "LED resistor" },
+      "info": { "es": "Limita la corriente del LED a unos 19 mA.", "en": "Limits the LED current to about 19 mA." },
+      "bad": { "es": "Abierta por sobrecarga.", "en": "Open from overload." },
+      "props": { "es": "150 Ω, 0,25 W, 5 %", "en": "150 Ω, 0.25 W, 5%" },
       "x": -1.2,
       "z": -1.6,
       "h": 0.6,
@@ -114,10 +115,10 @@
     {
       "k": "led",
       "ref": "LED1",
-      "name": { "es": "LED" },
-      "info": { "es": "La carga que conmuta el transistor." },
-      "bad": { "es": "Abierto, o montado al revés." },
-      "props": { "es": "LED rojo de 5 mm, 2 V y 20 mA" },
+      "name": { "es": "LED", "en": "LED" },
+      "info": { "es": "La carga que conmuta el transistor.", "en": "The load switched by the transistor." },
+      "bad": { "es": "Abierto, o montado al revés.", "en": "Open, or fitted the wrong way round." },
+      "props": { "es": "LED rojo de 5 mm, 2 V y 20 mA", "en": "5 mm red LED, 2 V and 20 mA" },
       "x": 0.8,
       "z": -1.6,
       "h": 0.9,
@@ -162,124 +163,124 @@
   ],
   "readings": {
     "dc": [
-      { "parts": ["pwr"], "show": { "screen": "{fixed(vcc, 2)} V", "text": { "es": "{comma(fixed(vcc, 2))} V en la alimentación." } } },
+      { "parts": ["pwr"], "show": { "screen": "{fixed(vcc, 2)} V", "text": { "es": "{comma(fixed(vcc, 2))} V en la alimentación.", "en": "{fixed(vcc, 2)} V on the supply." } } },
       {
         "parts": ["ctl"],
-        "show": { "screen": "{fixed(vctl, 2)} V", "text": { "es": "{comma(fixed(vctl, 2))} V en la entrada de control." } }
+        "show": { "screen": "{fixed(vctl, 2)} V", "text": { "es": "{comma(fixed(vctl, 2))} V en la entrada de control.", "en": "{fixed(vctl, 2)} V on the control input." } }
       },
       {
         "parts": ["rb"],
-        "show": { "screen": "{fixed(vbase, 2)} V", "text": { "es": "{comma(fixed(vbase, 2))} V en la base del transistor." } }
+        "show": { "screen": "{fixed(vbase, 2)} V", "text": { "es": "{comma(fixed(vbase, 2))} V en la base del transistor.", "en": "{fixed(vbase, 2)} V on the transistor base." } }
       },
       {
         "parts": ["q"],
         "when": "vcol == 3.3",
         "show": {
           "screen": "{fixed(vcol, 2)} V",
-          "text": { "es": "{comma(fixed(vcol, 2))} V en el colector: sin corriente, el colector queda flotando hacia la alimentación." }
+          "text": { "es": "{comma(fixed(vcol, 2))} V en el colector: sin corriente, el colector queda flotando hacia la alimentación.", "en": "{fixed(vcol, 2)} V on the collector: with no current, the collector floats up toward the supply." }
         }
       },
-      { "parts": ["q"], "show": { "screen": "{fixed(vcol, 2)} V", "text": { "es": "{comma(fixed(vcol, 2))} V en el colector." } } },
+      { "parts": ["q"], "show": { "screen": "{fixed(vcol, 2)} V", "text": { "es": "{comma(fixed(vcol, 2))} V en el colector.", "en": "{fixed(vcol, 2)} V on the collector." } } },
       {
         "parts": ["r1"],
-        "show": { "screen": "{fixed(vanode, 2)} V", "text": { "es": "{comma(fixed(vanode, 2))} V en la unión de R1 con el ánodo del LED." } }
+        "show": { "screen": "{fixed(vanode, 2)} V", "text": { "es": "{comma(fixed(vanode, 2))} V en la unión de R1 con el ánodo del LED.", "en": "{fixed(vanode, 2)} V at the junction of R1 and the LED anode." } }
       },
-      { "parts": ["led"], "show": { "screen": "{fixed(vcol, 2)} V", "text": { "es": "{comma(fixed(vcol, 2))} V en el cátodo del LED." } } }
+      { "parts": ["led"], "show": { "screen": "{fixed(vcol, 2)} V", "text": { "es": "{comma(fixed(vcol, 2))} V en el cátodo del LED.", "en": "{fixed(vcol, 2)} V at the LED cathode." } } }
     ],
     "ac": [
-      { "show": { "screen": "0.0 V~", "text": { "es": "0 V en alterna: esta placa trabaja solo con continua." } } }
+      { "show": { "screen": "0.0 V~", "text": { "es": "0 V en alterna: esta placa trabaja solo con continua.", "en": "0 V AC: this board works with DC only." } } }
     ]
   },
   "in": {
     "": {
-      "rb": { "screen": "4.7 kΩ", "text": { "es": "4,7 kΩ: correcta." } },
-      "q": { "screen": "0.65 V", "text": { "es": "Base a emisor 0,65 V, base a colector 0,64 V y colector a emisor abierto: correcto." } },
-      "r1": { "screen": "150 Ω", "text": { "es": "150 Ω: correcta." } },
-      "led": { "screen": "1.8 V", "text": { "es": "1,8 V y luce débilmente: correcto." } }
+      "rb": { "screen": "4.7 kΩ", "text": { "es": "4,7 kΩ: correcta.", "en": "4.7 kΩ: OK." } },
+      "q": { "screen": "0.65 V", "text": { "es": "Base a emisor 0,65 V, base a colector 0,64 V y colector a emisor abierto: correcto.", "en": "Base to emitter 0.65 V, base to collector 0.64 V and collector to emitter open: OK." } },
+      "r1": { "screen": "150 Ω", "text": { "es": "150 Ω: correcta.", "en": "150 Ω: OK." } },
+      "led": { "screen": "1.8 V", "text": { "es": "1,8 V y luce débilmente: correcto.", "en": "1.8 V and glows faintly: OK." } }
     },
-    "t3": { "rb": { "screen": "OL", "text": { "es": "Circuito abierto: resistencia cortada." } } },
-    "t4": { "q": { "screen": "0.00 V", "text": { "es": "0,00 V entre colector y emisor en ambos sentidos: en cortocircuito." } } },
-    "t7": { "q": { "screen": "OL", "text": { "es": "Base a emisor abierto en ambos sentidos." } } },
-    "t5": { "r1": { "screen": "OL", "text": { "es": "Circuito abierto: resistencia cortada." } } },
-    "t6": { "led": { "screen": "OL", "text": { "es": "Abierto en ambos sentidos." } } }
+    "t3": { "rb": { "screen": "OL", "text": { "es": "Circuito abierto: resistencia cortada.", "en": "Open circuit: resistor open." } } },
+    "t4": { "q": { "screen": "0.00 V", "text": { "es": "0,00 V entre colector y emisor en ambos sentidos: en cortocircuito.", "en": "0.00 V between collector and emitter in both directions: short-circuited." } } },
+    "t7": { "q": { "screen": "OL", "text": { "es": "Base a emisor abierto en ambos sentidos.", "en": "Base to emitter open in both directions." } } },
+    "t5": { "r1": { "screen": "OL", "text": { "es": "Circuito abierto: resistencia cortada.", "en": "Open circuit: resistor open." } } },
+    "t6": { "led": { "screen": "OL", "text": { "es": "Abierto en ambos sentidos.", "en": "Open in both directions." } } }
   },
   "out": {
     "": {
-      "rb": { "screen": "4.7 kΩ", "text": { "es": "4,7 kΩ: correcta." } },
-      "q": { "screen": "hFE 290", "text": { "es": "Uniones a 0,65 V y ganancia de 290: correcto." } },
-      "r1": { "screen": "150 Ω", "text": { "es": "150 Ω: correcta." } },
-      "led": { "screen": "1.8 V", "text": { "es": "1,8 V y luce: correcto." } }
+      "rb": { "screen": "4.7 kΩ", "text": { "es": "4,7 kΩ: correcta.", "en": "4.7 kΩ: OK." } },
+      "q": { "screen": "hFE 290", "text": { "es": "Uniones a 0,65 V y ganancia de 290: correcto.", "en": "Junctions at 0.65 V and a gain of 290: OK." } },
+      "r1": { "screen": "150 Ω", "text": { "es": "150 Ω: correcta.", "en": "150 Ω: OK." } },
+      "led": { "screen": "1.8 V", "text": { "es": "1,8 V y luce: correcto.", "en": "1.8 V and lights up: OK." } }
     },
-    "t3": { "rb": { "screen": "OL", "text": { "es": "Circuito abierto: confirmada." } } },
-    "t4": { "q": { "screen": "0.00 V", "text": { "es": "Colector y emisor en corto: confirmado." } } },
-    "t7": { "q": { "screen": "OL", "text": { "es": "Unión de base abierta: confirmado." } } },
-    "t5": { "r1": { "screen": "OL", "text": { "es": "Circuito abierto: confirmada." } } },
-    "t6": { "led": { "screen": "OL", "text": { "es": "Abierto: confirmado." } } }
+    "t3": { "rb": { "screen": "OL", "text": { "es": "Circuito abierto: confirmada.", "en": "Open circuit: confirmed." } } },
+    "t4": { "q": { "screen": "0.00 V", "text": { "es": "Colector y emisor en corto: confirmado.", "en": "Collector and emitter shorted: confirmed." } } },
+    "t7": { "q": { "screen": "OL", "text": { "es": "Unión de base abierta: confirmado.", "en": "Base junction open: confirmed." } } },
+    "t5": { "r1": { "screen": "OL", "text": { "es": "Circuito abierto: confirmada.", "en": "Open circuit: confirmed." } } },
+    "t6": { "led": { "screen": "OL", "text": { "es": "Abierto: confirmado.", "en": "Open: confirmed." } } }
   },
   "faults": [
     {
       "id": "t1",
       "part": "pwr",
-      "title": { "es": "CN1 · Sin alimentación de 5 V" },
-      "text": { "es": "No llegan los 5 V a la placa. Todos los puntos marcan 0 V." }
+      "title": { "es": "CN1 · Sin alimentación de 5 V", "en": "CN1 · No 5 V supply" },
+      "text": { "es": "No llegan los 5 V a la placa. Todos los puntos marcan 0 V.", "en": "The 5 V does not reach the board. Every point reads 0 V." }
     },
     {
       "id": "t2",
       "part": "ctl",
-      "title": { "es": "CN2 · Señal de control dañada" },
-      "text": { "es": "La orden solo alcanza 0,4 V. La etapa del transistor está sana: el fallo está antes." }
+      "title": { "es": "CN2 · Señal de control dañada", "en": "CN2 · Damaged control signal" },
+      "text": { "es": "La orden solo alcanza 0,4 V. La etapa del transistor está sana: el fallo está antes.", "en": "The command only reaches 0.4 V. The transistor stage is healthy: the fault is upstream." }
     },
     {
       "id": "t3",
       "part": "rb",
-      "title": { "es": "R2 · Resistencia de base abierta" },
-      "text": { "es": "La orden llega a R2 pero no a la base. El transistor queda en corte." }
+      "title": { "es": "R2 · Resistencia de base abierta", "en": "R2 · Open base resistor" },
+      "text": { "es": "La orden llega a R2 pero no a la base. El transistor queda en corte.", "en": "The command reaches R2 but not the base. The transistor stays in cutoff." }
     },
     {
       "id": "t4",
       "part": "q",
-      "title": { "es": "Q1 · Transistor en corto entre colector y emisor" },
-      "text": { "es": "El LED queda encendido también con la orden de apagar: el colector está a masa sin corriente de base." }
+      "title": { "es": "Q1 · Transistor en corto entre colector y emisor", "en": "Q1 · Transistor shorted between collector and emitter" },
+      "text": { "es": "El LED queda encendido también con la orden de apagar: el colector está a masa sin corriente de base.", "en": "The LED stays on even with the off command: the collector is at ground with no base current." }
     },
     {
       "id": "t7",
       "part": "q",
-      "title": { "es": "Q1 · Transistor abierto" },
-      "text": { "es": "La base sube a 5 V, algo imposible con la unión sana, que la fijaría en unos 0,7 V." }
+      "title": { "es": "Q1 · Transistor abierto", "en": "Q1 · Open transistor" },
+      "text": { "es": "La base sube a 5 V, algo imposible con la unión sana, que la fijaría en unos 0,7 V.", "en": "The base rises to 5 V, which is impossible with a healthy junction, as it would hold it at about 0.7 V." }
     },
     {
       "id": "t5",
       "part": "r1",
-      "title": { "es": "R1 · Resistencia del LED abierta" },
-      "text": { "es": "El transistor conduce pero no llega tensión al LED." }
+      "title": { "es": "R1 · Resistencia del LED abierta", "en": "R1 · Open LED resistor" },
+      "text": { "es": "El transistor conduce pero no llega tensión al LED.", "en": "The transistor conducts but no voltage reaches the LED." }
     },
     {
       "id": "t6",
       "part": "led",
-      "title": { "es": "LED1 · LED abierto" },
-      "text": { "es": "Hay 5 V en el ánodo y el colector está a 0 V: el transistor conduce, pero no circula corriente por el LED." }
+      "title": { "es": "LED1 · LED abierto", "en": "LED1 · Open LED" },
+      "text": { "es": "Hay 5 V en el ánodo y el colector está a 0 V: el transistor conduce, pero no circula corriente por el LED.", "en": "There is 5 V at the anode and the collector is at 0 V: the transistor conducts, but no current flows through the LED." }
     }
   ],
   "status": [
     {
-      "label": { "es": "LED" },
+      "label": { "es": "LED", "en": "LED" },
       "value": [
-        { "when": "conducts", "text": { "es": "encendido" } },
-        { "text": { "es": "apagado" } }
+        { "when": "conducts", "text": { "es": "encendido", "en": "on" } },
+        { "text": { "es": "apagado", "en": "off" } }
       ]
     },
     {
-      "label": { "es": "Corriente de base" },
+      "label": { "es": "Corriente de base", "en": "Base current" },
       "value": [
-        { "when": "ibase", "text": { "es": "0,92 mA" } },
-        { "text": { "es": "0 mA" } }
+        { "when": "ibase", "text": { "es": "0,92 mA", "en": "0.92 mA" } },
+        { "text": { "es": "0 mA", "en": "0 mA" } }
       ]
     },
     {
-      "label": { "es": "Corriente de colector" },
+      "label": { "es": "Corriente de colector", "en": "Collector current" },
       "value": [
-        { "when": "conducts", "text": { "es": "19 mA" } },
-        { "text": { "es": "0 mA" } }
+        { "when": "conducts", "text": { "es": "19 mA", "en": "19 mA" } },
+        { "text": { "es": "0 mA", "en": "0 mA" } }
       ]
     }
   ],

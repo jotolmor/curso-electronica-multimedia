@@ -1,0 +1,29 @@
+<section class="mod" id="instrumentos">
+<div class="eyebrow">Lesson 04 · Basic</div>
+<h2>Measuring instruments</h2>
+<h3>Multimeter</h3>
+<div class="tw"><table><tr><th>Measurement</th><th>How</th><th>Watch out</th></tr>
+<tr><td>Voltage</td><td>In parallel, with the circuit powered</td><td>Choose DC or AC and a range higher than expected</td></tr>
+<tr><td>Current</td><td>In series, breaking the circuit</td><td>Move the red probe to the amps terminal and put it back when you finish</td></tr>
+<tr><td>Resistance and continuity</td><td>Unpowered and with the capacitors discharged</td><td>On the board, components in parallel distort the reading</td></tr>
+<tr><td>Diode mode</td><td>Shows the forward drop: 0.5 to 0.7 V for silicon, 0.15 to 0.4 V for Schottky</td><td>A reading close to 0 in both directions indicates a short circuit</td></tr>
+</table></div>
+<div class="tip">Diode mode is the most useful measurement in repair work. With the device off it finds shorted diodes, transistors and power rails.</div>
+<h3>Oscilloscope</h3>
+<p>It draws voltage as a function of time. The three basic settings are volts per division, time per division and trigger. Use the probe at ×10 by default: it loads the circuit less and withstands more voltage.</p>
+<div class="sim"><h4>Simulator: oscilloscope screen</h4>
+<div class="row"><label for="scW">Waveform<select id="scW"><option value="sin">Sine</option><option value="sq">Square</option><option value="tri">Triangle</option></select></label>
+<label for="scF">Frequency (Hz)<input type="number" id="scF" value="1000" min="1"></label>
+<label for="scA">Peak amplitude (V)<input type="number" id="scA" value="2" min="0" step="0.1"></label>
+<label for="scV">V/div<select id="scV"><option>0.5</option><option selected>1</option><option>2</option><option>5</option></select></label>
+<label for="scT">Time/div<select id="scT"><option value="0.0001">100 µs</option><option value="0.0002" selected>200 µs</option><option value="0.0005">500 µs</option><option value="0.001">1 ms</option><option value="0.005">5 ms</option></select></label></div>
+<canvas id="scCv" width="640" height="320" aria-label="Simulated oscilloscope screen"></canvas>
+<div class="out" id="scOut"></div></div>
+<p>Exercise: count the divisions one cycle takes, multiply them by the time per division and you get the period. The frequency is its inverse.</p>
+<h3>Other instruments</h3>
+<ul>
+<li><b>Bench power supply.</b> Its current limit protects the device under test and helps locate shorts.</li>
+<li><b>ESR meter.</b> Detects degraded electrolytics without desoldering them.</li>
+<li><b>Thermal camera.</b> Shows the component that heats up in a short circuit.</li>
+</ul>
+</section>

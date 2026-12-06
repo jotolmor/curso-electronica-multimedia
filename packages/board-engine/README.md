@@ -10,7 +10,7 @@ const lab = createLab(document.getElementById('labLin'), placa);
 (function loop() { lab.tick(); requestAnimationFrame(loop); })();
 ```
 
-- `createLab(root, placa, { state, lang })` vacía `root` y monta en él el laboratorio. `placa` es un documento JSON que ha pasado el validador (formato en `packages/board-schema/README.md`). Si no lo es, lanza un error. `state`, opcional, sustituye valores del estado inicial. `lang` es el idioma de los textos de la placa (`'es'` por omisión; sin traducción, se usa el español).
+- `createLab(root, placa, { state, lang })` vacía `root` y monta en él el laboratorio. `placa` es un documento JSON que ha pasado el validador (formato en `packages/board-schema/README.md`). Si no lo es, lanza un error. `state`, opcional, sustituye valores del estado inicial. `lang` es el idioma de los textos de la placa y del propio laboratorio (`'es'` por omisión; sin traducción, se usa el español). Los textos del motor están en español dentro de `c.t('…')` y su inglés en `src/en.json`, con el español como clave (`src/i18n.js`). En inglés los números llevan punto decimal; en español, `t.num()` pone la coma.
 - `tick()` avanza y dibuja un fotograma. No hace nada si el laboratorio no está a la vista.
 - `destroy()` libera la memoria gráfica y vacía `root`.
 
