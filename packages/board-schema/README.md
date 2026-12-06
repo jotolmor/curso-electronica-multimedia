@@ -51,6 +51,6 @@ Las **plantillas** son textos con expresiones entre llaves: `"{round(v)} V"`. So
 - Básicas: `{ "type": "box" | "cyl" | "cylinder" | "torus" | "sphere", "args": [...], "mat": ..., "at": [x, y, z], "rot": [...], "scale": [...], "flat": true }`. `cyl` es un cilindro de 24 lados con radio y alto; `cylinder`, `torus` y `sphere` reciben los argumentos de su geometría de three.js.
 - De biblioteca: `{ "use": "resistor" | "led" | "block", "params": { ... } }`. Están en `packages/board-engine/src/shapes.js`; una forma entra ahí solo si la usa más de una placa.
 - Material: `"metal"`, `"black"`, un color `"#rrggbb"` u `{ "color", "metalness", "roughness", "opacity", "emissive", "emissiveIntensity", "id" }`. `{ "ref": id }` reutiliza un material definido antes.
-- Una pieza con `id` se puede mostrar u ocultar desde `effects`; con `visibleWhen`, solo se ve cuando se cumple la expresión.
+- Una pieza con `id` se puede mostrar u ocultar desde `effects` (varias piezas con el mismo `id` se animan juntas); con `visibleWhen`, solo se ve cuando se cumple la expresión.
 
 `effects` anima la placa: `{ "target": id, "prop": "emissiveIntensity" | "opacity" | "color" | "visible", "value": expresión }`.

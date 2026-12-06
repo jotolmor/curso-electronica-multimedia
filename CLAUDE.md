@@ -14,7 +14,7 @@ Curso interactivo de electrónica y reparación, de básico a avanzado, con labo
 ## Estado actual
 
 - Fase 1 terminada. Repositorio público: https://github.com/jotolmor/curso-electronica-multimedia (código MIT en `LICENSE`, textos CC BY-NC-SA 4.0 en `LICENSE-TEXTOS.md`), con GitHub Actions.
-- Fase 2 en curso (`docs/FASE-2.md`): hechos el esquema y el validador (`packages/board-schema/`) y el lenguaje de expresiones (`packages/board-engine/src/expr.js`). `createLab` ya acepta documentos JSON (`packages/board-engine/src/document.js`), además de las placas en JavaScript mientras dura la migración. Placas ya en JSON: lineal y transistor (`apps/web/src/boards/*.json`). Siguiente: conmutada y Samsung. `apps/web/src/boards/shapes.js` sigue porque lo importa la Samsung hasta que se migre.
+- Fase 2 en curso (`docs/FASE-2.md`): hechos el esquema y el validador (`packages/board-schema/`) y el lenguaje de expresiones (`packages/board-engine/src/expr.js`). `createLab` ya acepta documentos JSON (`packages/board-engine/src/document.js`), además de las placas en JavaScript mientras dura la migración. Placas ya en JSON: lineal, transistor y conmutada (`apps/web/src/boards/*.json`). Siguiente: Samsung. `apps/web/src/boards/shapes.js` sigue porque lo importa la Samsung hasta que se migre.
 - `packages/board-engine/`: motor de laboratorios, `createLab(root, placa)`. API, formato de las placas y módulos en su `README.md`. Las placas públicas están en `apps/web/src/boards/`.
 - `apps/web/`: sitio Vite. `npm run dev` lo abre y `npm run build` lo construye.
   - `src/lessons/es/NN-id.html`: una lección por archivo. `vite.config.js` las inserta en `index.html` por orden de número. Al añadir una hay que enlazarla también en el índice (`nav`) de `index.html`. Los cuestionarios están en `cuestionarios.js`, en la misma carpeta.
@@ -36,7 +36,7 @@ Curso interactivo de electrónica y reparación, de básico a avanzado, con labo
 
 - Lecciones 00 a 18 como `<section class="mod" id="...">`, navegación por `#hash`.
 - Motor común de laboratorio: función `Lab(config)`. Placas que lo usan: `LIN` (fuente lineal 5 V), `TR` (LED con transistor), `SAM` (Samsung BN44-00604).
-- La fuente conmutada de la lección 01 (Seguridad) tiene código propio, fuera del motor común (`T4`). En el sitio nuevo ya usa el motor: `apps/web/src/boards/conmutada.js`.
+- La fuente conmutada de la lección 01 (Seguridad) tiene código propio, fuera del motor común (`T4`). En el sitio nuevo ya usa el motor: `apps/web/src/boards/conmutada.json`.
 - Ayudas compartidas: `netFlow` (corriente en 3D por las pistas), `cu3` (pistas de cobre 3D), `meter2d` (multímetro en la vista 2D), `padsOf` / `padRead` (puntos de soldadura como puntos de medida), `dconv` y `beep` (modo diodo y pitido), `fShow` / `fFixed` (ficha de avería y parte de reparación), `pan3` (mover la placa 3D).
 
 ## Decisiones tomadas

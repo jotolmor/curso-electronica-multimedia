@@ -170,6 +170,7 @@ function semantic(doc, err) {
 
   /* Aislamiento */
   const iso = doc.isolation;
+  if (!iso && !doc.gnd) err('(raíz)', 'falta el campo «gnd» (solo se puede omitir con isolation)');
   doc.parts.forEach((p, i) => {
     if (p.zone && !iso) err(`parts/${i}/zone`, 'zone solo tiene sentido con isolation');
   });
@@ -207,10 +208,7 @@ function semantic(doc, err) {
       if (x.flat && x.type !== 'cyl' && x.type !== 'cylinder') err(`${path}/flat`, 'flat solo sirve para cilindros');
       if (x.visibleWhen) expr(`${path}/visibleWhen`, x.visibleWhen);
     }
-    if (piece.id) {
-      if (pieces.has(piece.id)) err(`${path}/id`, `pieza repetida «${piece.id}»`);
-      pieces.add(piece.id);
-    }
+    if (piece.id) pieces.add(piece.id); // varias piezas con el mismo id se animan juntas
   }));
   (doc.effects || []).forEach((e, i) => {
     const isPiece = e.prop === 'visible';

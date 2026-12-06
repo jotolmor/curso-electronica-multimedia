@@ -10,7 +10,6 @@
     "id",
     "ficha",
     "size",
-    "gnd",
     "seq",
     "state",
     "buttons",
@@ -50,7 +49,7 @@
     },
     "gnd": {
       "$ref": "#/$defs/point",
-      "description": "Punto donde se apoya la punta negra automática"
+      "description": "Punto donde se apoya la punta negra automática. Obligatorio sin isolation; con isolation se usan las masas de cada zona"
     },
     "seq": {
       "type": "array",
@@ -681,7 +680,7 @@
         },
         "id": {
           "$ref": "#/$defs/name",
-          "description": "Para animar la pieza desde effects"
+          "description": "Para animar la pieza desde effects. Varias piezas con el mismo id, aunque sean de componentes distintos, se animan juntas"
         },
         "visibleWhen": {
           "$ref": "#/$defs/expr"

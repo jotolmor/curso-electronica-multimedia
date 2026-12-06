@@ -87,7 +87,7 @@ test('formas 3D y animación', () => {
   rejects(d => { d.parts[0].shape.push({ type: 'box', args: [1, 1, 1], mat: { ref: 'nada' } }); }, /material «nada» no definido antes/);
   rejects(d => { d.parts[0].shape.push({ type: 'box', args: [1, 1, 1], mat: { id: 'light', color: '#000000' } }); }, /material repetido «light»/);
   rejects(d => { d.parts[0].shape.push({ type: 'box', args: [1, 1, 1], mat: 'black', flat: true }); }, /flat solo sirve para cilindros/);
-  rejects(d => { d.parts[0].shape.push({ type: 'box', args: [1, 1, 1], mat: 'black', id: 'burn' }); }, /pieza repetida «burn»/);
+  assert.deepEqual(errorsOf(d => { d.parts[0].shape.push({ type: 'box', args: [1, 1, 1], mat: 'black', id: 'burn' }); }), [], 'varias piezas pueden compartir id');
   rejects(d => { d.effects[0].target = 'burn'; }, /no hay ningún material con id «burn»/);
   rejects(d => { d.effects.push({ target: 'light', prop: 'visible', value: 'true' }); }, /no hay ninguna pieza con id «light»/);
   assert.deepEqual(errorsOf(d => { d.effects.push({ target: 'burn', prop: 'visible', value: "f == 'm1'" }); }), []);
@@ -102,4 +102,6 @@ test('aislamiento', () => {
   rejects(d => { iso(d); d.isolation.hot[0].parts = ['q1']; }, /^isolation\/hot\/0\/parts\/0: componente desconocido/);
   rejects(d => { iso(d); d.isolation.hot[0].when = 'on &&'; }, /^isolation\/hot\/0\/when: /);
   rejects(d => { iso(d); delete d.isolation.gnd; }, /falta el campo «gnd»/);
+  assert.deepEqual(errorsOf(d => { iso(d); delete d.gnd; }), [], 'con isolation, gnd es opcional');
+  rejects(d => { delete d.gnd; }, /falta el campo «gnd» \(solo se puede omitir con isolation\)/);
 });
