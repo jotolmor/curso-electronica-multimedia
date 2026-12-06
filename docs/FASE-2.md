@@ -87,7 +87,7 @@ Al terminar, quita el adaptador y comprueba la puerta 3: busca en `packages/boar
 
 ### 4. Base de datos y subida
 
-- `db/schema.sql`: tablas `boards` y `board_versions` del plan (`docs/PLAN.md`). El documento se guarda en una columna `JSON`, con `json_valid` donde haga falta en MariaDB.
+- `db/schema.sql`: tablas `boards` y `board_versions` del plan (`docs/PLAN.md`). El documento se guarda en `LONGTEXT` con `CHECK (json_valid(...))`: una columna `JSON` de MySQL 8 reordena las claves y reescribe los números, y el documento debe salir tal como entró (ver `db/README.md`).
 - `tools/board-upload.mjs <placa.json> --nota "..."`: valida, calcula el hash, no sube nada si el hash coincide con la última versión y guarda la versión nueva. Lee las credenciales de `.env` (`DB_HOST`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`) y nunca las escribe en pantalla.
 - `tools/board-download.mjs <id> [--version n]`: devuelve el documento guardado, para comprobar que sale igual que entró.
 - Pruebas: en local contra la base de XAMPP (si no está en marcha, se omiten); en GitHub Actions, contra un servicio de MySQL 8.

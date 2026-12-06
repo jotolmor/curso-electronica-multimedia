@@ -1,0 +1,93 @@
+// Base de datos de las placas: conexión, tablas y versiones (db/schema.sql). MariaDB 10.11 y MySQL 8.
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import mysql from 'mysql2/promise';
+import { validate } from '@curso/board-schema';
+
+const ROOT = path.resolve(import.meta.dirname, '../..');
+
+/* Credenciales de .env (DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME), que git ignora; las variables de entorno
+   que ya existan mandan. Nunca se escriben en pantalla. */
+export function dbConfig(overrides = {}) {
+  const file = path.join(ROOT, '.env');
+  if (fs.existsSync(file)) process.loadEnvFile(file);
+  const e = process.env;
+  return {
+    host: e.DB_HOST || '127.0.0.1',
+    port: Number(e.DB_PORT || 3306),
+    user: e.DB_USER || 'root',
+    password: e.DB_PASSWORD ?? '',
+    database: e.DB_NAME || 'curso_electronica',
+    ...overrides,
+  };
+}
+
+export async function connect(config = dbConfig()) {
+  return mysql.createConnection({ ...config, charset: 'utf8mb4', multipleStatements: false });
+}
+
+/* Crea la base (si el usuario puede) y las tablas que falten */
+export async function createSchema(config = dbConfig()) {
+  const { database, ...server } = config;
+  if (!/^\w+$/.test(database)) throw new Error('DB_NAME solo puede llevar letras, números y _');
+  const conn = await mysql.createConnection({ ...server, charset: 'utf8mb4', multipleStatements: true });
+  try {
+    await conn.query(`CREATE DATABASE IF NOT EXISTS \`${database}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`);
+    await conn.query(`USE \`${database}\``);
+    await conn.query(fs.readFileSync(path.join(ROOT, 'db/schema.sql'), 'utf8'));
+  } finally {
+    await conn.end();
+  }
+}
+
+/* Mismo contenido, mismo hash: no cuentan el orden de las claves ni los espacios */
+const canonical = v => (Array.isArray(v) ? '[' + v.map(canonical).join(',') + ']'
+  : v && typeof v === 'object' ? '{' + Object.keys(v).sort().map(k => JSON.stringify(k) + ':' + canonical(v[k])).join(',') + '}'
+    : JSON.stringify(v));
+export const documentHash = doc => crypto.createHash('sha256').update(canonical(doc)).digest('hex');
+
+/* Valida el documento (texto JSON) y lo guarda como versión nueva de su placa. Si es igual que la última versión,
+   no guarda nada. Devuelve { slug, version, unchanged }. */
+export async function uploadBoard(conn, text, { note = null, by = null } = {}) {
+  let doc;
+  try { doc = JSON.parse(text); } catch (e) { throw new Error('El documento no es JSON: ' + e.message); }
+  const { ok, errors } = validate(doc);
+  if (!ok) throw new Error('El documento no pasa el validador:\n' + errors.slice(0, 20).map(e => `  ${e.path}: ${e.message}`).join('\n'));
+  const hash = documentHash(doc);
+  await conn.beginTransaction();
+  try {
+    const name = doc.ficha.name;
+    await conn.execute(
+      'INSERT INTO boards (slug, name_es, name_en) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE name_es = VALUES(name_es), name_en = VALUES(name_en)',
+      [doc.id, name.es, name.en ?? null]);
+    const [[board]] = await conn.execute('SELECT id FROM boards WHERE slug = ? FOR UPDATE', [doc.id]);
+    const [[last]] = await conn.execute('SELECT version, hash FROM board_versions WHERE board_id = ? ORDER BY version DESC LIMIT 1', [board.id]);
+    if (last?.hash === hash) {
+      await conn.rollback();
+      return { slug: doc.id, version: last.version, unchanged: true };
+    }
+    const version = (last?.version ?? 0) + 1;
+    await conn.execute(
+      'INSERT INTO board_versions (board_id, version, document, hash, uploaded_by, note) VALUES (?, ?, ?, ?, ?, ?)',
+      [board.id, version, text, hash, by, note]);
+    await conn.commit();
+    return { slug: doc.id, version, unchanged: false };
+  } catch (e) {
+    await conn.rollback();
+    throw e;
+  }
+}
+
+/* Documento guardado, tal como se subió. Sin versión, la última. */
+export async function downloadBoard(conn, slug, version) {
+  const [rows] = await conn.execute(
+    'SELECT v.version, v.document FROM board_versions v JOIN boards b ON b.id = v.board_id WHERE b.slug = ?'
+    + (version ? ' AND v.version = ?' : '') + ' ORDER BY v.version DESC LIMIT 1',
+    version ? [slug, version] : [slug]);
+  if (!rows.length) throw new Error(version ? `La placa «${slug}» no tiene versión ${version}` : `No hay ninguna placa «${slug}»`);
+  return rows[0];
+}
+
+/* Mensaje de un error de conexión sin datos de acceso */
+export const dbError = e => (e.code ? `${e.code}: ${e.sqlMessage ?? e.message}` : e.message);

@@ -13,6 +13,20 @@ jobs:
   pruebas:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    # MySQL 8 para las pruebas de la base de datos (tools/db.test.mjs). Solo de prueba: la contraseña no es secreta,
+    # y aquí nunca se sube la placa Samsung.
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: pruebas
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -ppruebas"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
     steps:
       - uses: actions/checkout@v5
         with:
@@ -44,6 +58,10 @@ jobs:
       - run: npm test
         env:
           PRIVATE_TERMS: ${{ secrets.PRIVATE_TERMS }}
+          DB_HOST: 127.0.0.1
+          DB_USER: root
+          DB_PASSWORD: pruebas
+          DB_EXIGIR: 1
 
       - run: npm run build
 

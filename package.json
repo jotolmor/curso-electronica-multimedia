@@ -16,9 +16,11 @@
     "build:privado": "node tools/build-private.mjs",
     "preview": "npm run preview -w apps/web",
     "check-private": "node tools/check-private.mjs",
-    "test": "npm run check-private && npm run build && npm run build:privado && node --test tools/check-private.test.mjs packages/board-engine/test/expr.test.mjs packages/board-schema/test/validate.test.mjs packages/board-schema/test/boards.test.mjs apps/web/test/site.test.mjs apps/web/test/lessons.test.mjs apps/web/test/visual.test.mjs apps/web/test/lab.test.mjs packages/board-engine/test/readings.test.mjs"
+    "db:crear": "node tools/db-create.mjs",
+    "test": "npm run check-private && npm run build && npm run build:privado && node --test tools/check-private.test.mjs tools/db.test.mjs packages/board-engine/test/expr.test.mjs packages/board-schema/test/validate.test.mjs packages/board-schema/test/boards.test.mjs apps/web/test/site.test.mjs apps/web/test/lessons.test.mjs apps/web/test/visual.test.mjs apps/web/test/lab.test.mjs packages/board-engine/test/readings.test.mjs"
   },
   "devDependencies": {
+    "mysql2": "^3.26.1",
     "playwright": "^1.65.2"
   }
 }
