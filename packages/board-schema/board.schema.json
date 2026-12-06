@@ -238,6 +238,13 @@
                 },
                 "text": {
                   "$ref": "#/$defs/text"
+                },
+                "tone": {
+                  "enum": [
+                    "ok",
+                    "warn"
+                  ],
+                  "description": "Color del valor: ok (verde, seguro) o warn (rojo, peligro)"
                 }
               }
             }
@@ -764,8 +771,7 @@
       "required": [
         "from",
         "to",
-        "ref",
-        "label"
+        "ref"
       ],
       "properties": {
         "from": {
@@ -780,7 +786,7 @@
         },
         "label": {
           "$ref": "#/$defs/point",
-          "description": "Desplazamiento del texto en píxeles"
+          "description": "Desplazamiento del texto en píxeles; sin él, [16, 4]"
         }
       }
     },

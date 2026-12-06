@@ -44,6 +44,10 @@ Las **plantillas** son textos con expresiones entre llaves: `"{round(v)} V"`. So
 
 `in` y `out` son las lecturas sin tensión, con el componente en la placa y extraído: `{ "": { componente: lectura }, avería: { ... } }`. Una avería solo indica lo que cambia respecto a la placa sana (`""`).
 
+## Línea de estado
+
+`status` es una lista de `{ label, value }`. `value` son reglas `{ when, text, tone }`: vale la primera cuyo `when` se cumple. `tone` colorea el valor: `"ok"` (verde) o `"warn"` (rojo), por ejemplo para avisar de que el primario tiene tensión.
+
 ## Formas 3D
 
 `shape` es una lista de piezas:

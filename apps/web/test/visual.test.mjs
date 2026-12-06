@@ -33,6 +33,11 @@ for (const board of [...PUBLIC_BOARDS, ...privateBoards()]) {
       await page.close();
       diffs = diffs.filter((_, i) => real[i]);
     }
+    // Excepciones de una placa privada (grabacion.json, aspectoDistinto: { situación: motivo }): solo las vistas 2D
+    // y 3D de esas situaciones, por ejemplo un parpadeo que ahora va con el reloj del motor y no con el de la página
+    const except = board.aspectoDistinto ?? {};
+    for (const name of Object.keys(except)) assert.ok(a[name], `la excepción «${name}» no es una situación de la prueba`);
+    diffs = diffs.filter(d => !(except[d.name] && (d.part === '3D' || d.part === '2D')));
     for (const d of diffs.filter(d => d.part === '3D' || d.part === '2D').slice(0, 10)) {
       const OUT = outDir(board);
       fs.mkdirSync(OUT, { recursive: true });

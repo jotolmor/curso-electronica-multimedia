@@ -19,11 +19,13 @@ const lessons = {
   },
 };
 
-/* Placas de equipos reales, que no están en git: private-boards/<placa>/ con placa.js, practica.html (texto de la
-   práctica 18) y grabacion.json (raiz: el elemento donde se monta). Sin placas, la práctica 18 se queda como está. */
+/* Placas de equipos reales, que no están en git: private-boards/<placa>/ con placa.json (o placa.js mientras dura la
+   migración), practica.html (texto de la práctica 18) y grabacion.json (raiz: el elemento donde se monta). Sin placas,
+   la práctica 18 se queda como está. */
+const boardFile = dir => ['placa.json', 'placa.js'].map(f => path.join(dir, f)).find(f => fs.existsSync(f));
 function privateBoards(include) {
   const boards = !include || !fs.existsSync(PRIVATE) ? [] : fs.readdirSync(PRIVATE)
-    .map(d => path.join(PRIVATE, d)).filter(d => fs.existsSync(path.join(d, 'placa.js')));
+    .map(d => path.join(PRIVATE, d)).filter(d => boardFile(d));
   const read = (dir, file) => fs.readFileSync(path.join(dir, file), 'utf8');
   const ID = 'virtual:placas-privadas';
   return {
@@ -31,7 +33,7 @@ function privateBoards(include) {
     resolveId: id => (id === ID ? '\0' + ID : undefined),
     load(id) {
       if (id !== '\0' + ID) return;
-      const imports = boards.map((d, i) => `import placa${i} from ${JSON.stringify(path.join(d, 'placa.js').replaceAll('\\', '/'))};\n`);
+      const imports = boards.map((d, i) => `import placa${i} from ${JSON.stringify(boardFile(d).replaceAll('\\', '/'))};\n`);
       const list = boards.map((d, i) => `[${JSON.stringify(JSON.parse(read(d, 'grabacion.json')).raiz.slice(1))}, placa${i}]`);
       return imports.join('') + `export default [${list.join(', ')}];`;
     },

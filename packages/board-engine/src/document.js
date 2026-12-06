@@ -85,7 +85,7 @@ export function compileBoard(doc, lang = 'es') {
   if (doc.meter) c.meter = doc.meter;
   if (doc.decimals !== undefined) c.decimals = doc.decimals;
   if (doc.dangerInRed !== undefined) c.dangerInRed = doc.dangerInRed;
-  if (doc.jumpers) c.jp = doc.jumpers.map(j => [j.from, j.to, j.ref, j.label]);
+  if (doc.jumpers) c.jp = doc.jumpers.map(j => (j.label ? [j.from, j.to, j.ref, j.label] : [j.from, j.to, j.ref]));
   if (doc.pads) c.pads = doc.pads;
   if (doc.texts) c.texts = Object.fromEntries(Object.entries(doc.texts).map(([k, t]) => [k, tx(t)]));
 
@@ -112,11 +112,14 @@ export function compileBoard(doc, lang = 'es') {
   if (doc.status) {
     const items = doc.status.map(s => ({
       label: tx(s.label),
-      value: s.value.map(v => ({ when: v.when && parse(v.when), text: parseTemplate(tx(v.text)) })),
+      value: s.value.map(v => ({ when: v.when && parse(v.when), text: parseTemplate(tx(v.text)), tone: v.tone })),
     }));
     c.status = S => {
       const get = env(S);
-      return items.map(s => [s.label, s.value.find(v => !v.when || v.when.run(get))?.text.run(get) ?? '']);
+      return items.map(s => {
+        const v = s.value.find(w => !w.when || w.when.run(get));
+        return v?.tone ? [s.label, v.text.run(get), v.tone] : [s.label, v ? v.text.run(get) : ''];
+      });
     };
   }
 
