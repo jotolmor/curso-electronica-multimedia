@@ -6,7 +6,8 @@ import { check, inventory, spanishIn } from './lib/traducciones.mjs';
 
 test('cada traducción existe, está sellada con el español actual y respeta el glosario', () => {
   const results = check();
-  assert.ok(results.length >= 29, 'faltan piezas en el inventario');
+  // 19 lecciones, cuestionarios, página, 2 datos de simuladores, 2 diccionarios y 3 placas (más las privadas, si están)
+  assert.ok(results.filter(r => !r.privada).length >= 28, 'faltan piezas en el inventario');
   const bad = results.filter(r => r.problemas.length);
   assert.equal(bad.length, 0, bad.map(r => `${r.en}:\n    ${r.problemas.join('\n    ')}`).join('\n'));
 });
