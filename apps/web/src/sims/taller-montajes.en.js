@@ -70,7 +70,7 @@ export default [
         s: 'The LED does not light, but the connected device works.',
         t: { 4: '0.0 V' },
         o: { 4: 'Open circuit' },
-        e: 'There are 5 V before the resistor and nothing after it.',
+        e: 'There is 5 V before the resistor and nothing after it.',
       },
     ],
   },
@@ -183,7 +183,7 @@ export default [
         s: 'Completely dead.',
         t: { 2: '0.0 V', 3: 'No pulses', 4: '0.0 V', 5: '0.00 V' },
         o: { 3: 'One measures 330 kΩ and the other is open' },
-        e: 'There are 322 V on the capacitor but the controller never gets its initial supply.',
+        e: 'There is 322 V on the capacitor but the controller never gets its initial supply.',
       },
       {
         n: 'Dried-out PWM control capacitor',
@@ -201,7 +201,7 @@ export default [
       },
       {
         n: 'Output capacitors with high ESR',
-        s: 'The device resets when it draws power.',
+        s: 'The device resets under heavy load.',
         t: { 4: '11.4 V with 1.6 Vpp ripple' },
         o: { 5: '2.8 Ω' },
         e: 'Everything switches correctly, but the output no longer filters.',

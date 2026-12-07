@@ -810,7 +810,7 @@
       "title": { "es": "F1 · Fusible abierto por fatiga", "en": "F1 · Fuse open from fatigue" },
       "text": {
         "es": "El fusible se ha abierto por envejecimiento, sin cortocircuito detrás. Es el único caso en que basta con reponerlo, y solo después de comprobar que el puente y el MOSFET miden bien.",
-        "en": "The fuse has opened from ageing, with no short circuit behind it. It is the only case where replacing it is enough, and only after checking that the bridge and the MOSFET measure correctly."
+        "en": "The fuse has opened from aging, with no short circuit behind it. It is the only case where replacing it is enough, and only after checking that the bridge and the MOSFET measure correctly."
       },
       "set": { "blown": true, "conv": "no" }
     },
@@ -866,7 +866,7 @@
       "title": { "es": "Q1 · MOSFET en corto y fusible fundido", "en": "Q1 · Shorted MOSFET and blown fuse" },
       "text": {
         "es": "El MOSFET quedó en cortocircuito y el fusible se fundió. Hay 230 V hasta el fusible y nada después. En modo diodo el MOSFET marca 0 V en ambos sentidos.",
-        "en": "The MOSFET went short-circuited and the fuse blew. There is 230 V up to the fuse and nothing after it. In diode mode the MOSFET reads 0 V in both directions."
+        "en": "The MOSFET failed short and the fuse blew. There is 230 V up to the fuse and nothing after it. In diode mode the MOSFET reads 0 V in both directions."
       },
       "set": { "blown": true, "conv": "no" }
     },
@@ -934,7 +934,7 @@
       "title": { "es": "LED1 · LED indicador abierto", "en": "LED1 · Open indicator LED" },
       "text": {
         "es": "El LED indicador está abierto. La fuente funciona y entrega 12 V, pero parece muerta: nunca te fíes del piloto para decidir si hay tensión.",
-        "en": "The indicator LED is open. The power supply works and delivers 12 V, but it looks dead: never trust the pilot light to decide whether there is voltage."
+        "en": "The indicator LED is open. The power supply works and delivers 12 V, but it looks dead: never trust the power indicator to decide whether there is voltage."
       },
       "set": { "noled": true }
     }
@@ -972,7 +972,7 @@
       "en": "The moving dashed lines and the arrows show the conventional direction of the current. Orange: AC mains (one half-cycle is drawn; in reality it reverses 50 times per second). Red: high-voltage DC. Green: secondary. Blue: control and feedback signals. Light gray: ground return. The yellow numbers, also visible in 3D, mark the order in which the current flows through the fifteen components. The red ring marks the faulty component. Below the board is the multimeter: choose the mode and the probe on the multimeter itself and click a component or a solder point (the copper pads) to rest the probe there. With both probes on the solder joints of the same component you measure that component; on two points of the same trace you check its continuity. In continuity and diode modes the multimeter beeps when there is continuity or a short-circuited component. To see the details, zoom in on the board with the mouse wheel or the buttons. You can move it in any direction by dragging it with the mouse, with the arrow buttons or with the keyboard arrow keys after clicking on it."
     },
     "live": { "es": "Nunca midas continuidad ni diodos con el equipo enchufado: puedes destruir el multímetro y recibir una descarga.", "en": "Never measure continuity or diodes with the equipment plugged in: you can destroy the multimeter and get an electric shock." },
-    "danger": { "es": " Zona primaria con tensión peligrosa: una sola mano y sin tocar la placa.", "en": " Primary zone with dangerous voltage: one hand only and do not touch the board." },
+    "danger": { "es": " Zona primaria con tensión peligrosa: una sola mano y sin tocar la placa.", "en": " Primary side with dangerous voltage: one hand only and do not touch the board." },
     "remount": { "es": "Vuelve a montar el componente extraído antes de enchufar.", "en": "Refit the extracted component before plugging in." },
     "extractLive": { "es": "Nunca desueldes con tensión: desenchufa y descarga el condensador principal antes de extraer un componente.", "en": "Never desolder with power applied: unplug and discharge the main capacitor before extracting a component." },
     "repairLive": { "es": "Desenchufa y descarga el condensador principal antes de reparar: nunca se suelda con tensión.", "en": "Unplug and discharge the main capacitor before repairing: never solder with power applied." },

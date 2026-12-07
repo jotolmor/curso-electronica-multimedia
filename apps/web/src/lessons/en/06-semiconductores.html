@@ -18,7 +18,7 @@
 <h3>MOSFET</h3>
 <p>It is controlled by the voltage on the gate. An N-channel MOSFET conducts between drain and source when Vgs exceeds the threshold. The key parameters are the maximum voltage Vds, the on-resistance Rds(on) and the gate charge. It is the switch in switch-mode power supplies and power stages, and it usually fails as a short between drain and source.</p>
 <div class="tw"><table><tr><th>Component</th><th>Unpowered test</th><th>Faulty result</th></tr>
-<tr><td>Diode</td><td>Diode mode in both directions</td><td>Close to 0 V in both: short. Open in both: open</td></tr>
+<tr><td>Diode</td><td>Diode mode in both directions</td><td>Close to 0 V in both: short. No reading in either direction: open</td></tr>
 <tr><td>BJT</td><td>Two junctions from the base</td><td>Collector to emitter with a low reading: short</td></tr>
 <tr><td>MOSFET</td><td>Drain to source</td><td>Reading close to 0 in both directions: short</td></tr></table></div>
 <h3>Other devices</h3>

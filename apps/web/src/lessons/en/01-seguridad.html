@@ -21,7 +21,7 @@
 <li><b>The invisible charge.</b> Plug in, measure the main capacitor in V DC and unplug. Watch how long it takes to drop below 50 V. Repeat with the startup resistor fault: since the supply does not switch, nothing drains that charge and the capacitor stays dangerous for much longer.</li>
 <li><b>The classic mistake.</b> With the supply plugged in, switch to continuity and touch a point. The multimeter shows an error: measuring resistance with voltage present destroys the instrument and can cause a shock.</li>
 <li><b>Discharge and check.</b> Unplug, click “Discharge capacitor”, confirm in V DC that it reads less than 5 V and only then measure in diode mode.</li>
-<li><b>AC or DC.</b> Measure the mains input in V AC and the capacitor in V DC. Try it the other way round and notice the misleading reading: 0 V in the wrong mode does not mean there is no voltage.</li>
+<li><b>AC or DC.</b> Measure the mains input in V AC and the capacitor in V DC. Try it the other way around and notice the misleading reading: 0 V in the wrong mode does not mean there is no voltage.</li>
 <li><b>Diagnose each fault.</b> Select a fault and follow the chain: input, fuse, main capacitor, control supply, output. The fault lies between the last correct point and the first incorrect one.</li>
 <li><b>Measuring off the board.</b> On the board, components in parallel distort the reading. With the supply unplugged and discharged, measure the startup resistors R1-R2 and the diode D1 in continuity mode. Then select them, click “Extract component” and measure again: the reading changes. Repeat with the startup resistor fault and the shorted diode fault to see how extraction confirms the diagnosis.</li>
 <li><b>Separate grounds.</b> Place the red probe on the output and the black probe on the main capacitor. The multimeter shows a floating reading: there is no common reference between primary and secondary.</li>
@@ -30,7 +30,7 @@
 <tr><td>Shorted MOSFET and blown fuse</td><td>Blackened fuse, no voltage after the fuse, MOSFET at 0 V in diode mode</td><td>Low with the fuse open. If you replace it without repairing, the fault repeats violently</td></tr>
 <tr><td>Open startup resistor</td><td>322 V on the capacitor, 0 V on the control, no switching</td><td>High: the capacitor stays charged for minutes after unplugging</td></tr>
 <tr><td>Shorted secondary diode</td><td>Short bursts of switching, output at 0.1 V</td><td>The primary still has 322 V even though the output is dead</td></tr>
-<tr><td>Worn-out output capacitors</td><td>Bulging tops, 11.4 V with high ripple</td><td>The usual for working on the primary</td></tr>
+<tr><td>Worn-out output capacitors</td><td>Bulging tops, 11.4 V with high ripple</td><td>The normal risk of working on the primary</td></tr>
 <tr><td>Open optocoupler</td><td>The output rises to 16 V and the protection cuts out, in cycles</td><td>Overvoltage on the output: disconnect the load before testing</td></tr></table></div>
 <h3>Work habits</h3>
 <ul>

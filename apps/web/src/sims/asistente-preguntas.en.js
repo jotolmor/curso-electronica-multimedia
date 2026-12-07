@@ -8,7 +8,7 @@ export default {
   e3: {
     t: 'Result: also check the varistor and the main capacitor. If everything measures fine, replace the fuse with one of the same rating and type and start up with a series light bulb.',
   },
-  hv: { t: 'With the precautions from lesson 01: are there between 310 and 325 V DC on the main capacitor?', y: 'out', n: 'e4' },
+  hv: { t: 'With the precautions from lesson 01: does the main capacitor read between 310 and 325 V DC?', y: 'out', n: 'e4' },
   e4: { t: 'Result: the voltage does not reach the capacitor. Check the inrush NTC, the bridge rectifier, the input filter chokes and any cracked traces.' },
   out: { t: 'Is there voltage on the secondary outputs?', y: 'stb', n: 'vcc' },
   vcc: { t: 'Does the PWM controller receive its supply voltage (10 to 20 V depending on the model)?', y: 'e5', n: 'e6' },
