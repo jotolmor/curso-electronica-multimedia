@@ -9,7 +9,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { launch, openCourse, openLesson } from '../../../tools/lib/browser.mjs';
 import { spanishIn } from '../../../tools/lib/traducciones.mjs';
-import { setup, tokenFrom } from '../../api/test/ayuda.mjs';
+import { client, setup, tokenFrom } from '../../api/test/ayuda.mjs';
 import { buildWithApi, device, realErrors as real, until } from './con-api.mjs';
 
 const SITE = path.join(os.tmpdir(), 'curso-sitio-con-api');
@@ -175,11 +175,23 @@ test('registro, confirmación y progreso guardado en el servidor y visto desde o
   assert.equal(await progress('eva@prueba.es'), 'fundamentos,pasivos');
   assert.equal(await a.page.textContent('#ptxt'), '2 de 18 lecciones completadas');
 
+  // El enlace de cambiar la contraseña, abierto con la sesión abierta: la cierra también en el sitio
+  await client(ctx.app, { origin: 'http://curso.test' }).post('/auth/password/forgot', { email: 'eva@prueba.es' });
+  await a.go('cuenta/contrasena/' + await mail('eva@prueba.es', 'contrasena'));
+  await a.waitText('#cuenta h2', 'Nueva contraseña');
+  await a.field('Contraseña nueva (10 caracteres o más)', 'la tercera contraseña');
+  await a.press('Cambiar la contraseña');
+  await a.waitText('#cuenta', 'Contraseña cambiada. Entra con la contraseña nueva.');
+  assert.equal(await a.link.textContent(), 'Entrar o registrarse');
+  await a.field('Contraseña', 'la tercera contraseña');
+  await a.press('Entrar');
+  await a.waitText('#cuenta h2', 'Tu cuenta'); // el navegador no tiene nada que la cuenta no tenga: no pregunta
+
   // Borrar la cuenta: pide la contraseña y se lleva todo lo suyo
   await a.field('Escribe tu contraseña para confirmarlo', PASSWORD);
   await a.press('Borrar mi cuenta');
   await a.waitText('#cuenta .msg.ko', 'La contraseña no es correcta.');
-  await a.field('Escribe tu contraseña para confirmarlo', 'otra contraseña larga');
+  await a.field('Escribe tu contraseña para confirmarlo', 'la tercera contraseña');
   await a.press('Borrar mi cuenta');
   await a.waitText('#cuenta', 'Tu cuenta se ha borrado.');
   const [[{ n }]] = await ctx.db.query("SELECT COUNT(*) AS n FROM users WHERE email = 'eva@prueba.es'");

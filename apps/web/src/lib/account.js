@@ -203,6 +203,7 @@ function resetView(token) {
       // No abre sesión: se entra con la contraseña nueva, con el correo ya puesto
       const { email: address } = await api('POST', '/auth/password/reset', { token, password: d.password });
       history.replaceState(null, '', '#cuenta'); // fuera de la dirección el token del enlace
+      disconnected(); // si este navegador tenía la sesión abierta, la API la ha cerrado
       notice = t('Contraseña cambiada. Entra con la contraseña nueva.');
       loginView(address);
     }));
