@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { defineConfig } from 'vite';
@@ -73,13 +74,38 @@ function privateBoards(include, reference) {
   };
 }
 
+/* Escribe sw.js en el sitio construido: src/lib/sw.js con la lista de sus archivos y su huella como versión, así que
+   cualquier cambio publicado instala una versión nueva. Quedan fuera el panel de administración, la configuración del
+   alojamiento y las tipografías woff, que solo piden navegadores sin service worker. */
+export function writeServiceWorker(dir) {
+  const source = fs.readFileSync(path.join(import.meta.dirname, 'src/lib/sw.js'), 'utf8');
+  const files = fs.readdirSync(dir, { recursive: true, withFileTypes: true }).filter(f => f.isFile())
+    .map(f => path.relative(dir, path.join(f.parentPath, f.name)).replaceAll(path.sep, '/'))
+    .filter(f => !/^(admin\/|assets\/admin-|sw\.js$|_headers$|_redirects$)|\.(woff|map)$/.test(f)).sort();
+  const hash = createHash('sha256').update(source);
+  for (const f of files) hash.update(f + '\0').update(fs.readFileSync(path.join(dir, f)));
+  const head = `const VERSION = '${hash.digest('hex').slice(0, 16)}';\nconst FILES = ${JSON.stringify(files.map(f => '/' + f))};\n`;
+  fs.writeFileSync(path.join(dir, 'sw.js'), head + source);
+}
+const serviceWorker = () => {
+  let outDir, failed;
+  return {
+    name: 'service-worker',
+    apply: (config, { command, mode }) => command === 'build' && mode === 'production',
+    configResolved: config => { outDir = path.resolve(config.root, config.build.outDir); },
+    buildStart: () => { failed = false; },
+    buildEnd: error => { failed = !!error; },
+    closeBundle() { if (!failed) writeServiceWorker(outDir); },
+  };
+};
+
 // «npm run dev» incluye las placas privadas. «npm run build» no, aunque estén en el equipo: dist/ es lo que se publica.
 // «npm run build:privado» las incluye y deja el sitio en private-boards/sitio, y la versión de referencia (modo
 // privado-referencia) en private-boards/sitio-referencia.
 export default defineConfig(({ command, mode }) => ({
   // La API local («npm run api») en la misma dirección que el sitio, como en producción: la cookie de sesión viaja sola
   server: { proxy: { '/api': 'http://127.0.0.1:' + (process.env.API_PUERTO || 3000) } },
-  plugins: [lessons, legal, privateBoards(command === 'serve' || mode.startsWith('privado'), mode === 'privado-referencia')],
+  plugins: [lessons, legal, privateBoards(command === 'serve' || mode.startsWith('privado'), mode === 'privado-referencia'), serviceWorker()],
   build: {
     // Una página por idioma, las legales y el panel de administración (sin enlace desde el curso)
     rollupOptions: {

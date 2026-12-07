@@ -1,0 +1,6 @@
+# /etc/mysql/mysql.conf.d/zz-curso.cnf: sin acceso desde fuera y sin registro binario (no hay réplicas, y guardaría
+# datos de cuentas ya borradas)
+[mysqld]
+bind-address = 127.0.0.1
+mysqlx = OFF
+skip-log-bin

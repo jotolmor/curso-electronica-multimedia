@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#0b6e63"/>
+  <g fill="none" stroke="#e39a5c" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M208 160V128l-48-40M256 160V80M304 160v-32l48-40"/>
+    <path d="M208 352v32l-48 40M256 352v80M304 352v32l48 40"/>
+    <path d="M160 208h-32l-40-48M160 256H80M160 304h-32l-40 48"/>
+    <path d="M352 208h32l40-48M352 256h80M352 304h32l40 48"/>
+  </g>
+  <g fill="#e39a5c">
+    <circle cx="160" cy="88" r="20"/><circle cx="256" cy="80" r="20"/><circle cx="352" cy="88" r="20"/>
+    <circle cx="160" cy="424" r="20"/><circle cx="256" cy="432" r="20"/><circle cx="352" cy="424" r="20"/>
+    <circle cx="88" cy="160" r="20"/><circle cx="80" cy="256" r="20"/><circle cx="88" cy="352" r="20"/>
+    <circle cx="424" cy="160" r="20"/><circle cx="432" cy="256" r="20"/><circle cx="424" cy="352" r="20"/>
+  </g>
+  <rect x="152" y="152" width="208" height="208" rx="24" fill="#14242e"/>
+  <path d="M180 256h34l22-52 40 104 22-52h34" fill="none" stroke="#6ee7d6" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

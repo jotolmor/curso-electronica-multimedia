@@ -1,7 +1,7 @@
 {
   "apps/web/en/index.html": {
     "origen": "apps/web/index.html",
-    "huella": "4dd1f7076309822f",
+    "huella": "5912a1628dbfa96a",
     "revisada": false
   },
   "apps/web/src/boards/conmutada.json#en": {
@@ -31,7 +31,7 @@
   },
   "apps/web/src/legal/en/cookies.html": {
     "origen": "apps/web/src/legal/es/cookies.html",
-    "huella": "b24a8e6681b3fc5a",
+    "huella": "7cca6e6460468350",
     "revisada": false
   },
   "apps/web/src/legal/en/privacidad.html": {

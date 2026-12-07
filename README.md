@@ -8,6 +8,15 @@ Web prevista: www.cursoelectronicamultimedia.com
 
 Abre `curso/index.html` en Chrome, Edge o Firefox. Necesita conexión a internet para cargar three.js. Esta copia incluye las placas didácticas, no las de equipos reales.
 
+## Probar en local (como en producción)
+
+```sh
+npm run local            # http://localhost:8080
+npm run local -- --red   # además, desde un móvil en la misma wifi
+```
+
+Construye el sitio, prepara la base (MariaDB de XAMPP) y sirve sitio y API juntos, con cuentas, panel y las placas privadas si las hay. Detalles en `deploy/README.md`.
+
 ## Desarrollo
 
 Necesita Node.js 24.7 o superior y Chrome, o el navegador de Playwright (`npx playwright install chromium`).

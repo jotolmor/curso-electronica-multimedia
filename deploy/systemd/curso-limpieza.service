@@ -1,0 +1,9 @@
+[Unit]
+Description=Limpieza diaria de la base del curso (tools/limpieza.mjs)
+After=mysql.service
+
+[Service]
+Type=oneshot
+User=curso
+WorkingDirectory=/srv/curso/app
+ExecStart=/usr/bin/node tools/limpieza.mjs

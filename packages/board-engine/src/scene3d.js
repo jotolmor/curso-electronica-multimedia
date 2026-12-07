@@ -1,7 +1,7 @@
 // Vista 3D de una placa: componentes, pistas, corriente, multímetro y puntas con sus cables
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { btns3, keys3 } from './controls.js';
+import { btns3, keys3, size3 } from './controls.js';
 import { cu3, hover, netFlow, numLabel, pick, refLabel, zoneLabel } from './parts3d.js';
 
 /* Ayudas que recibe cada componente para dibujarse: mk(grupo, K). En K.keep guarda lo que luego anima la placa. */
@@ -191,10 +191,7 @@ export function createScene(box, c, parts) {
       if (!w) return false;
       if (w !== width) {
         width = w;
-        const h = Math.round(w * 0.6);
-        renderer.setSize(w, h, false);
-        el.style.width = w + 'px';
-        el.style.height = h + 'px';
+        size3(renderer, camera, w);
       }
       return true;
     },

@@ -1,7 +1,7 @@
 // Placa en 3D de la fuente lineal: función de cada componente y ejercicio de inspección visual
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { keys3 } from '@curso/board-engine/controls';
+import { keys3, size3 } from '@curso/board-engine/controls';
 import { hover, pick, refLabel } from '@curso/board-engine/parts3d';
 import { lang, t } from '../lib/i18n.js';
 import { $ } from '../lib/page.js';
@@ -204,10 +204,7 @@ export default function inspeccion() {
     if (!w) return;
     if (w !== width) {
       width = w;
-      const h = Math.round(w * 0.6);
-      renderer.setSize(w, h, false);
-      el.style.width = w + 'px';
-      el.style.height = h + 'px';
+      size3(renderer, camera, w);
     }
     orbit.update();
     renderer.render(scene, camera);

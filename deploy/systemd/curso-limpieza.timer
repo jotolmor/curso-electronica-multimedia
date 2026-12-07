@@ -1,0 +1,9 @@
+[Unit]
+Description=Limpieza diaria de la base del curso
+
+[Timer]
+OnCalendar=*-*-* 03:45
+Persistent=true
+
+[Install]
+WantedBy=timers.target

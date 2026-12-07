@@ -13,6 +13,7 @@ export function createView2d(canvas, zoomButtons, { c, S, parts, measure, CW, CH
   const HW = c.W / 2, HD = c.D / 2;
   const byKey = Object.fromEntries(c.parts.map(p => [p.k, p]));
   let zones = [];
+  const coarse = window.matchMedia('(pointer: coarse)').matches;
 
   // De coordenadas de la placa a píxeles. Por la cara de cobre se ve en espejo.
   const mx = x => ((S.mir ? -x : x) + HW) / c.W * CW;
@@ -24,7 +25,8 @@ export function createView2d(canvas, zoomButtons, { c, S, parts, measure, CW, CH
     const m = (V.z - 0.25) / 2;
     V.ox = Math.max(-CW * m, Math.min(CW * m, V.ox));
     V.oy = Math.max(-CH * m, Math.min(CH * m, V.oy));
-    canvas.style.touchAction = V.z > 1 ? 'none' : '';
+    // Con el dedo como puntero principal decide touchmove (más abajo), para que el multímetro siempre desplace la página
+    canvas.style.touchAction = V.z > 1 && !coarse ? 'none' : '';
     canvas.style.cursor = V.z > 1 ? 'grab' : 'pointer';
   }
   const toView = q => (q ? [(q[0] - CW / 2) * V.z + CW / 2 + V.ox, (q[1] - CH / 2) * V.z + CH / 2 + V.oy] : q);
@@ -47,11 +49,11 @@ export function createView2d(canvas, zoomButtons, { c, S, parts, measure, CW, CH
     const r = canvas.getBoundingClientRect();
     return [(e.clientX - r.left) / r.width * CW, (e.clientY - r.top) / r.height * (CH + METER_H)];
   }
-  function padAt(e) {
+  function padAt(e, reach = 13) {
     const q = position(e);
     if (q[1] > CH) return -1;
     const [px, py] = fromView(q[0], q[1]);
-    let best = -1, distance = 13;
+    let best = -1, distance = reach;
     pads.forEach((p, i) => {
       const d = Math.hypot(px - mx(p.x), py - mz(p.z));
       if (d < distance) { distance = d; best = i; }
@@ -75,8 +77,47 @@ export function createView2d(canvas, zoomButtons, { c, S, parts, measure, CW, CH
   canvas.addEventListener('pointerdown', e => {
     const q = position(e);
     V.moved = false;
-    V.down = q[1] <= CH ? [q[0], q[1], V.ox, V.oy] : null;
+    V.down = e.pointerType !== 'touch' && q[1] <= CH ? [q[0], q[1], V.ox, V.oy] : null; // los dedos, en touchmove
   });
+
+  /* Con los dedos: uno mueve la placa ampliada y dos la amplían. En lo demás (placa entera o sobre el multímetro) el
+     gesto es del navegador y desplaza la página. */
+  let finger = null, pinch = null;
+  function pair(e) {
+    const a = position(e.touches[0]), b = position(e.touches[1]);
+    return { d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2 };
+  }
+  function touches(e) {
+    finger = pinch = null;
+    if (e.touches.length === 2) pinch = pair(e);
+    else if (e.touches.length === 1) {
+      const q = position(e.touches[0]);
+      if (e.type === 'touchstart') V.moved = false;
+      if (q[1] <= CH && V.z > 1) finger = [q[0], q[1], V.ox, V.oy];
+    }
+  }
+  for (const type of ['touchstart', 'touchend', 'touchcancel']) canvas.addEventListener(type, touches, { passive: true });
+  canvas.addEventListener('touchmove', e => {
+    if (pinch && e.touches.length === 2) {
+      e.preventDefault();
+      const now = pair(e);
+      zoom(now.d / pinch.d, pinch.x, pinch.y);
+      V.ox += now.x - pinch.x;
+      V.oy += now.y - pinch.y;
+      clamp();
+      pinch = now;
+      V.moved = true;
+    } else if (finger && e.touches.length === 1) {
+      e.preventDefault();
+      const q = position(e.touches[0]), dx = q[0] - finger[0], dy = q[1] - finger[1];
+      if (Math.abs(dx) + Math.abs(dy) > 6) V.moved = true;
+      if (V.moved) {
+        V.ox = finger[2] + dx;
+        V.oy = finger[3] + dy;
+        clamp();
+      }
+    }
+  }, { passive: false });
   canvas.addEventListener('pointermove', e => {
     if (V.down && e.buttons) {
       const q = position(e), dx = q[0] - V.down[0], dy = q[1] - V.down[1];
@@ -102,10 +143,14 @@ export function createView2d(canvas, zoomButtons, { c, S, parts, measure, CW, CH
     if (V.moved) { V.moved = false; return; } // era un arrastre
     const q = position(e), zone = zoneAt(zones, q[0], q[1]);
     if (zone) { actions.meter(zone); return; }
-    const i = padAt(e);
+    let i = padAt(e);
     if (i >= 0) { actions.pad(i); return; }
     const u = partAt(e);
-    if (u) actions.part(u);
+    if (u) { actions.part(u); return; }
+    // Un dedo es menos preciso que el ratón: si no ha dado en nada, vale la pastilla a menos de 22 px de pantalla
+    if (e.pointerType !== 'touch') return;
+    i = padAt(e, 22 / (canvas.getBoundingClientRect().width / CW * V.z));
+    if (i >= 0) actions.pad(i);
   });
   canvas.tabIndex = 0;
   canvas.addEventListener('keydown', e => {

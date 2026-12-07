@@ -31,6 +31,21 @@ export function keys3(el, camera, orbit, lang = 'es') {
   });
 }
 
+/* Ajusta el 3D al ancho w. Con el dedo la vista no pasa del 70 % del alto de la pantalla, porque arrastrar sobre ella
+   gira la placa y no desplaza la página; y en un móvil es más alta, abriendo la cámara para no recortar la placa. */
+export function size3(renderer, camera, w) {
+  let h = Math.round(w * 0.6);
+  if (window.matchMedia('(pointer: coarse)').matches) {
+    h = Math.min(Math.round(w * (w < 500 ? 0.9 : 0.6)), Math.round(window.innerHeight * 0.7));
+    camera.aspect = w / h;
+    camera.fov = 2 * THREE.MathUtils.radToDeg(Math.atan(Math.tan(THREE.MathUtils.degToRad(22.5)) * Math.max(1, 5 / 3 / camera.aspect)));
+    camera.updateProjectionMatrix();
+  }
+  renderer.setSize(w, h, false);
+  renderer.domElement.style.width = w + 'px';
+  renderer.domElement.style.height = h + 'px';
+}
+
 export function btns3(buttons, camera, orbit) {
   for (const b of buttons) {
     b.onclick = () => {

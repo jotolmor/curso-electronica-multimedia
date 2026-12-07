@@ -1,0 +1,10 @@
+[Unit]
+Description=Copia cifrada de la base del curso
+After=mysql.service
+
+[Service]
+Type=oneshot
+User=curso_copia
+# Opcional: CURSO_DESTINO y CURSO_DIAS
+EnvironmentFile=-/etc/curso/copia.conf
+ExecStart=/usr/bin/bash /srv/curso/app/deploy/copia.sh

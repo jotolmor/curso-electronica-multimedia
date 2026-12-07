@@ -1,0 +1,11 @@
+# /etc/logrotate.d/curso: registros de la API (PM2), 14 días
+/home/curso/.pm2/logs/*.log {
+    su curso curso
+    daily
+    rotate 14
+    maxage 14
+    missingok
+    notifempty
+    compress
+    copytruncate
+}
