@@ -134,5 +134,7 @@
   "Red conectada": "Mains connected",
   "Desenchufada": "Unplugged",
   "El condensador principal sigue cargado a {v} V. Descárgalo antes de medir en el primario.": "The main capacitor is still charged to {v} V. Discharge it before measuring on the primary.",
-  "Placa en 3D. Usa las flechas del teclado para moverla.": "3D board. Use the keyboard arrow keys to move it."
+  "Placa en 3D. Usa las flechas del teclado para moverla.": "3D board. Use the keyboard arrow keys to move it.",
+  "En continuidad una unión de semiconductor no conduce lo bastante para pitar y marca circuito abierto. Pasa al modo diodo para medir su caída de tensión.": "In continuity mode a semiconductor junction does not conduct enough to beep and reads as an open circuit. Switch to diode mode to measure its voltage drop.",
+  "Sale negativa porque la punta roja está a menos tensión que la negra.": "It is negative because the red probe is at a lower voltage than the black one."
 }
