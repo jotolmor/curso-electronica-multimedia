@@ -122,7 +122,7 @@
       "k": "led",
       "ref": "LED1",
       "name": { "es": "LED indicador", "en": "Indicator LED" },
-      "info": { "es": "Se enciende cuando hay 5 V en la salida.", "en": "Lights up when there are 5 V on the output." },
+      "info": { "es": "Se enciende cuando hay 5 V en la salida.", "en": "Lights up when there is 5 V on the output." },
       "bad": { "es": "Abierto: el equipo funciona pero parece apagado.", "en": "Open: the equipment works but looks switched off." },
       "props": { "es": "LED rojo de 5 mm, 2 V y 20 mA", "en": "5 mm red LED, 2 V and 20 mA" },
       "x": 4.2,

@@ -53,7 +53,7 @@ export default {
   digital: [
     ['A NAND gate with A = 1 and B = 1 gives', ['1', '0', 'Undefined'], 1, 'It is the negation of AND.'],
     ['Decimal 10 in binary is', ['1010', '1100', '0110'], 0, '8 + 2.'],
-    ['Which bus needs pull-up resistors on its lines?', ['SPI', 'I²C', 'UART'], 1, 'SDA and SCL are open collector.'],
+    ['Which bus needs pull-up resistors on its lines?', ['SPI', 'I²C', 'UART'], 1, 'SDA and SCL are open-drain (open-collector) lines.'],
   ],
   fuentes: [
     [
@@ -103,6 +103,6 @@ export default {
   avanzado: [
     ['In a datasheet, the absolute maximum ratings are', ['The recommended operating point', 'Limits that must not be reached', 'Typical values'], 1, ''],
     ['On an unfamiliar board, each inductor usually indicates', ['A switching converter and its rail', 'An audio filter', 'An antenna'], 0, ''],
-    ['Before reflashing a flash memory you must', ['Keep a copy of the original read', 'Erase it', 'Desolder the processor'], 0, ''],
+    ['Before reflashing a flash memory you must', ['Keep a copy of the original dump', 'Erase it', 'Desolder the processor'], 0, ''],
   ],
 };

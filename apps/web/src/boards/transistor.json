@@ -117,7 +117,7 @@
       "ref": "LED1",
       "name": { "es": "LED", "en": "LED" },
       "info": { "es": "La carga que conmuta el transistor.", "en": "The load switched by the transistor." },
-      "bad": { "es": "Abierto, o montado al revés.", "en": "Open, or fitted the wrong way round." },
+      "bad": { "es": "Abierto, o montado al revés.", "en": "Open, or fitted the wrong way around." },
       "props": { "es": "LED rojo de 5 mm, 2 V y 20 mA", "en": "5 mm red LED, 2 V and 20 mA" },
       "x": 0.8,
       "z": -1.6,
