@@ -33,7 +33,7 @@ code,.v{font-family:var(--mono);font-size:.92em}
 .sim{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;margin:16px 0}
 .sim h4{margin:0 0 10px;font:600 13px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
-.row label{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:3px}
+.row label{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:3px;min-width:0;max-width:100%}
 input[type=number],select{font:15px var(--mono);padding:6px 8px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);width:120px}
 input[type=range]{width:160px;accent-color:var(--accent)}
 .out{font:600 17px var(--mono);margin-top:12px;color:var(--ink)} .out span{color:var(--accent)}
