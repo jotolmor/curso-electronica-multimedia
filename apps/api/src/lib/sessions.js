@@ -38,6 +38,14 @@ export async function startSession(app, request, reply, userId) {
   setCookie(app, reply, token);
 }
 
+/* Token nuevo para una sesión abierta (al cambiar la contraseña): el anterior deja de valer */
+export async function renewSession(app, reply, sessionId) {
+  const { token, hash } = newToken();
+  await app.db.execute('UPDATE sessions SET token_hash = ?, last_used_at = UTC_TIMESTAMP(), expires_at = ? WHERE id = ?',
+    [hash, new Date(Date.now() + DAYS * DAY), sessionId]);
+  setCookie(app, reply, token);
+}
+
 export function clearCookie(app, reply) {
   reply.clearCookie(COOKIE, { httpOnly: true, secure: app.config.secureCookie, sameSite: 'lax', path: '/api' });
 }
@@ -59,13 +67,13 @@ export async function sessionUser(app, request, reply) {
   return row;
 }
 
-/* preHandler: exige sesión y deja el usuario en request.user */
+/* onRequest: exige sesión y deja el usuario en request.user */
 export async function requireUser(request, reply) {
   request.user = await sessionUser(this, request, reply);
   if (!request.user) throw new ApiError(401, 'sin_sesion', 'Hace falta iniciar sesión.');
 }
 
-/* preHandler: exige sesión de administrador */
+/* onRequest: exige sesión de administrador */
 export async function requireAdmin(request, reply) {
   await requireUser.call(this, request, reply);
   if (request.user.role !== 'administrador') throw new ApiError(403, 'prohibido', 'Solo para administradores.');

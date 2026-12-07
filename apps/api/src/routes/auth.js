@@ -1,6 +1,8 @@
 // Registro, verificación del correo, acceso, salida y cambio de contraseña olvidada.
 // Registrarse y pedir el cambio de contraseña responden igual exista o no el correo: el aviso va por correo, sin esperar
 // a que salga (si no, el tiempo de respuesta diría si la cuenta existe), y como mucho 3 por dirección y hora.
+// Por lo mismo, entrar en una cuenta sin verificar da el error de credenciales aunque la contraseña sea la buena.
+import { isIPv6 } from 'node:net';
 import { PRIVACY_VERSION } from '../config.js';
 import { ApiError } from '../errors.js';
 import { siteLink } from '../lib/mail.js';
@@ -16,6 +18,17 @@ export const lang = { enum: ['es', 'en'] };
 const token = { type: 'string', pattern: '^[\\w-]{43}$' };
 const body = (properties, required = Object.keys(properties)) => ({ body: { type: 'object', additionalProperties: false, properties, required } });
 const normal = e => e.trim().toLowerCase();
+
+/* Quién es para contar fallos: la IP, y en IPv6 su red /64, que es lo que suele tener un solo cliente */
+export function clientNetwork(ip) {
+  const address = ip.split('%')[0];
+  if (!isIPv6(address)) return address;
+  const mapped = /^::ffff:(\d+\.\d+\.\d+\.\d+)$/i.exec(address);
+  if (mapped) return mapped[1];
+  const [head, tail] = address.split('::').map(part => (part ? part.split(':') : []));
+  const groups = tail ? [...head, ...Array(Math.max(0, 8 - head.length - tail.length)).fill('0'), ...tail] : head;
+  return groups.slice(0, 4).map(g => parseInt(g, 16).toString(16)).join(':') + '::/64';
+}
 
 /* Contador por clave en una ventana de tiempo. En memoria, como el límite por IP (un solo proceso). */
 export function failureCounter(limit, windowMs) {
@@ -46,10 +59,16 @@ export default async function auth(app) {
   const mails = failureCounter(config.limits?.mailsPerAddress ?? 3, 4 * MIN15);
   const verifyFailures = failureCounter(5, MIN15);
 
-  /* Envía sin esperar: el error se apunta en el registro. Como mucho 3 correos por dirección y hora. */
-  function mailLater(kind, to, lang, link) {
-    if (mails.blocked(to)) return;
+  /* Reserva uno de los 3 correos por dirección y hora. Se pide antes de tocar los enlaces: sin cupo, los que ya se
+     enviaron siguen valiendo. */
+  function takeMail(to) {
+    if (mails.blocked(to)) return false;
     mails.fail(to);
+    return true;
+  }
+
+  /* Envía sin esperar: el error se apunta en el registro */
+  function mailLater(kind, to, lang, link) {
     mailer.send(kind, to, lang, link).catch(e => app.log.error({ err: e.cause ?? e, kind }, 'correo no enviado'));
   }
 
@@ -70,7 +89,12 @@ export default async function auth(app) {
     return row.user_id;
   }
 
+  async function sendVerification(user) {
+    mailLater('verificar', user.email, user.lang, siteLink(config, user.lang, 'verificar', await issueToken(user.id, 'verificar')));
+  }
+
   async function sendReset(user) {
+    if (!takeMail(user.email)) return;
     await db.execute("DELETE FROM email_tokens WHERE user_id = ? AND kind = 'contrasena'", [user.id]);
     mailLater('contrasena', user.email, user.lang, siteLink(config, user.lang, 'contrasena', await issueToken(user.id, 'contrasena')));
   }
@@ -91,27 +115,29 @@ export default async function auth(app) {
     } catch (e) {
       if (e.code !== 'ER_DUP_ENTRY') throw e;
     }
-    if (id) mailLater('verificar', address, b.idioma, siteLink(config, b.idioma, 'verificar', await issueToken(id, 'verificar')));
-    else {
+    if (id) {
+      if (takeMail(address)) await sendVerification({ id, email: address, lang: b.idioma });
+    } else {
       const [[existing]] = await db.execute('SELECT email, lang FROM users WHERE email = ?', [address]);
-      mailLater('yaExiste', existing.email, existing.lang, `${config.siteUrl}${existing.lang === 'en' ? '/en/' : '/'}#cuenta/olvido`);
+      if (takeMail(existing.email)) mailLater('yaExiste', existing.email, existing.lang, `${config.siteUrl}${existing.lang === 'en' ? '/en/' : '/'}#cuenta/olvido`);
     }
     reply.code(202).send({ ok: true });
   });
 
   /* Confirmar el correo pide también la contraseña elegida al registrarse. Si no, quien registrara el correo de otro
      con una contraseña suya se quedaría con la cuenta en cuanto el dueño abriera el enlace. */
-  app.post('/auth/verify', { config: limit(20, '15 minutes'), schema: body({ token, password: { type: 'string', maxLength: 200 } }) }, async (request, reply) => {
+  app.post('/auth/verify', { config: limit(config.limits?.verify ?? 20, '15 minutes'), schema: body({ token, password: { type: 'string', maxLength: 200 } }) }, async (request, reply) => {
     const hash = sha256(request.body.token);
     const [[pending]] = await db.execute(
       `SELECT t.user_id, u.password_hash FROM email_tokens t JOIN users u ON u.id = t.user_id
         WHERE t.token_hash = ? AND t.kind = 'verificar' AND t.used_at IS NULL AND t.expires_at > UTC_TIMESTAMP()`, [hash]);
     if (!pending) throw new ApiError(400, 'enlace_no_valido', 'El enlace no es válido o ha caducado.');
     if (verifyFailures.blocked(hash)) throw new ApiError(429, 'demasiados_intentos', 'Demasiados intentos. Prueba dentro de 15 minutos.');
+    verifyFailures.fail(hash); // antes de comprobar, como en el acceso
     if (!(await verifyPassword(request.body.password, pending.password_hash))) {
-      verifyFailures.fail(hash);
       throw new ApiError(403, 'contrasena_incorrecta', 'La contraseña no es la que elegiste al registrarte.');
     }
+    verifyFailures.clear(hash);
     const userId = await spendToken(request.body.token, 'verificar');
     await db.execute('UPDATE users SET email_verified_at = COALESCE(email_verified_at, UTC_TIMESTAMP()) WHERE id = ?', [userId]);
     await startSession(app, request, reply, userId);
@@ -120,9 +146,9 @@ export default async function auth(app) {
 
   app.post('/auth/verify/resend', { config: limit(5, '1 hour'), schema: body({ email }) }, async (request, reply) => {
     const [[user]] = await db.execute('SELECT id, email, lang FROM users WHERE email = ? AND email_verified_at IS NULL', [normal(request.body.email)]);
-    if (user) {
+    if (user && takeMail(user.email)) {
       await db.execute("DELETE FROM email_tokens WHERE user_id = ? AND kind = 'verificar'", [user.id]);
-      mailLater('verificar', user.email, user.lang, siteLink(config, user.lang, 'verificar', await issueToken(user.id, 'verificar')));
+      await sendVerification(user);
     }
     reply.code(202).send({ ok: true });
   });
@@ -132,19 +158,23 @@ export default async function auth(app) {
     schema: body({ email, password: { type: 'string', maxLength: 200 } }),
   }, async (request, reply) => {
     const address = normal(request.body.email);
-    const key = `${address} ${request.ip}`;
+    const key = `${address} ${clientNetwork(request.ip)}`;
     if (failures.blocked(key) || emailFailures.blocked(address)) {
       throw new ApiError(429, 'demasiados_intentos', 'Demasiados intentos con este correo. Prueba dentro de 15 minutos.');
     }
     // Se cuenta antes de comprobar, para que varias peticiones a la vez no pasen del límite
     failures.fail(key);
     emailFailures.fail(address);
-    const [[user]] = await db.execute('SELECT id, password_hash, email_verified_at FROM users WHERE email = ?', [address]);
+    const [[user]] = await db.execute('SELECT id, email, lang, password_hash, email_verified_at FROM users WHERE email = ?', [address]);
     const ok = user ? await verifyPassword(request.body.password, user.password_hash) : (await burnTime(request.body.password), false);
-    if (!ok) throw new ApiError(401, 'credenciales_incorrectas', 'El correo o la contraseña no son correctos.');
+    if (!ok || !user.email_verified_at) {
+      // Sin verificar y con la contraseña buena: otro enlace, sin esperar (el tiempo de respuesta no debe delatarlo).
+      // Los anteriores siguen valiendo: puede que se esté a punto de abrir el primero.
+      if (ok && takeMail(user.email)) sendVerification(user).catch(e => app.log.error({ err: e }, 'enlace de verificación no creado'));
+      throw new ApiError(401, 'credenciales_incorrectas', 'El correo o la contraseña no son correctos.');
+    }
     failures.clear(key);
     emailFailures.clear(address);
-    if (!user.email_verified_at) throw new ApiError(403, 'correo_sin_verificar', 'Antes de entrar, confirma tu correo con el enlace que te enviamos.');
     await startSession(app, request, reply, user.id);
     reply.code(204).send();
   });

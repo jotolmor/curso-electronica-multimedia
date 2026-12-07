@@ -9,6 +9,7 @@ const iso = d => (d ? d.toISOString() : null);
 
 export default async function boards(app) {
   const { db } = app;
+  const kept = app.config.limits?.attemptsKept ?? 500;
 
   app.get('/catalog', async () => {
     const [lessons] = await db.query('SELECT slug, position, title_es, title_en FROM lessons ORDER BY position');
@@ -33,7 +34,7 @@ export default async function boards(app) {
   /* Intentos: cada avería reparada en un laboratorio, con sesión. Si acertó lo decide la API con el documento de esa
      versión: el componente elegido es el de la avería. */
   app.register(async own => {
-    own.addHook('preHandler', requireUser);
+    own.addHook('onRequest', requireUser);
 
     own.post('/attempts', {
       config: { rateLimit: { max: 120, timeWindow: '1 minute' } },
@@ -47,14 +48,21 @@ export default async function boards(app) {
       },
     }, async (request, reply) => {
       const b = request.body;
+      // Solo la versión publicada: un borrador o una placa retirada no existen para el público
       const [[row]] = await db.execute(
-        'SELECT b.id, v.document FROM boards b JOIN board_versions v ON v.board_id = b.id WHERE b.slug = ? AND v.version = ?', [b.placa, b.version]);
+        `SELECT b.id, v.document FROM boards b JOIN board_versions v ON v.board_id = b.id AND v.version = b.published_version
+          WHERE b.slug = ? AND v.version = ? AND b.status = 'publicada'`, [b.placa, b.version]);
       const fault = row && JSON.parse(row.document).faults.find(f => f.id === b.averia);
       if (!fault) throw new ApiError(404, 'no_encontrado', 'No existe esa avería en esa versión de la placa.');
       const correct = (b.diagnostico ?? null) === fault.part;
       await db.execute(
         'INSERT INTO fault_attempts (user_id, board_id, board_version, fault_id, diagnosis, correct, repaired) VALUES (?, ?, ?, ?, ?, ?, 1)',
         [request.user.id, row.id, b.version, b.averia, b.diagnostico ?? null, correct]);
+      // Por cuenta y placa se conservan los últimos: la tabla no crece sin fin
+      await db.query(
+        `DELETE FROM fault_attempts WHERE user_id = ? AND board_id = ? AND id < (SELECT id FROM
+           (SELECT id FROM fault_attempts WHERE user_id = ? AND board_id = ? ORDER BY id DESC LIMIT 1 OFFSET ?) AS oldest_kept)`,
+        [request.user.id, row.id, request.user.id, row.id, kept - 1]);
       reply.code(201).send({ acertado: correct });
     });
 

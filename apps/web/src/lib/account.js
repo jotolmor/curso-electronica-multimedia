@@ -16,8 +16,8 @@ export const signedIn = () => !!user;
 
 const ERRORS = {
   sin_conexion: t('No hay conexión con el servidor. Prueba de nuevo más tarde.'),
-  credenciales_incorrectas: t('El correo o la contraseña no son correctos.'),
-  correo_sin_verificar: t('Antes de entrar, confirma tu correo con el enlace que te enviamos.'),
+  // El mismo error con una cuenta sin confirmar: la API no dice si existe
+  credenciales_incorrectas: t('El correo o la contraseña no son correctos. Si acabas de registrarte, confirma antes tu correo con el enlace que te enviamos.'),
   contrasena_incorrecta: t('La contraseña no es correcta.'),
   enlace_no_valido: t('El enlace no es válido o ha caducado.'),
   demasiados_intentos: t('Demasiados intentos. Prueba dentro de 15 minutos.'),
@@ -57,7 +57,7 @@ function form(fields, button, action) {
       await action(Object.fromEntries(new FormData(f)), say, f);
     } catch (err) {
       if (err.code === 'sin_sesion') disconnected();
-      say(errorText(err), false, ...(err.code === 'correo_sin_verificar' ? [' ', go('cuenta/reenviar', t('Pedir otro enlace'))] : []));
+      say(errorText(err), false, ...(err.code === 'credenciales_incorrectas' ? [' ', go('cuenta/reenviar', t('Pedir otro enlace'))] : []));
     }
     submit.disabled = false;
   };

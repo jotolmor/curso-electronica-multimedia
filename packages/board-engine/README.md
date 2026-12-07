@@ -55,7 +55,7 @@ En la conversión, las expresiones pasan a funciones del estado, los textos al i
 |---|---|
 | `lab.js` | Estado, botones y animación: une todo lo demás |
 | `document.js` | Convierte un documento JSON en la configuración interna |
-| `expr.js`, `shapes.js` | Lenguaje de expresiones y biblioteca de formas 3D de los documentos |
+| `expr.js`, `shapes.js` | Lenguaje de expresiones (cada variable se calcula una vez por consulta; cadenas de 1000 caracteres y plantillas de 10 000 como mucho) y biblioteca de formas 3D de los documentos |
 | `template.js` | HTML del laboratorio |
 | `scene3d.js`, `parts3d.js` | Vista 3D; pistas, corriente, etiquetas y selección |
 | `view2d.js`, `meter2d.js` | Vista 2D y multímetro dibujado |

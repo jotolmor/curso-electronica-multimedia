@@ -61,6 +61,7 @@ test('registro, confirmación y progreso guardado en el servidor y visto desde o
   await a.link.click();
   await a.waitText('#cuenta h2', 'Entrar'); // la vista cambia con hashchange, después del clic
   await a.account.getByRole('link', { name: 'Crear una cuenta' }).click();
+  await a.waitText('#cuenta h2', 'Crear una cuenta');
   await a.field('Correo electrónico', 'eva@prueba.es');
   await a.field('Contraseña (10 caracteres o más)', PASSWORD);
   await a.field('Nombre visible (opcional)', 'Eva');
@@ -131,6 +132,8 @@ test('registro, confirmación y progreso guardado en el servidor y visto desde o
 
   // Contraseña olvidada: el enlace del correo abre la sesión con la nueva
   await a.account.getByRole('link', { name: 'He olvidado la contraseña' }).click();
+  // La vista de acceso tiene el mismo campo de correo: sin esperar, se rellena la que está a punto de desaparecer
+  await a.waitText('#cuenta h2', 'He olvidado la contraseña');
   await a.field('Correo electrónico', 'eva@prueba.es');
   await a.press('Enviar el enlace');
   await a.waitText('#cuenta .msg.ok', 'Si hay una cuenta con ese correo');
@@ -165,13 +168,16 @@ test('errores de acceso: datos malos y cuenta sin confirmar', { skip }, async ()
   await a.press('Crear la cuenta');
   await a.waitText('#cuenta .msg.ok', 'leo@prueba.es');
   await a.go('cuenta');
+  await a.waitText('#cuenta h2', 'Entrar');
   await a.field('Correo electrónico', 'leo@prueba.es');
   await a.field('Contraseña', 'no es esta contraseña');
   await a.press('Entrar');
   await a.waitText('#cuenta .msg.ko', 'El correo o la contraseña no son correctos.');
   await a.field('Contraseña', PASSWORD);
   await a.press('Entrar');
-  await a.waitText('#cuenta .msg.ko', 'Antes de entrar, confirma tu correo');
+  // Sin confirmar, la contraseña buena da el mismo error, y por detrás sale otro enlace
+  await a.waitText('#cuenta .msg.ko', 'confirma antes tu correo');
+  await until(() => ctx.outbox.filter(m => m.to === 'leo@prueba.es' && m.kind === 'verificar').length === 2, 'otro enlace');
   await a.account.getByRole('link', { name: 'Pedir otro enlace' }).click();
   await a.waitText('#cuenta h2', 'Pedir otro enlace'); // la vista cambia con hashchange, después del clic
   // Un enlace que no vale

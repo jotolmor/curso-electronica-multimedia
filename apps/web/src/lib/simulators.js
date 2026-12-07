@@ -40,7 +40,16 @@ export function showSimulators(id) {
   if (LABS[id]?.boxes.length || LABS[id]?.dynamic) startLabs(id, ticks);
 }
 
+const broken = new WeakSet(); // fotogramas que ya han fallado: el error se registra una sola vez
+
 export function animate() {
-  started.get(visible)?.forEach(tick => tick());
   requestAnimationFrame(animate);
+  started.get(visible)?.forEach(tick => {
+    try {
+      tick();
+    } catch (error) {
+      if (!broken.has(tick)) console.error(error);
+      broken.add(tick);
+    }
+  });
 }

@@ -94,3 +94,19 @@ test('scope: definiciones perezosas y ciclos', () => {
   assert.throws(() => g('nada'), /desconocido «nada»/);
   assert.throws(() => scope({}, () => undefined)('constructor'), /desconocido/);
 });
+
+test('scope: cada variable se evalúa una sola vez por consulta (sin coste exponencial)', () => {
+  const defs = {};
+  for (let i = 1; i <= 18; i++) defs['a' + i] = parse(`a${i - 1} + a${i - 1}`);
+  let reads = 0;
+  const get = scope(defs, () => { reads++; return 1; });
+  assert.equal(get('a18'), 2 ** 18);
+  assert.equal(reads, 2); // las dos apariciones de a0 en a1
+});
+
+test('las cadenas y las plantillas tienen un tamaño máximo', () => {
+  const defs = {};
+  for (let i = 1; i <= 15; i++) defs['s' + i] = parse(`s${i - 1} + s${i - 1}`);
+  assert.throws(() => scope(defs, () => 'x')('s15'), /demasiado larg/);
+  assert.throws(() => parseTemplate('{s}'.repeat(100)).run(() => 'x'.repeat(900)), /demasiado larg/);
+});

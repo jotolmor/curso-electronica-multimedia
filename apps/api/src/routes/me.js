@@ -2,22 +2,22 @@
 // El usuario siempre sale de la sesión, nunca de la petición.
 import { ApiError } from '../errors.js';
 import { hashPassword, verifyPassword } from '../lib/secrets.js';
-import { clearCookie, profile, requireUser } from '../lib/sessions.js';
+import { clearCookie, profile, renewSession, requireUser } from '../lib/sessions.js';
 import { failureCounter, lang, password } from './auth.js';
 
 const iso = d => (d ? d.toISOString() : null);
 
 export default async function me(app) {
   const { db } = app;
-  app.addHook('preHandler', requireUser);
+  app.addHook('onRequest', requireUser);
   // Con una sesión robada no se pueden probar contraseñas sin fin: 5 fallos cada 15 minutos por cuenta
   const failures = failureCounter(5, 15 * 60 * 1000);
 
   async function checkPassword(userId, given) {
     if (failures.blocked(userId)) throw new ApiError(429, 'demasiados_intentos', 'Demasiados intentos. Prueba dentro de 15 minutos.');
+    failures.fail(userId); // antes de comprobar, para que varias peticiones a la vez no pasen del límite
     const [[u]] = await db.execute('SELECT password_hash FROM users WHERE id = ?', [userId]);
     if (await verifyPassword(given ?? '', u.password_hash)) return void failures.clear(userId);
-    failures.fail(userId);
     throw new ApiError(403, 'contrasena_incorrecta', 'La contraseña actual no es correcta.');
   }
 
@@ -38,14 +38,15 @@ export default async function me(app) {
         dependencies: { contrasenaNueva: ['contrasenaActual'] },
       },
     },
-  }, async request => {
+  }, async (request, reply) => {
     const b = request.body;
     const id = request.user.id;
     if (b.contrasenaNueva) {
       await checkPassword(id, b.contrasenaActual);
       await db.execute('UPDATE users SET password_hash = ? WHERE id = ?', [await hashPassword(b.contrasenaNueva), id]);
-      // Las demás sesiones se cierran; esta sigue
+      // Las demás sesiones se cierran; esta sigue, con un token nuevo
       await db.execute('DELETE FROM sessions WHERE user_id = ? AND id <> ?', [id, request.user.session_id]);
+      await renewSession(app, reply, request.user.session_id);
       await db.execute("DELETE FROM email_tokens WHERE user_id = ? AND kind = 'contrasena'", [id]);
     }
     if ('nombre' in b) await db.execute('UPDATE users SET display_name = ? WHERE id = ?', [b.nombre?.trim() || null, id]);
@@ -66,7 +67,7 @@ export default async function me(app) {
   });
 
   /* Todo lo que hay de la cuenta, menos el hash de la contraseña y los de los tokens */
-  app.get('/me/export', async (request, reply) => {
+  app.get('/me/export', { config: { rateLimit: { max: app.config.limits?.export ?? 10, timeWindow: '15 minutes' } } }, async (request, reply) => {
     const id = request.user.id;
     const [[u]] = await db.execute('SELECT * FROM users WHERE id = ?', [id]);
     const [sessions] = await db.execute('SELECT device, created_at, last_used_at, expires_at FROM sessions WHERE user_id = ? ORDER BY id', [id]);

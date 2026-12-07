@@ -6,13 +6,32 @@ export const PRIVACY_VERSION = '2026-12-07';
 
 const list = s => s.split(',').map(x => x.trim()).filter(Boolean);
 
+/* Dirección https de un nombre de Internet: ni local, ni de red privada, ni una IP */
+function publicHttps(address) {
+  let url;
+  try { url = new URL(address); } catch { return false; }
+  const host = url.hostname.replace(/\.$/, '');
+  return url.protocol === 'https:' && host.includes('.') && !/^[\d.]+$|^\[|\.(localhost|local|test|internal)$/.test(host);
+}
+
+/* En producción no se arranca con una configuración a medias o de desarrollo */
+function checkProduction(config, e) {
+  const wrong = [];
+  if (!publicHttps(e.API_URL_SITIO)) wrong.push('API_URL_SITIO es obligatorio y tiene que ser una dirección https:// pública');
+  if (config.mail.transport !== 'brevo') wrong.push('MAIL tiene que ser brevo');
+  else if (!config.mail.brevoKey) wrong.push('falta BREVO_API_KEY');
+  if (!config.secureCookie) wrong.push('la cookie tiene que ser segura (API_COOKIE_SEGURA no puede ser 0)');
+  if (!(config.trustProxy > 0)) wrong.push('falta API_PROXY (número de proxies de confianza)');
+  if (wrong.length) throw new Error('Configuración de producción: ' + wrong.join('; '));
+}
+
 export function apiConfig(overrides = {}) {
   const e = loadEnv();
   const production = e.NODE_ENV === 'production';
   if (production && (!e.API_ORIGENES || list(e.API_ORIGENES).some(o => !o.startsWith('https://')))) {
     throw new Error('En producción, API_ORIGENES es obligatorio y solo admite orígenes https://');
   }
-  return {
+  const config = {
     port: Number(e.API_PUERTO || 3000),
     host: e.API_HOST || '127.0.0.1',
     // Orígenes desde los que el navegador puede usar la API (el sitio). Con ellos se comprueba Origin y se responde a CORS.
@@ -34,4 +53,6 @@ export function apiConfig(overrides = {}) {
     logger: e.API_LOG !== '0',
     ...overrides,
   };
+  if (production) checkProduction(config, e);
+  return config;
 }

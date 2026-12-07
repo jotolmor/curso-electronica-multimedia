@@ -36,11 +36,44 @@
       "$ref": "#/$defs/ficha"
     },
     "size": {
-      "$ref": "#/$defs/positive2",
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 60
+        },
+        {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 60
+        }
+      ],
+      "minItems": 2,
+      "maxItems": 2,
       "description": "Ancho y fondo de la placa. El centro es (0, 0)"
     },
     "camera": {
-      "$ref": "#/$defs/vec3",
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "number",
+          "minimum": -300,
+          "maximum": 300
+        },
+        {
+          "type": "number",
+          "minimum": -300,
+          "maximum": 300
+        },
+        {
+          "type": "number",
+          "minimum": -300,
+          "maximum": 300
+        }
+      ],
+      "minItems": 3,
+      "maxItems": 3,
       "description": "Posición inicial de la cámara 3D"
     },
     "meter": {
@@ -57,7 +90,8 @@
         "$ref": "#/$defs/key"
       },
       "uniqueItems": true,
-      "description": "Orden en que la corriente recorre los componentes"
+      "description": "Orden en que la corriente recorre los componentes",
+      "maxItems": 150
     },
     "state": {
       "type": "object",
@@ -67,13 +101,15 @@
       },
       "additionalProperties": {
         "type": "boolean"
-      }
+      },
+      "maxProperties": 20
     },
     "buttons": {
       "type": "array",
       "items": {
         "$ref": "#/$defs/button"
-      }
+      },
+      "maxItems": 12
     },
     "ok": {
       "$ref": "#/$defs/text",
@@ -91,7 +127,8 @@
       },
       "additionalProperties": {
         "$ref": "#/$defs/expr"
-      }
+      },
+      "maxProperties": 100
     },
     "faultVars": {
       "type": "object",
@@ -101,7 +138,8 @@
       },
       "additionalProperties": {
         "$ref": "#/$defs/scalar"
-      }
+      },
+      "maxProperties": 100
     },
     "conditions": {
       "type": "object",
@@ -111,33 +149,38 @@
       },
       "additionalProperties": {
         "$ref": "#/$defs/expr"
-      }
+      },
+      "maxProperties": 100
     },
     "parts": {
       "type": "array",
       "minItems": 1,
       "items": {
         "$ref": "#/$defs/part"
-      }
+      },
+      "maxItems": 150
     },
     "nets": {
       "type": "array",
       "items": {
         "$ref": "#/$defs/net"
-      }
+      },
+      "maxItems": 300
     },
     "jumpers": {
       "type": "array",
       "items": {
         "$ref": "#/$defs/jumper"
-      }
+      },
+      "maxItems": 100
     },
     "pads": {
       "type": "array",
       "items": {
         "$ref": "#/$defs/point"
       },
-      "description": "Pastillas que solo se dibujan"
+      "description": "Pastillas que solo se dibujan",
+      "maxItems": 500
     },
     "readings": {
       "type": "object",
@@ -180,7 +223,8 @@
       "type": "array",
       "items": {
         "$ref": "#/$defs/fault"
-      }
+      },
+      "maxItems": 100
     },
     "isolation": {
       "$ref": "#/$defs/isolation"
@@ -247,10 +291,12 @@
                   "description": "Color del valor: ok (verde, seguro) o warn (rojo, peligro)"
                 }
               }
-            }
+            },
+            "maxItems": 20
           }
         }
-      }
+      },
+      "maxItems": 20
     },
     "effects": {
       "type": "array",
@@ -279,7 +325,8 @@
             "$ref": "#/$defs/expr"
           }
         }
-      }
+      },
+      "maxItems": 100
     },
     "decimals": {
       "type": "integer",
@@ -361,12 +408,46 @@
       "type": "string",
       "pattern": "^[a-z][a-z0-9_]*$",
       "maxLength": 32,
-      "description": "Clave de un componente"
+      "description": "Clave de un componente",
+      "not": {
+        "enum": [
+          "constructor",
+          "__defineGetter__",
+          "__defineSetter__",
+          "hasOwnProperty",
+          "__lookupGetter__",
+          "__lookupSetter__",
+          "isPrototypeOf",
+          "propertyIsEnumerable",
+          "toString",
+          "valueOf",
+          "__proto__",
+          "toLocaleString",
+          "prototype"
+        ]
+      }
     },
     "name": {
       "type": "string",
       "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
-      "maxLength": 32
+      "maxLength": 32,
+      "not": {
+        "enum": [
+          "constructor",
+          "__defineGetter__",
+          "__defineSetter__",
+          "hasOwnProperty",
+          "__lookupGetter__",
+          "__lookupSetter__",
+          "isPrototypeOf",
+          "propertyIsEnumerable",
+          "toString",
+          "valueOf",
+          "__proto__",
+          "toLocaleString",
+          "prototype"
+        ]
+      }
     },
     "expr": {
       "type": "string",
@@ -379,16 +460,17 @@
         "string",
         "number",
         "boolean"
-      ]
+      ],
+      "maxLength": 200
     },
     "point": {
       "type": "array",
       "prefixItems": [
         {
-          "type": "number"
+          "$ref": "#/$defs/coord"
         },
         {
-          "type": "number"
+          "$ref": "#/$defs/coord"
         }
       ],
       "minItems": 2,
@@ -399,11 +481,13 @@
       "prefixItems": [
         {
           "type": "number",
-          "exclusiveMinimum": 0
+          "exclusiveMinimum": 0,
+          "maximum": 100
         },
         {
           "type": "number",
-          "exclusiveMinimum": 0
+          "exclusiveMinimum": 0,
+          "maximum": 100
         }
       ],
       "minItems": 2,
@@ -413,13 +497,13 @@
       "type": "array",
       "prefixItems": [
         {
-          "type": "number"
+          "$ref": "#/$defs/coord"
         },
         {
-          "type": "number"
+          "$ref": "#/$defs/coord"
         },
         {
-          "type": "number"
+          "$ref": "#/$defs/coord"
         }
       ],
       "minItems": 3,
@@ -455,7 +539,7 @@
       ],
       "properties": {
         "name": {
-          "$ref": "#/$defs/text"
+          "$ref": "#/$defs/boardName"
         },
         "maker": {
           "type": "string",
@@ -470,13 +554,15 @@
           "items": {
             "type": "string",
             "maxLength": 100
-          }
+          },
+          "maxItems": 50
         },
         "sources": {
           "type": "array",
           "items": {
             "$ref": "#/$defs/text"
-          }
+          },
+          "maxItems": 50
         },
         "reconstructed": {
           "$ref": "#/$defs/text",
@@ -557,15 +643,16 @@
           "description": "Propiedades"
         },
         "x": {
-          "type": "number"
+          "$ref": "#/$defs/coord"
         },
         "z": {
-          "type": "number"
+          "$ref": "#/$defs/coord"
         },
         "h": {
           "type": "number",
           "minimum": 0,
-          "description": "Altura"
+          "description": "Altura",
+          "maximum": 20
         },
         "size": {
           "$ref": "#/$defs/positive2",
@@ -587,7 +674,8 @@
           "minItems": 1,
           "items": {
             "$ref": "#/$defs/piece"
-          }
+          },
+          "maxItems": 60
         }
       }
     },
@@ -684,7 +772,9 @@
         "args": {
           "type": "array",
           "items": {
-            "type": "number"
+            "type": "number",
+            "minimum": -200,
+            "maximum": 200
           },
           "minItems": 1,
           "maxItems": 8,
@@ -748,11 +838,13 @@
           "minItems": 2,
           "items": {
             "$ref": "#/$defs/point"
-          }
+          },
+          "maxItems": 40
         },
         "width": {
           "type": "number",
-          "exclusiveMinimum": 0
+          "exclusiveMinimum": 0,
+          "maximum": 100
         },
         "kind": {
           "enum": [
@@ -807,7 +899,14 @@
           "maxLength": 16
         },
         "label": {
-          "$ref": "#/$defs/point",
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -1000,
+            "maximum": 1000
+          },
+          "minItems": 2,
+          "maxItems": 2,
           "description": "Desplazamiento del texto en píxeles; sin él, [16, 4]"
         }
       }
@@ -854,7 +953,8 @@
             "items": {
               "$ref": "#/$defs/key"
             },
-            "description": "Componentes a los que se aplica. Sin él, a todos"
+            "description": "Componentes a los que se aplica. Sin él, a todos",
+            "maxItems": 150
           },
           "when": {
             "$ref": "#/$defs/expr"
@@ -863,7 +963,8 @@
             "$ref": "#/$defs/reading"
           }
         }
-      }
+      },
+      "maxItems": 300
     },
     "bench": {
       "type": "object",
@@ -878,8 +979,10 @@
         },
         "additionalProperties": {
           "$ref": "#/$defs/reading"
-        }
-      }
+        },
+        "maxProperties": 150
+      },
+      "maxProperties": 101
     },
     "fault": {
       "type": "object",
@@ -911,7 +1014,8 @@
           },
           "additionalProperties": {
             "$ref": "#/$defs/scalar"
-          }
+          },
+          "maxProperties": 100
         }
       }
     },
@@ -925,7 +1029,7 @@
       "description": "Placa con primario aislado. La zona de cada componente está en su campo zone (sin él, secundario)",
       "properties": {
         "split": {
-          "type": "number",
+          "$ref": "#/$defs/coord",
           "description": "Posición x de la barrera de aislamiento"
         },
         "gnd": {
@@ -961,13 +1065,15 @@
                 "minItems": 1,
                 "items": {
                   "$ref": "#/$defs/key"
-                }
+                },
+                "maxItems": 150
               },
               "when": {
                 "$ref": "#/$defs/expr"
               }
             }
-          }
+          },
+          "maxItems": 100
         },
         "zones": {
           "type": "array",
@@ -985,22 +1091,24 @@
                 "$ref": "#/$defs/text"
               },
               "x3d": {
-                "type": "number"
+                "$ref": "#/$defs/coord"
               },
               "x2d": {
-                "type": "number"
+                "$ref": "#/$defs/coord"
               },
               "width": {
                 "type": "number",
-                "exclusiveMinimum": 0
+                "exclusiveMinimum": 0,
+                "maximum": 100
               }
             }
-          }
+          },
+          "maxItems": 10
         },
         "slot": {
           "type": "array",
           "items": {
-            "type": "number"
+            "$ref": "#/$defs/coord"
           },
           "minItems": 4,
           "maxItems": 4,
@@ -1152,8 +1260,15 @@
               "kind": true,
               "id": {
                 "type": "string",
-                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
-                "description": "id del elemento donde se monta; por omisión lab-<id de la placa>"
+                "pattern": "^lab[A-Za-z0-9_-]{0,61}$",
+                "description": "id del elemento donde se monta: empieza por «lab» y no es de otro laboratorio del curso; por omisión lab-<id de la placa>",
+                "not": {
+                  "enum": [
+                    "labLin",
+                    "labTr",
+                    "labCon"
+                  ]
+                }
               }
             }
           }
@@ -1203,6 +1318,29 @@
           }
         }
       ]
+    },
+    "coord": {
+      "type": "number",
+      "minimum": -100,
+      "maximum": 100
+    },
+    "boardName": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/text"
+        }
+      ],
+      "properties": {
+        "es": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "en": {
+          "type": "string",
+          "maxLength": 200
+        }
+      }
     }
   }
 }

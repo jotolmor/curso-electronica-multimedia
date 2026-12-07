@@ -100,8 +100,10 @@ export async function uploadBoard(conn, text, { note = null, by = null } = {}) {
   await conn.beginTransaction();
   try {
     const name = doc.ficha.name;
+    // Con una versión ya publicada, el nombre no cambia al subir otra (sale en el catálogo): cambia al publicarla
     await conn.execute(
-      'INSERT INTO boards (slug, name_es, name_en) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE name_es = VALUES(name_es), name_en = VALUES(name_en)',
+      `INSERT INTO boards (slug, name_es, name_en) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE
+         name_es = IF(published_version IS NULL, VALUES(name_es), name_es), name_en = IF(published_version IS NULL, VALUES(name_en), name_en)`,
       [doc.id, name.es, name.en ?? null]);
     const [[board]] = await conn.execute('SELECT id FROM boards WHERE slug = ? FOR UPDATE', [doc.id]);
     const [[last]] = await conn.execute('SELECT version, hash FROM board_versions WHERE board_id = ? ORDER BY version DESC LIMIT 1', [board.id]);

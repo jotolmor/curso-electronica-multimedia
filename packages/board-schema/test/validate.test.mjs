@@ -128,3 +128,47 @@ test('práctica: bloques como datos, un solo laboratorio y enlaces https', () =>
   }
   rejects(practice([{ kind: 'lab' }, { kind: 'html', text: tx('<b>no</b>') }]), /^practice\/blocks\/1/);
 });
+
+test('límites: una placa no puede colgar la pestaña', () => {
+  const many = n => Object.fromEntries(Array.from({ length: n }, (_, i) => ['x' + i, 'on']));
+  rejects(d => { Object.assign(d.vars, many(101)); }, /^vars: /);
+  rejects(d => { Object.assign(d.conditions, many(101)); }, /^conditions: /);
+  rejects(d => { for (let i = 0; i < 15; i++) d.vars['x' + i] = Array(700).fill('1').join('+'); }, /^vars: .*caracteres/);
+  rejects(d => { d.size = [1e9, 4]; }, /^size\/0: /);
+  rejects(d => { d.size = [10, 50]; }, /^size: /);
+  rejects(d => { d.nets[0].path[0] = [1e9, 0]; }, /^nets\/0\/path\/0\/0: /);
+  rejects(d => { d.nets[0].path = Array(1000).fill([0, 0]); }, /^nets\/0\/path: /);
+  rejects(d => { d.parts[0].x = -1e9; }, /^parts\/0\/x: /);
+  rejects(d => { d.pads = Array(10000).fill([0, 0]); }, /^pads: /);
+  const shape = piece => d => { d.parts[1].shape = [{ mat: 'metal', ...piece }]; };
+  rejects(shape({ type: 'sphere', args: [1, 100, 100] }), /\/args: /);
+  rejects(shape({ type: 'torus', args: [1, 1, 100] }), /\/args: /);
+  rejects(shape({ type: 'cylinder', args: [1, 1, 1, 100] }), /\/args: /);
+  rejects(shape({ type: 'box', args: [1e9, 1, 1] }), /\/args/);
+  rejects(d => { d.parts[1].shape = Array(50).fill({ type: 'box', args: [1, 1, 1], mat: 'metal' }); d.parts.push(...Array.from({ length: 20 }, (_, i) => ({ ...d.parts[1], k: 'z' + i }))); }, /^parts: .*piezas/);
+});
+
+test('nombres de Object.prototype prohibidos', () => {
+  for (const n of ['__proto__', 'constructor', 'prototype', 'toString']) {
+    const put = field => d => { d[field] = JSON.parse(`{${JSON.stringify(n)}: ${field === 'faultVars' || field === 'state' ? 'true' : '"on"'}}`); };
+    for (const field of ['vars', 'conditions', 'faultVars', 'state']) rejects(put(field), new RegExp(`^${field}`));
+  }
+  rejects(d => { d.parts[0].k = 'constructor'; }, /^parts\/0\/k: /);
+  rejects(d => { d.faults[0].id = 'prototype'; }, /^faults\/0\/id: /);
+});
+
+test('id del bloque lab: no puede pisar elementos del sitio', () => {
+  const lab = id => d => { d.practice = { title: { es: 't' }, blocks: [{ kind: 'lab', id }] }; };
+  for (const id of ['tip', 'modelos', 'labLin', 'labTr', 'labCon']) rejects(lab(id), /^practice\/blocks\/0\/id/);
+});
+
+test('nombre de la placa: cabe en la base', () => {
+  rejects(d => { d.ficha.name.es = 'x'.repeat(201); }, /^ficha\/name\/es: /);
+  rejects(d => { d.ficha.name.en = 'x'.repeat(201); }, /^ficha\/name\/en: /);
+});
+
+test('expresiones y plantillas se evalúan con el estado inicial y con cada avería', () => {
+  rejects(d => { d.vars.vled = "'a' * 2"; d.status = [{ label: { es: 'V' }, value: [{ text: { es: '{vled}' } }] }]; }, /^status\/0\/value\/0.*número/);
+  rejects(d => { d.vars.vled = "f == 'm1' ? round('x') : 0"; }, /^vars\/vled: .*número/);
+  rejects(d => { d.out[''].r1 = '{on}'; }, /^out\/\/r1: .*nombres/);
+});

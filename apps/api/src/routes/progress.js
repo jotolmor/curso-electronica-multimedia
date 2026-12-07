@@ -7,7 +7,7 @@ const slug = { type: 'string', pattern: '^[\\w-]{1,64}$' };
 
 export default async function progress(app) {
   const { db } = app;
-  app.addHook('preHandler', requireUser);
+  app.addHook('onRequest', requireUser);
 
   async function current(userId) {
     const [rows] = await db.execute('SELECT lesson_slug, completed_at FROM lesson_progress WHERE user_id = ? AND completed = 1', [userId]);

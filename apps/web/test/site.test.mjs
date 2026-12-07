@@ -69,11 +69,11 @@ test('la práctica 18 con las placas privadas', { skip }, async () => {
 });
 
 test('el sitio que se publica no lleva las placas privadas', { skip }, () => {
-  const terms = fs.readFileSync(path.join(PRIVATE, 'check-terms.txt'), 'utf8').split('\n').map(t => t.trim()).filter(t => t && !t.startsWith('#'));
+  const terms = fs.readFileSync(path.join(PRIVATE, 'check-terms.txt'), 'utf8').split('\n').map(t => t.trim().toLowerCase()).filter(t => t && !t.startsWith('#'));
   const count = dir => {
     const text = fs.readdirSync(dir, { recursive: true, withFileTypes: true }).filter(f => f.isFile())
       .map(f => fs.readFileSync(path.join(f.parentPath, f.name), 'utf8')).join('\n');
-    return terms.filter(t => text.includes(t)).length;
+    return terms.filter(t => text.toLowerCase().includes(t)).length;
   };
   assert.ok(count(PRIVATE_SITE) > 10, 'los términos se buscan bien');
   assert.equal(count(DIST), 0);

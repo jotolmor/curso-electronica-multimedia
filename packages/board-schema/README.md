@@ -10,6 +10,8 @@ const { ok, errors } = validate(documento); // errors: [{ path: 'parts/3/shape/0
 
 - `board.schema.json`: el esquema (JSON Schema 2020-12). Cada campo lleva su descripción.
 - `validate(doc)` comprueba el esquema y además lo que el esquema no puede: que las referencias entre campos existen (componentes, averías, condiciones, interruptores, materiales), que cada expresión y plantilla se entiende y solo usa nombres definidos, que ninguna variable o condición depende de sí misma y que las formas de biblioteca reciben parámetros válidos.
+- También ejecuta las expresiones y plantillas con el estado inicial y con todos los interruptores puestos, sin avería y con cada una.
+- Límites: 150 componentes, 100 averías, 300 pistas, 100 variables y 100 condiciones (20 000 caracteres entre todas), 600 piezas 3D de hasta 64 segmentos, coordenadas entre −100 y 100, placa de hasta 60 × 60 y nombre de 200 caracteres. Los nombres de `Object.prototype` (`__proto__`, `constructor`, `prototype`…) no se admiten.
 - `test/minima.json` es la placa válida más pequeña: sirve de ejemplo de casi todos los campos.
 
 ## Textos
@@ -59,7 +61,7 @@ Las **plantillas** son textos con expresiones entre llaves: `"{round(v)} V"`. So
 | `table` | `head` (columnas) y `rows`, con tantas celdas por fila como columnas |
 | `warning` | `text` y, opcional, `title` (en negrita) |
 | `tip` | `text` |
-| `lab` | Donde se monta el laboratorio; `id` opcional (por omisión `lab-<id de la placa>`). Exactamente uno |
+| `lab` | Donde se monta el laboratorio; `id` opcional, que empieza por `lab` y no es de otro laboratorio del curso (por omisión `lab-<id de la placa>`; si está ocupado, el sitio da otro). Exactamente uno |
 | `sources` | `links` (`text` y `url`, solo `https://`) y `note` opcional. Se pinta «Fuentes consultadas: …» |
 
 Todos los textos son `{ es, en }`. Sin `practice`, la práctica 18 muestra el nombre de la placa y su laboratorio.

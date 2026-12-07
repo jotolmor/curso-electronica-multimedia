@@ -5,7 +5,7 @@
 import { createRequire } from 'node:module';
 import Ajv2020 from 'ajv/dist/2020.js';
 import localize from 'ajv-i18n/localize/es/index.js';
-import { parse, parseTemplate } from '@curso/board-engine/expr';
+import { parse, parseTemplate, scope } from '@curso/board-engine/expr';
 import { SHAPES } from '@curso/board-engine/shapes';
 
 const schema = createRequire(import.meta.url)('../board.schema.json');
@@ -19,6 +19,10 @@ const ENGINE_STATE = ['f', 'mode', 'sel', 'blk', 'rp', 'bp', 'act', 'ext', 'hold
 
 const LANGS = ['es', 'en'];
 
+/* Topes que el esquema no puede expresar: el laboratorio recalcula las expresiones y dibuja las piezas en cada fotograma */
+const MAX_EXPR_TOTAL = 20000; // caracteres de todas las variables y condiciones juntas
+const MAX_PIECES = 600; // piezas 3D básicas de toda la placa
+
 export function validate(doc) {
   if (!checkSchema(doc)) {
     localize(checkSchema.errors);
@@ -30,6 +34,7 @@ export function validate(doc) {
   const errors = [];
   const err = (path, message) => errors.push({ path, message });
   semantic(doc, err);
+  if (!errors.length) evaluate(doc, err); // solo con la placa ya coherente
   return { ok: errors.length === 0, errors };
 }
 
@@ -65,6 +70,9 @@ function semantic(doc, err) {
   }
   const part = (path, k) => { if (!parts.has(k)) err(path, `componente desconocido «${k}»`); };
   doc.seq.forEach((k, i) => part(`seq/${i}`, k));
+  if (doc.size[1] / doc.size[0] > 4) err('size', 'el fondo no puede pasar de cuatro veces el ancho');
+  const total = [...Object.values(doc.vars || {}), ...Object.values(doc.conditions)].reduce((n, src) => n + src.length, 0);
+  if (total > MAX_EXPR_TOTAL) err(doc.vars ? 'vars' : 'conditions', `las variables y condiciones suman más de ${MAX_EXPR_TOTAL} caracteres`);
 
   /* Estado y nombres. Cada nombre pertenece a una sola categoría. */
   const owner = new Map();
@@ -110,7 +118,7 @@ function semantic(doc, err) {
     for (const n of e.names) if (!owner.has(n)) err(path, `nombre desconocido «${n}»`);
     if (record) deps[record] = e.names;
   };
-  const template = (path, src) => {
+  const template = (path, src, constant) => {
     let e;
     try {
       e = parseTemplate(src);
@@ -119,20 +127,21 @@ function semantic(doc, err) {
       return;
     }
     for (const n of e.names) if (!owner.has(n)) err(path, `nombre desconocido «${n}»`);
+    if (constant && e.names.size) err(path, 'una lectura sin tensión no puede usar nombres');
   };
-  const text = (path, t) => LANGS.forEach(l => t[l] !== undefined && template(`${path}/${l}`, t[l]));
+  const text = (path, t, constant) => LANGS.forEach(l => t[l] !== undefined && template(`${path}/${l}`, t[l], constant));
   // El motor guarda las lecturas como «pantalla|explicación»: ninguna de las dos puede llevar «|»
   const bar = (path, s) => { if (s.includes('|')) err(path, 'una lectura no puede contener «|»'); };
-  const reading = (path, r) => {
+  const reading = (path, r, constant) => {
     if (typeof r === 'string') {
       bar(path, r);
-      return template(path, r);
+      return template(path, r, constant);
     }
     bar(`${path}/screen`, r.screen);
-    template(`${path}/screen`, r.screen);
+    template(`${path}/screen`, r.screen, constant);
     if (r.text) {
       LANGS.forEach(l => r.text[l] !== undefined && bar(`${path}/text/${l}`, r.text[l]));
-      text(`${path}/text`, r.text);
+      text(`${path}/text`, r.text, constant);
     }
   };
 
@@ -155,7 +164,7 @@ function semantic(doc, err) {
       if (f !== '' && !faults.has(f)) err(`${side}/${f}`, `avería desconocida «${f}»`);
       for (const [k, r] of Object.entries(table)) {
         part(`${side}/${f}/${k}`, k);
-        reading(`${side}/${f}/${k}`, r);
+        reading(`${side}/${f}/${k}`, r, true);
       }
     }
   }
@@ -193,6 +202,7 @@ function semantic(doc, err) {
 
   /* Formas 3D y animación */
   const materials = new Set(), pieces = new Set();
+  let count = 0;
   doc.parts.forEach((p, i) => p.shape.forEach((piece, j) => {
     const path = `parts/${i}/shape/${j}`;
     let list = [piece];
@@ -207,6 +217,7 @@ function semantic(doc, err) {
       if (problems.length) return;
       list = shape.pieces(piece.params || {}).map(x => ({ ...x, id: piece.id, visibleWhen: piece.visibleWhen }));
     }
+    count += list.length;
     for (const x of list) {
       checkArgs(path, x, err);
       const m = x.mat;
@@ -220,6 +231,7 @@ function semantic(doc, err) {
     }
     if (piece.id) pieces.add(piece.id); // varias piezas con el mismo id se animan juntas
   }));
+  if (count > MAX_PIECES) err('parts', `la placa tiene ${count} piezas 3D y el máximo son ${MAX_PIECES}`);
   (doc.effects || []).forEach((e, i) => {
     const isPiece = e.prop === 'visible';
     if (isPiece && !pieces.has(e.target)) err(`effects/${i}/target`, `no hay ninguna pieza con id «${e.target}»`);
@@ -229,10 +241,76 @@ function semantic(doc, err) {
 }
 
 const ARGS = { box: [3, 3], cyl: [2, 2], cylinder: [2, 8], torus: [2, 5], sphere: [1, 7] };
+/* Posiciones de args que son número de segmentos de la geometría: los triángulos crecen con su producto */
+const SEGMENTS = { cylinder: [3, 4], torus: [2, 3], sphere: [1, 2] };
+const MAX_SEGMENTS = 64;
 function checkArgs(path, x, err) {
   const [min, max] = ARGS[x.type];
   if (x.args.length < min || x.args.length > max) err(`${path}/args`, `${x.type} necesita de ${min} a ${max} números`);
   if (x.args.some(a => !Number.isFinite(a))) err(`${path}/args`, 'los argumentos deben ser números');
+  if (SEGMENTS[x.type]?.some(i => x.args[i] > MAX_SEGMENTS)) err(`${path}/args`, `${x.type} admite como mucho ${MAX_SEGMENTS} segmentos`);
+}
+
+/* Ejecuta las expresiones y plantillas como lo hará el motor, con los interruptores como empiezan y todos puestos,
+   sin avería y con cada una: así un error de tipos se ve al validar y no al abrir el laboratorio. */
+function evaluate(doc, err) {
+  const failed = new Set();
+  const attempt = (path, fn) => {
+    try {
+      return fn();
+    } catch (error) {
+      if (!failed.has(path)) err(path, `${error.message} (al evaluarla)`);
+      failed.add(path);
+      return undefined;
+    }
+  };
+  const defs = {};
+  for (const [k, src] of Object.entries({ ...doc.vars, ...doc.conditions })) if (k !== 'no') defs[k] = parse(src);
+  const faultVars = doc.faultVars || {};
+  const compile = (path, src) => ({ path, e: parse(src) });
+  const templates = (path, t) => LANGS.filter(l => t[l] !== undefined).map(l => ({ path: `${path}/${l}`, e: parseTemplate(t[l]) }));
+  const rules = (path, list = []) => list.map((r, i) => ({
+    parts: r.parts && new Set(r.parts),
+    when: r.when && compile(`${path}/${i}/when`, r.when),
+    show: typeof r.show === 'string'
+      ? [{ path: `${path}/${i}/show`, e: parseTemplate(r.show) }]
+      : r.show ? [{ path: `${path}/${i}/show/screen`, e: parseTemplate(r.show.screen) }, ...templates(`${path}/${i}/show/text`, r.show.text || {})] : [],
+  }));
+  const lists = [
+    rules('readings/dc', doc.readings.dc), rules('readings/ac', doc.readings.ac),
+    rules('readings/across/dc', doc.readings.across?.dc), rules('readings/across/ac', doc.readings.across?.ac),
+  ];
+  const status = (doc.status || []).map((s, i) => s.value.map((v, j) => ({
+    when: v.when && compile(`status/${i}/value/${j}/when`, v.when), show: templates(`status/${i}/value/${j}/text`, v.text),
+  })));
+  const always = [
+    compile('live', doc.live),
+    ...Object.keys(defs).map(k => compile(`${Object.hasOwn(doc.vars || {}, k) ? 'vars' : 'conditions'}/${k}`, k)),
+    ...(doc.bulk ? [compile('bulk/feeds', doc.bulk.feeds), compile('bulk/tau', doc.bulk.tau)] : []),
+    ...(doc.isolation?.hot || []).map((r, i) => compile(`isolation/hot/${i}/when`, r.when)),
+    ...(doc.effects || []).map((e, i) => compile(`effects/${i}/value`, e.value)),
+    ...doc.parts.flatMap((p, i) => p.shape.flatMap((x, j) => (x.visibleWhen ? [compile(`parts/${i}/shape/${j}/visibleWhen`, x.visibleWhen)] : []))),
+  ];
+
+  const on = Object.fromEntries(Object.keys(doc.state).map(k => [k, true]));
+  for (const f of [{ id: '' }, ...doc.faults]) {
+    for (const S of [{ ...doc.state, v: 0 }, { ...doc.state, ...on, v: doc.bulk?.volts ?? 0 }]) {
+      const values = { ...faultVars, ...f.set, ...S, f: f.id, time: 0 };
+      const get = scope(defs, name => (Object.hasOwn(values, name) ? values[name] : undefined));
+      const done = new Map(); // cada condición de regla, una vez por estado
+      const run = x => {
+        if (!done.has(x)) done.set(x, attempt(x.path, () => x.e.run(get)));
+        return done.get(x);
+      };
+      always.forEach(run);
+      for (const list of lists) {
+        for (const { k } of doc.parts) {
+          list.find(r => (!r.parts || r.parts.has(k)) && (!r.when || run(r.when)))?.show.forEach(run);
+        }
+      }
+      for (const value of status) value.find(v => !v.when || run(v.when))?.show.forEach(run);
+    }
+  }
 }
 
 /* Una variable o condición no puede depender de sí misma, ni directa ni indirectamente */

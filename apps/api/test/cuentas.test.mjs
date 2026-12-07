@@ -63,9 +63,10 @@ test('registro, verificación del correo y acceso', { skip }, async () => {
   assert.equal(u.email_verified_at, null);
   assert.ok(u.age_confirmed_at instanceof Date && u.privacy_version);
 
-  // Sin verificar no se entra
+  // Sin verificar no se entra, y el error no se distingue del de una contraseña mala
   const antes = await c.post('/auth/login', { email: 'ana@prueba.es', password: 'contraseña segura' });
-  assert.equal(antes.json.error.codigo, 'correo_sin_verificar');
+  assert.equal(antes.status, 401);
+  assert.equal(antes.json.error.codigo, 'credenciales_incorrectas');
   // El enlace, con la contraseña elegida al registrarse, verifica y abre sesión; solo sirve una vez
   const token = tokenFrom(ctx.outbox, 'ana@prueba.es', 'verificar');
   assert.equal((await c.post('/auth/verify', { token, password: 'otra contraseña' })).json.error.codigo, 'contrasena_incorrecta');

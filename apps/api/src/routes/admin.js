@@ -12,7 +12,8 @@ const MAX_DOCUMENT = 2 * 1024 * 1024;
 
 export default async function admin(app) {
   const { db } = app;
-  app.addHook('preHandler', requireAdmin);
+  // En onRequest: sin permiso no se llega a leer el cuerpo
+  app.addHook('onRequest', requireAdmin);
 
   async function boardOf(s) {
     const [[b]] = await db.execute(
@@ -35,6 +36,7 @@ export default async function admin(app) {
   /* Sube una versión nueva. documento: el texto JSON de la placa, tal como se guardará. Una placa nueva queda en borrador. */
   app.post('/admin/boards', {
     bodyLimit: MAX_DOCUMENT + 4096,
+    config: { rateLimit: { max: app.config.limits?.upload ?? 30, timeWindow: '1 minute' } },
     schema: {
       body: {
         type: 'object', additionalProperties: false, required: ['documento'],
@@ -87,9 +89,12 @@ export default async function admin(app) {
     schema: { ...params, body: { type: 'object', additionalProperties: false, required: ['version'], properties: { version: { type: 'integer', minimum: 1 } } } },
   }, async request => {
     const b = await boardOf(request.params.slug);
-    const [[v]] = await db.execute('SELECT version FROM board_versions WHERE board_id = ? AND version = ?', [b.id, request.body.version]);
+    const [[v]] = await db.execute('SELECT version, document FROM board_versions WHERE board_id = ? AND version = ?', [b.id, request.body.version]);
     if (!v) throw new ApiError(404, 'no_encontrado', 'No existe esa versión.');
-    await db.execute("UPDATE boards SET published_version = ?, status = 'publicada' WHERE id = ?", [v.version, b.id]);
+    // El nombre del catálogo es el de la versión publicada
+    const { name } = JSON.parse(v.document).ficha;
+    await db.execute("UPDATE boards SET published_version = ?, status = 'publicada', name_es = ?, name_en = ? WHERE id = ?",
+      [v.version, name.es, name.en ?? null, b.id]);
     return summary(await boardOf(b.slug));
   });
 

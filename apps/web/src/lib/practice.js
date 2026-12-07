@@ -10,10 +10,18 @@ function el(tag, props = {}, ...children) {
   return e;
 }
 
-/* Id del elemento donde se monta el laboratorio de la placa */
-export const labId = doc => doc.practice?.blocks.find(b => b.kind === 'lab')?.id ?? 'lab-' + doc.id;
+/* Id del elemento donde se monta el laboratorio de la placa: el del documento si empieza por «lab» y está libre; si
+   no, uno propio. taken: los ya dados a otras placas que todavía no están en la página. */
+function labId(doc, taken) {
+  const wanted = doc.practice?.blocks.find(b => b.kind === 'lab')?.id;
+  const free = id => !taken.has(id) && !document.getElementById(id);
+  let id = wanted?.startsWith('lab') && free(wanted) ? wanted : 'lab-' + doc.id;
+  for (let n = 2; !free(id); n++) id = `lab-${doc.id}-${n}`;
+  taken.add(id);
+  return id;
+}
 
-function block(b, doc) {
+function block(b, lab) {
   switch (b.kind) {
     case 'paragraph': return el('p', b.small ? { className: 'small' } : {}, tx(b.text));
     case 'table': return el('div', { className: 'tw' }, el('table', {},
@@ -21,7 +29,7 @@ function block(b, doc) {
       ...b.rows.map(r => el('tr', {}, ...r.map(c => el('td', {}, tx(c)))))));
     case 'warning': return el('div', { className: 'warn' }, b.title && el('b', {}, tx(b.title)), b.title && ' ', tx(b.text));
     case 'tip': return el('div', { className: 'tip' }, tx(b.text));
-    case 'lab': return el('div', { className: 'sim', id: labId(doc) });
+    case 'lab': return lab;
     case 'sources': {
       const links = b.links.filter(l => /^https:\/\//.test(l.url)).map(l => el('a', { href: l.url, rel: 'noopener' }, tx(l.text)));
       const list = links.flatMap((a, i) => (i === 0 ? [a] : [i === links.length - 1 ? t(' y ') : ', ', a]));
@@ -31,8 +39,9 @@ function block(b, doc) {
   }
 }
 
-/* Los elementos de la práctica de una placa, empezando por su título */
-export function practiceOf(doc) {
+/* La práctica de una placa: { nodes, empezando por su título; lab, el elemento donde montar el laboratorio } */
+export function practiceOf(doc, taken) {
   const p = doc.practice ?? { title: doc.ficha.name, blocks: [{ kind: 'lab' }] };
-  return [el('h3', {}, tx(p.title)), ...p.blocks.map(b => block(b, doc)).filter(Boolean)];
+  const lab = el('div', { className: 'sim', id: labId(doc, taken) });
+  return { nodes: [el('h3', {}, tx(p.title)), ...p.blocks.map(b => block(b, lab)).filter(Boolean)], lab };
 }

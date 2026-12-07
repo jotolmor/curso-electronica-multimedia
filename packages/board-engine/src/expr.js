@@ -25,6 +25,14 @@ const FUNCTIONS = {
 };
 export const FUNCTION_NAMES = Object.keys(FUNCTIONS);
 
+/* Tamaño máximo de una cadena y del texto de una plantilla: sin él, s = s + s agota la memoria de la pestaña */
+export const MAX_STRING = 1000;
+export const MAX_TEXT = 10000;
+function short(s, max) {
+  if (s.length > max) throw new ExprError(`Texto demasiado largo (más de ${max} caracteres)`);
+  return s;
+}
+
 function num(x) {
   if (typeof x !== 'number') throw new ExprError('Se esperaba un número y llegó ' + JSON.stringify(x));
   return x;
@@ -182,7 +190,7 @@ function compile(n, names) {
         case 'in': return get => r(get).includes(l(get));
         case '+': return get => {
           const a = l(get), b = r(get);
-          return typeof a === 'string' || typeof b === 'string' ? String(a) + String(b) : num(a) + num(b);
+          return typeof a === 'string' || typeof b === 'string' ? short(String(a) + String(b), MAX_STRING) : num(a) + num(b);
         };
         case '-': return get => num(l(get)) - num(r(get));
         case '*': return get => num(l(get)) * num(r(get));
@@ -231,20 +239,24 @@ export function parseTemplate(source) {
     i = j + 1;
   }
   if (text) parts.push(text);
-  const run = get => parts.map(p => (typeof p === 'string' ? p : String(p.run(get)))).join('');
+  const run = get => parts.reduce((out, p) => short(out + (typeof p === 'string' ? p : String(p.run(get))), MAX_TEXT), '');
   return { source, names, run };
 }
 
 /* Espacio de nombres: valores fijos y definiciones perezosas (variables y condiciones), con detección de ciclos.
+   Cada definición se calcula una sola vez mientras viva el get devuelto: hay que pedir otro cuando cambie el estado.
    defs: { nombre: expresión analizada }. base(nombre) da los valores del estado, o undefined. */
 export function scope(defs, base) {
-  const busy = new Set();
+  const busy = new Set(), memo = new Map();
   return function get(name) {
     if (Object.hasOwn(defs, name)) {
+      if (memo.has(name)) return memo.get(name);
       if (busy.has(name)) throw new ExprError(`«${name}» depende de sí mismo`);
       busy.add(name);
       try {
-        return defs[name].run(get);
+        const value = defs[name].run(get);
+        memo.set(name, value);
+        return value;
       } finally {
         busy.delete(name);
       }

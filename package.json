@@ -19,7 +19,7 @@
     "check-private": "node tools/check-private.mjs",
     "db:crear": "node tools/db-create.mjs",
     "db:lecciones": "node tools/lecciones-db.mjs",
-    "test": "npm run check-private && npm run build && npm run build:privado && node --test tools/check-private.test.mjs tools/traducciones.test.mjs tools/db.test.mjs apps/api/test/cuentas.test.mjs apps/api/test/limites.test.mjs apps/api/test/placas.test.mjs packages/board-engine/test/expr.test.mjs packages/board-schema/test/validate.test.mjs packages/board-schema/test/boards.test.mjs apps/web/test/cuenta.test.mjs apps/web/test/placas-api.test.mjs apps/web/test/site.test.mjs apps/web/test/lessons.test.mjs apps/web/test/ingles.test.mjs apps/web/test/legal.test.mjs apps/web/test/visual.test.mjs apps/web/test/lab.test.mjs packages/board-engine/test/readings.test.mjs"
+    "test": "npm run check-private && npm run build && npm run build:privado && node --test tools/check-private.test.mjs tools/traducciones.test.mjs tools/db.test.mjs apps/api/test/cuentas.test.mjs apps/api/test/limites.test.mjs apps/api/test/placas.test.mjs apps/api/test/seguridad.test.mjs packages/board-engine/test/expr.test.mjs packages/board-schema/test/validate.test.mjs packages/board-schema/test/boards.test.mjs apps/web/test/cuenta.test.mjs apps/web/test/placas-api.test.mjs apps/web/test/site.test.mjs apps/web/test/lessons.test.mjs apps/web/test/ingles.test.mjs apps/web/test/legal.test.mjs apps/web/test/visual.test.mjs apps/web/test/lab.test.mjs packages/board-engine/test/readings.test.mjs"
   },
   "devDependencies": {
     "mysql2": "^3.26.1",

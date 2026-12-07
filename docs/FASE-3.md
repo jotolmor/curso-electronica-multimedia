@@ -96,7 +96,18 @@ Hecho, a falta de los datos del titular y de la revisión profesional.
 
 ### 7. Revisión de seguridad y cierre
 
-Primera revisión de los pasos 0 a 3 hecha y corregida. Se repite al final con todo.
+Hecho. Revisión final de la API, del sitio y del repositorio, sin hallazgos críticos; lo corregido tiene prueba (`apps/api/test/seguridad.test.mjs` y las de `board-schema`).
+
+Queda para la fase 4, al desplegar:
+
+- Nginx: `API_PROXY=1` y `X-Forwarded-For $remote_addr` (con el proxy de Cloudflare, además `real_ip`); puerto de la API cerrado al exterior; `client_max_body_size` algo por encima de 2 MB solo en la subida de placas; TLS y HSTS.
+- Un solo proceso en PM2 (los límites viven en memoria) y `NODE_ENV=production`.
+- MySQL sin acceso externo, con un usuario para la API sin permisos de esquema y otro para las migraciones.
+- `tools/limpieza.mjs` a diario, rotación y plazo de los registros y copias cifradas (y reflejarlo en la política de privacidad).
+- Brevo: envío real, SPF, DKIM y DMARC, sin seguimiento de enlaces.
+- Cloudflare Pages: `_headers` con CSP (`frame-ancestors 'none'`), probada antes como solo informe; los scripts en línea necesitan su hash. Sin analítica ni funciones que inyecten scripts.
+
+Por decidir: si tras restablecer la contraseña no se abre sesión sola, si se pregunta antes de importar el progreso de un equipo compartido y si las sesiones de administrador duran menos.
 
 - Revisión de las rutas: que nadie lea ni cambie lo de otro, entradas validadas, errores sin detalles internos, sin claves en el repositorio.
 - `README.md`, `CLAUDE.md`, `db/README.md` y `apps/api/README.md` al día.
