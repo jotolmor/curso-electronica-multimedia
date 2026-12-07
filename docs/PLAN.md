@@ -101,4 +101,4 @@ Unos 10 € al mes sin IVA: Hetzner CX23 (~6 €), copias (~1–2 €), dominio 
 3. Cuentas y progreso. Puerta: privacidad y aviso legal revisados.
 4. Lanzamiento. Puerta: abierto al público.
 
-Después: pago con Stripe Billing, contenido protegido y certificados.
+**Cambio (2026-12-07):** el curso será siempre gratuito, con donaciones voluntarias. Se descartan el pago con Stripe Billing y el contenido protegido, y con ellos lo que este plan prepara para el pago.

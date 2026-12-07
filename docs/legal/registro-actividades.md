@@ -57,3 +57,15 @@ Borrador pendiente de revisión profesional. Fecha: 2026-12-07. Política de pri
 - Cada usuario accede solo a lo suyo; administración restringida por rol.
 - Errores sin detalles internos; claves fuera del repositorio.
 - Pendiente de desplegar (fase 4): tarea diaria `tools/limpieza.mjs`, cifrado y plazo de las copias de seguridad, rotación de registros, acceso al servidor y procedimiento de brechas (arts. 33 y 34).
+
+## Donaciones voluntarias (al activar el botón de Ko-fi)
+
+| Apartado | Contenido |
+|---|---|
+| Fines | Gestionar las donaciones y cumplir obligaciones contables y fiscales |
+| Base jurídica | [pendiente: base jurídica de las donaciones] |
+| Interesados | Quien dona |
+| Datos | Los que comunique Ko-fi o el proveedor de pago: nombre, correo, mensaje e importe |
+| Destinatarios | Ko-fi y el proveedor de pago, como responsables propios; Administración, por obligación legal |
+| Transferencias internacionales | [pendiente: según Ko-fi y el proveedor de pago] |
+| Plazos de supresión | [pendiente: plazo contable y fiscal] |

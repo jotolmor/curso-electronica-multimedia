@@ -114,7 +114,7 @@ export async function tourLessons(browser, target, start) {
     // El índice sin el cambio de idioma ni los enlaces legales, que la página original no tiene
     const nav = () => {
       const copy = document.querySelector('nav').cloneNode(true);
-      copy.querySelectorAll('a[data-lang], [data-legal]').forEach(a => {
+      copy.querySelectorAll('a[data-lang], [data-legal], [data-apoyo]').forEach(a => {
         if (a.nextSibling?.nodeType === 3 && !a.nextSibling.textContent.trim()) a.nextSibling.remove();
         a.remove();
       });
