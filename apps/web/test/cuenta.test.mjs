@@ -73,7 +73,6 @@ async function open(start = '/') {
     field: (label, value) => account.getByLabel(label, { exact: true }).fill(value),
     press: name => account.getByRole('button', { name, exact: true }).click(),
     go: hash => page.evaluate(h => { location.hash = h; }, hash),
-    heading: () => account.locator('h2').textContent(),
     waitText: (selector, text) => until(async () => (await page.locator(selector).first().textContent().catch(() => '')).includes(text), text),
     mark: async id => {
       await openLesson(page, id);
@@ -89,7 +88,7 @@ test('registro, confirmación y progreso guardado en el servidor y visto desde o
   await a.mark('fundamentos');
 
   await a.link.click();
-  assert.equal(await a.heading(), 'Entrar');
+  await a.waitText('#cuenta h2', 'Entrar'); // la vista cambia con hashchange, después del clic
   await a.account.getByRole('link', { name: 'Crear una cuenta' }).click();
   await a.field('Correo electrónico', 'eva@prueba.es');
   await a.field('Contraseña (10 caracteres o más)', PASSWORD);
@@ -100,7 +99,7 @@ test('registro, confirmación y progreso guardado en el servidor y visto desde o
 
   // El enlace del correo, con la contraseña: entra, y el token sale de la dirección
   await a.go('cuenta/verificar/' + await mail('eva@prueba.es', 'verificar'));
-  assert.equal(await a.heading(), 'Confirmar la cuenta');
+  await a.waitText('#cuenta h2', 'Confirmar la cuenta'); // la vista cambia con hashchange, después del clic
   await a.field('Contraseña', PASSWORD);
   await a.press('Confirmar');
   await a.waitText('#cuenta h2', 'Tu cuenta');
@@ -155,7 +154,7 @@ test('registro, confirmación y progreso guardado en el servidor y visto desde o
   // Salir: el progreso se queda en el navegador
   await a.press('Cerrar sesión');
   await a.waitText('#cuenta', 'Has cerrado la sesión.');
-  assert.equal(await a.heading(), 'Entrar');
+  await a.waitText('#cuenta h2', 'Entrar'); // la vista cambia con hashchange, después del clic
   assert.equal(await a.link.textContent(), 'Entrar o registrarse');
   assert.equal(await a.page.textContent('#ptxt'), '1 de 18 lecciones completadas');
 
@@ -203,7 +202,7 @@ test('errores de acceso: datos malos y cuenta sin confirmar', { skip }, async ()
   await a.press('Entrar');
   await a.waitText('#cuenta .msg.ko', 'Antes de entrar, confirma tu correo');
   await a.account.getByRole('link', { name: 'Pedir otro enlace' }).click();
-  assert.equal(await a.heading(), 'Pedir otro enlace');
+  await a.waitText('#cuenta h2', 'Pedir otro enlace'); // la vista cambia con hashchange, después del clic
   // Un enlace que no vale
   await a.go('cuenta/verificar/' + 'x'.repeat(43));
   await a.field('Contraseña', PASSWORD);
