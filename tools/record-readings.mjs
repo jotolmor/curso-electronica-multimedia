@@ -6,6 +6,7 @@
 //   node tools/record-readings.mjs --desde <html|carpeta> --sobrescribir [placa...]
 //                                                                  graba desde otra copia, por ejemplo apps/web/dist,
 //                                                                  cuando el motor cambia a propósito lo que se lee
+//                                                                  (sin placas nombradas, solo las públicas)
 //
 // Una grabación existente no se cambia salvo con --sobrescribir: es la referencia de toda la fase 1.
 import fs from 'node:fs';
@@ -18,7 +19,9 @@ const { values, positionals } = parseArgs({
   allowPositionals: true,
   options: { comparar: { type: 'string' }, desde: { type: 'string' }, sobrescribir: { type: 'boolean' } },
 });
-const boards = [...PUBLIC_BOARDS, ...privateBoards()].filter(b => !positionals.length || positionals.includes(b.nombre));
+// Con --desde y sin placas nombradas, solo las públicas: las privadas no están en las copias públicas
+const boards = [...PUBLIC_BOARDS, ...privateBoards()]
+  .filter(b => (positionals.length ? positionals.includes(b.nombre) : !(values.desde && b.privada)));
 if (!boards.length) throw new Error('Ninguna placa con ese nombre.');
 
 const browser = await launch();
