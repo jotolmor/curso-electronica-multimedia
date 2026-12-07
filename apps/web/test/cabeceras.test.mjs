@@ -46,8 +46,10 @@ async function open(options = {}) {
   await context.addInitScript(() => document.addEventListener('securitypolicyviolation',
     e => window.violacion(`${e.violatedDirective} ${e.blockedURI} ${e.sourceFile}:${e.lineNumber} en ${location.pathname}`)));
   const page = await context.newPage();
+  // Chromium sin Web Bluetooth (Linux) no reconoce «bluetooth» en Permissions-Policy; Chrome en Windows,
+  // macOS y Android sí, y ahí la cabecera lo bloquea: se deja y se ignora ese aviso
   page.on('console', m => {
-    if (['error', 'warning'].includes(m.type()) && !/GPU stall|GL Driver|swiftshader|Service Worker registration blocked by Playwright/i.test(m.text())) errors.push(m.type() + ': ' + m.text());
+    if (['error', 'warning'].includes(m.type()) && !/GPU stall|GL Driver|swiftshader|Service Worker registration blocked by Playwright|Unrecognized feature: 'bluetooth'/i.test(m.text())) errors.push(m.type() + ': ' + m.text());
   });
   page.on('pageerror', e => errors.push('excepción: ' + e.message));
   return { context, page, errors };
