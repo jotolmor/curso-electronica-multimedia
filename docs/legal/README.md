@@ -40,3 +40,7 @@ Borradores sin revisión profesional (puerta 7 de `docs/FASE-3.md`). Textos del 
 ## Al cambiar la política
 
 Actualizar la fecha del texto y `PRIVACY_VERSION` en `apps/api/src/config.js` a la vez.
+
+## Donaciones (Ko-fi)
+
+Revisar antes de activar el botón: fiscalidad de las donaciones recibidas, si cambian las obligaciones del artículo 10 de la LSSI, base jurídica y plazos de la actividad de tratamiento, y que ningún texto las presente como deducibles.

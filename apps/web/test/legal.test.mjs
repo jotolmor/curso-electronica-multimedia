@@ -46,6 +46,21 @@ for (const [lang, base] of [['es', '/'], ['en', '/en/']]) {
   });
 }
 
+test('el botón de Ko-fi solo sale con su dirección', async () => {
+  const site = path.join(os.tmpdir(), 'curso-sitio-apoyo');
+  process.env.KOFI_URL = 'https://ko-fi.com/ejemplo';
+  try {
+    await buildWithApi(site);
+  } finally {
+    delete process.env.KOFI_URL;
+  }
+  for (const base of ['', 'en']) {
+    const html = fs.readFileSync(path.join(site, base, 'index.html'), 'utf8');
+    assert.match(html, /<a class="apoyo" data-apoyo href="https:\/\/ko-fi\.com\/ejemplo" target="_blank" rel="noopener noreferrer">/);
+    assert.doesNotMatch(fs.readFileSync(path.join(DIST, base, 'index.html'), 'utf8'), /__KOFI__|ko-fi\.com\/ejemplo/);
+  }
+});
+
 test('el registro enlaza la política de privacidad de su idioma', async () => {
   const site = path.join(os.tmpdir(), 'curso-sitio-legal');
   await buildWithApi(site);

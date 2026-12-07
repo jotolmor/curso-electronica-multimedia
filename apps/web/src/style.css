@@ -33,7 +33,7 @@ code,.v{font-family:var(--mono);font-size:.92em}
 .sim{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;margin:16px 0}
 .sim h4{margin:0 0 10px;font:600 13px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
-.row label{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:3px}
+.row label{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:3px;min-width:0;max-width:100%}
 input[type=number],select{font:15px var(--mono);padding:6px 8px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);width:120px}
 input[type=range]{width:160px;accent-color:var(--accent)}
 .out{font:600 17px var(--mono);margin-top:12px;color:var(--ink)} .out span{color:var(--accent)}
@@ -83,9 +83,10 @@ main.legal{max-width:800px;margin:0 auto} .legal-top{display:flex;flex-wrap:wrap
 button.danger{background:var(--warn);border-color:var(--warn);color:var(--panel)}
 .sessions{list-style:none;padding:0}.sessions li{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);max-width:none}
 @media (max-width:800px){.shell{grid-template-columns:1fr}nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);max-height:46vh}main{padding:20px 16px 60px}h1{font-size:30px}h2{font-size:25px}}
+nav a.apoyo{display:block;margin-top:14px;border:1px solid var(--accent);border-radius:8px;color:var(--accent);text-align:center}
 /* Móvil y tableta: nada de esto cambia el escritorio */
 @media (max-width:800px){main{padding:20px 12px 60px}.sim{padding:12px 10px}.row label{min-width:0;max-width:100%}.row select{width:auto;min-width:120px;max-width:100%}}
-@media (pointer:coarse){button,input:not([type=checkbox],[type=range]),select{min-height:42px}button[data-z],button[data-p3]{min-width:44px}input,select,#cuenta input,#cuenta select{font-size:16px!important}input[type=range]{height:36px}input[type=checkbox]{width:22px;height:22px}
+@media (pointer:coarse){.row label{min-width:0;max-width:100%}.row select{max-width:100%}button,input:not([type=checkbox],[type=range]),select{min-height:42px}button[data-z],button[data-p3]{min-width:44px}input,select,#cuenta input,#cuenta select{font-size:16px!important}input[type=range]{height:36px}input[type=checkbox]{width:22px;height:22px}
 nav a{padding-block:10px}nav a.lang,nav a.acct{padding-block:7px;border-radius:20px}.legal-top a,.foot a{display:inline-block;padding-block:9px}
 #tlSvg{max-width:none}#tlSvg .tp circle{r:17px}}
 /* La vista 2D de las placas no se encoge hasta ser ilegible: se desliza de lado */
