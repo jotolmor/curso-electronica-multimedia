@@ -1,27 +1,27 @@
 {
-  "id": "/en/",
+  "id": "./",
   "lang": "en",
   "name": "Electronics and Repair Course",
   "short_name": "Electronics",
   "description": "Interactive electronics and repair course, with circuit board labs.",
-  "start_url": "/en/",
-  "scope": "/",
+  "start_url": "./",
+  "scope": "../",
   "display": "standalone",
   "background_color": "#f3f5f6",
   "theme_color": "#0b6e63",
   "icons": [
     {
-      "src": "/icons/icono-192.png",
+      "src": "../icons/icono-192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "/icons/icono-512.png",
+      "src": "../icons/icono-512.png",
       "sizes": "512x512",
       "type": "image/png"
     },
     {
-      "src": "/icons/icono-maskable-512.png",
+      "src": "../icons/icono-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

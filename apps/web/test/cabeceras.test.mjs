@@ -1,5 +1,6 @@
-// Las cabeceras de apps/web/public/_headers (Cloudflare Pages): se sirve el sitio construido con ellas, por HTTP en
-// este equipo, y se recorren lecciones, laboratorios, páginas legales y panel sin ninguna violación de la CSP.
+// La CSP de cada página (una <meta> que pone vite.config.js al construir, porque GitHub Pages no deja poner cabeceras)
+// y las cabeceras de apps/web/public/_headers, para los servidores que lo leen: se sirve el sitio construido con ellas,
+// por HTTP en este equipo, y se recorren lecciones, laboratorios, páginas legales y panel sin ninguna violación de la CSP.
 // Requiere «npm run build». La parte de la cuenta y las placas de la API construye una copia con la dirección de la
 // API de producción y la simula: el navegador no puede salir de este equipo.
 import { test, before, after } from 'node:test';
@@ -12,7 +13,7 @@ import path from 'node:path';
 import { chromium } from 'playwright';
 import { build } from 'vite';
 import { ROOT, openLesson } from '../../../tools/lib/browser.mjs';
-import { headersFor, readHeaders, staticSite } from '../../../tools/lib/sitio-estatico.mjs';
+import { staticSite } from '../../../tools/lib/sitio-estatico.mjs';
 
 const DIST = path.join(ROOT, 'apps/web/dist');
 const API_URL = 'https://api.cursoelectronicamultimedia.com/api/v1';
@@ -74,35 +75,40 @@ async function useEverything(id) {
   }
 }
 
-test('los hashes de la CSP son los de los scripts en línea del sitio construido', () => {
-  const headers = headersFor(readHeaders(path.join(DIST, '_headers')), '/');
-  const scriptSrc = headers['Content-Security-Policy'].split(';').map(d => d.trim().split(/\s+/)).find(d => d[0] === 'script-src');
-  const listed = new Set(scriptSrc.filter(s => s.startsWith("'sha256-")));
-  const used = new Map();
-  for (const f of fs.readdirSync(DIST, { recursive: true }).filter(f => f.endsWith('.html'))) {
-    const html = fs.readFileSync(path.join(DIST, f), 'utf8').replace(/\r\n/g, '\n').replace(/<!--[\s\S]*?-->/g, '');
-    for (const [, attrs, body] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
-      if (/\ssrc=/.test(attrs)) continue;
-      used.set(`'sha256-${crypto.createHash('sha256').update(body).digest('base64')}'`, f);
+const metaPolicy = html => /<meta http-equiv="Content-Security-Policy" content="([^"]*)">/.exec(html)?.[1];
+
+test('cada página lleva su CSP, con los hashes de sus scripts en línea y nada más', () => {
+  const pages = fs.readdirSync(DIST, { recursive: true }).filter(f => f.endsWith('.html'));
+  assert.ok(pages.length >= 8, pages.join(' '));
+  for (const f of pages) {
+    const html = fs.readFileSync(path.join(DIST, f), 'utf8').replace(/\r\n/g, '\n');
+    const policy = metaPolicy(html);
+    assert.ok(policy, `${f}: sin CSP`);
+    assert.ok(html.indexOf(policy) < html.search(/<script\b/), `${f}: la CSP tiene que ir antes del primer script`);
+    const listed = new Set(policy.split(';').map(d => d.trim().split(/\s+/)).find(d => d[0] === 'script-src').filter(s => s.startsWith("'sha256-")));
+    const used = new Set();
+    for (const [, attrs, body] of html.replace(/<!--[\s\S]*?-->/g, '').matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
+      if (!/\ssrc=/.test(attrs)) used.add(`'sha256-${crypto.createHash('sha256').update(body).digest('base64')}'`);
     }
+    assert.deepEqual([...listed].sort(), [...used].sort(), f);
     assert.doesNotMatch(html, /<[a-z][^<>]*\son[a-z]+\s*=/i, `${f}: manejador en línea, que la CSP bloquea`);
     assert.doesNotMatch(html, /<style\b/i, `${f}: <style> en línea, que la CSP bloquea`);
   }
-  assert.deepEqual([...used].filter(([h]) => !listed.has(h)), [], 'faltan en _headers');
-  assert.deepEqual([...listed].filter(h => !used.has(h)), [], 'sobran en _headers');
+  assert.ok(!fs.existsSync(path.join(DIST, 'admin')), 'sin API no se publica el panel');
 });
 
 test('las cabeceras de seguridad están, y la CSP bloquea lo que no es del sitio', async () => {
   const { context, page, errors } = await open();
   try {
     const h = (await go(page, site.origin + '/')).headers();
+    const policy = metaPolicy(await page.content());
     assert.match(h['content-security-policy'], /frame-ancestors 'none'/);
-    assert.match(h['content-security-policy'], /style-src-attr 'unsafe-inline'/);
+    assert.match(policy, /style-src-attr 'unsafe-inline'/);
     assert.match(h['strict-transport-security'], /max-age=\d{7,}/);
     assert.equal(h['x-content-type-options'], 'nosniff');
     assert.ok(h['referrer-policy'] && h['permissions-policy']);
     assert.equal((await fetch(site.origin.replace('localhost', '127.0.0.1') + '/sw.js')).headers.get('cache-control'), 'no-cache');
-    for (const d of ["worker-src 'self'", "manifest-src 'self'", "connect-src 'self'"]) assert.ok(h['content-security-policy'].includes(d), d);
+    for (const d of ["worker-src 'self'", "manifest-src 'self'", "connect-src 'self'"]) assert.ok(policy.includes(d), d);
     for (const line of fs.readFileSync(path.join(DIST, '_headers'), 'utf8').split('\n')) assert.ok(line.length <= 2000, 'Pages no admite líneas de más de 2000');
     assert.deepEqual(errors, []);
     await page.evaluate(() => document.head.append(Object.assign(document.createElement('script'), { textContent: 'window.colado = 1' })));
@@ -153,6 +159,7 @@ test('con la API en su dirección de producción: cuenta, placa de la API y pane
   } finally {
     delete process.env.VITE_API_URL;
   }
+  assert.match(metaPolicy(fs.readFileSync(path.join(dir, 'index.html'), 'utf8')), new RegExp(`connect-src 'self' ${API_ORIGIN}(;|$)`));
   const api = await serve(dir);
   // Sin service worker: las peticiones que pasan por él no se pueden simular
   const { context, page, errors } = await open({ serviceWorkers: 'block' });

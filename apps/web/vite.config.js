@@ -88,6 +88,32 @@ function privateBoards(include, reference) {
   };
 }
 
+/* Política de seguridad (CSP) en una etiqueta <meta> de cada página, porque GitHub Pages no deja poner cabeceras. Se
+   calcula al construir: lleva el hash de cada script en línea de la página, así que cambiar uno no obliga a tocar
+   nada. connect-src añade el origen de la API si el sitio se construye con una (VITE_API_URL). Lo que una <meta> no
+   puede llevar (frame-ancestors y las demás cabeceras) está en public/_headers, para los servidores que lo leen. */
+export function contentSecurityPolicy(html, apiUrl) {
+  const hashes = [...html.replace(/<!--[\s\S]*?-->/g, '').matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)]
+    .filter(([, attrs]) => !/\ssrc=/.test(attrs))
+    .map(([, , body]) => `'sha256-${createHash('sha256').update(body).digest('base64')}'`);
+  const api = /^https?:\/\//.test(apiUrl ?? '') ? ' ' + new URL(apiUrl).origin : '';
+  return [
+    "default-src 'none'", ['script-src', "'self'", ...new Set(hashes)].join(' '), "style-src 'self'", "style-src-attr 'unsafe-inline'",
+    "img-src 'self' data:", "font-src 'self' data:", `connect-src 'self'${api}`, "manifest-src 'self'", "worker-src 'self'",
+    "base-uri 'none'", "form-action 'self'", "object-src 'none'",
+  ].join('; ');
+}
+const csp = {
+  name: 'csp',
+  apply: 'build',
+  transformIndexHtml: {
+    order: 'post',
+    handler: html => html.replace(/(<meta charset="utf-8">\r?\n)/, (m, charset) => charset
+      + `<meta http-equiv="Content-Security-Policy" content="${contentSecurityPolicy(html, process.env.VITE_API_URL)}">\n`
+      + '<meta name="referrer" content="strict-origin-when-cross-origin">\n'),
+  },
+};
+
 /* Escribe sw.js en el sitio construido: src/lib/sw.js con la lista de sus archivos y su huella como versión, así que
    cualquier cambio publicado instala una versión nueva. Quedan fuera el panel de administración, la configuración del
    alojamiento y las tipografías woff, que solo piden navegadores sin service worker. */
@@ -98,7 +124,7 @@ export function writeServiceWorker(dir) {
     .filter(f => !/^(admin\/|assets\/admin-|sw\.js$|_headers$|_redirects$)|\.(woff|map)$/.test(f)).sort();
   const hash = createHash('sha256').update(source);
   for (const f of files) hash.update(f + '\0').update(fs.readFileSync(path.join(dir, f)));
-  const head = `const VERSION = '${hash.digest('hex').slice(0, 16)}';\nconst FILES = ${JSON.stringify(files.map(f => '/' + f))};\n`;
+  const head = `const VERSION = '${hash.digest('hex').slice(0, 16)}';\nconst FILES = ${JSON.stringify(files)};\n`;
   fs.writeFileSync(path.join(dir, 'sw.js'), head + source);
 }
 const serviceWorker = () => {
@@ -117,14 +143,19 @@ const serviceWorker = () => {
 // «npm run build:privado» las incluye y deja el sitio en private-boards/sitio, y la versión de referencia (modo
 // privado-referencia) en private-boards/sitio-referencia.
 export default defineConfig(({ command, mode }) => ({
+  // Rutas relativas: el mismo sitio funciona en la raíz de un dominio y en una subcarpeta, como
+  // jotolmor.github.io/curso-electronica-multimedia/ en GitHub Pages
+  base: command === 'build' ? './' : '/',
   // La API local («npm run api») en la misma dirección que el sitio, como en producción: la cookie de sesión viaja sola
   server: { proxy: { '/api': 'http://127.0.0.1:' + (process.env.API_PUERTO || 3000) } },
-  plugins: [lessons, donations, legal, privateBoards(command === 'serve' || mode.startsWith('privado'), mode === 'privado-referencia'), serviceWorker()],
+  plugins: [lessons, donations, legal, privateBoards(command === 'serve' || mode.startsWith('privado'), mode === 'privado-referencia'), csp, serviceWorker()],
   build: {
-    // Una página por idioma, las legales y el panel de administración (sin enlace desde el curso)
+    // Una página por idioma, las legales y, si el sitio tiene API (VITE_API_URL), el panel de administración (sin
+    // enlace desde el curso). Sin API, el panel no sirve de nada y no se publica.
     rollupOptions: {
       input: {
-        es: path.join(import.meta.dirname, 'index.html'), en: path.join(import.meta.dirname, 'en/index.html'), admin: path.join(import.meta.dirname, 'admin/index.html'),
+        es: path.join(import.meta.dirname, 'index.html'), en: path.join(import.meta.dirname, 'en/index.html'),
+        ...(process.env.VITE_API_URL && { admin: path.join(import.meta.dirname, 'admin/index.html') }),
         ...Object.fromEntries(LEGAL_PAGES.flatMap(p => [['legal-es-' + p, path.join(import.meta.dirname, `legal/${p}.html`)], ['legal-en-' + p, path.join(import.meta.dirname, `en/legal/${p}.html`)]])),
       },
     },

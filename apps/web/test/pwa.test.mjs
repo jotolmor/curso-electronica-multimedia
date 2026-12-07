@@ -1,5 +1,6 @@
-// La app instalable, servida desde localhost (contexto seguro, donde hay service worker): se instala, funciona sin
-// conexión, no guarda /api ni /admin/ y se actualiza sola sin mezclar versiones. Requiere «npm run build».
+// La app instalable, servida desde localhost (contexto seguro, donde hay service worker) en una subcarpeta, como en
+// GitHub Pages: se instala, funciona sin conexión, no guarda /api ni /admin/ y se actualiza sola sin mezclar versiones.
+// Requiere «npm run build».
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -15,20 +16,26 @@ const TYPES = {
   '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json', '.txt': 'text/plain; charset=utf-8',
 };
 const site = fs.mkdtempSync(path.join(os.tmpdir(), 'curso-pwa-'));
+const SUB = '/curso-electronica-multimedia';
 let browser, server, origin, apiCalls = 0, down = false;
 
 before(async () => {
   fs.cpSync(path.join(ROOT, 'apps/web/dist'), site, { recursive: true });
+  // El sitio público no lleva panel; uno de pega comprueba que el service worker no lo guarda
+  fs.mkdirSync(path.join(site, 'admin'));
+  fs.writeFileSync(path.join(site, 'admin/index.html'), '<!DOCTYPE html><title>Panel</title>');
   server = http.createServer((req, res) => {
     if (down) return req.socket.destroy();
-    const { pathname } = new URL(req.url, 'http://x');
+    const full = new URL(req.url, 'http://x').pathname;
+    if (!full.startsWith(SUB + '/')) return res.writeHead(404).end();
+    const pathname = full.slice(SUB.length);
     if (pathname.startsWith('/api/')) return res.writeHead(200, { 'content-type': 'application/json' }).end(`{"n":${++apiCalls}}`);
     const file = path.join(site, pathname.endsWith('/') ? pathname + 'index.html' : pathname);
     if (!file.startsWith(site) || !fs.existsSync(file)) return res.writeHead(404).end();
     res.writeHead(200, { 'content-type': TYPES[path.extname(file)] ?? 'application/octet-stream', 'cache-control': 'no-cache' }).end(fs.readFileSync(file));
   });
   await new Promise(r => server.listen(0, '127.0.0.1', r));
-  origin = `http://localhost:${server.address().port}`;
+  origin = `http://localhost:${server.address().port}${SUB}`;
   browser = await launch();
 });
 after(async () => {
@@ -54,17 +61,18 @@ const cached = page => page.evaluate(async () => Object.fromEntries(await Promis
 test('se instala y funciona sin conexión; /api y /admin/ no se guardan', async () => {
   const { context, page, errors } = await open();
   for (const [lang, base] of [['es', '/'], ['en', '/en/']]) {
-    const manifest = await (await fetch(origin + base + 'manifest.webmanifest')).json();
-    assert.deepEqual([manifest.lang, manifest.start_url], [lang, base]);
-    for (const icon of manifest.icons) assert.ok(fs.existsSync(path.join(site, icon.src)), icon.src);
+    const url = origin + base + 'manifest.webmanifest';
+    const manifest = await (await fetch(url)).json();
+    assert.deepEqual([manifest.lang, new URL(manifest.start_url, url).pathname, new URL(manifest.scope, url).pathname], [lang, SUB + base, SUB + '/']);
+    for (const icon of manifest.icons) assert.ok(fs.existsSync(path.join(site, new URL(icon.src, url).pathname.slice(SUB.length))), icon.src);
   }
   const cdp = await context.newCDPSession(page);
   assert.deepEqual((await cdp.send('Page.getAppManifest')).errors, []);
   assert.deepEqual((await cdp.send('Page.getInstallabilityErrors')).installabilityErrors.map(e => e.errorId).filter(e => e !== 'in-incognito'), []);
 
-  const api = () => page.evaluate(async () => (await (await fetch('/api/v1/catalog')).json()).n);
+  const api = () => page.evaluate(async () => (await (await fetch('api/v1/catalog')).json()).n);
   assert.notEqual(await api(), await api());
-  assert.equal(await page.evaluate(async () => (await fetch('/admin/')).status), 200);
+  assert.equal(await page.evaluate(async () => (await fetch('admin/')).status), 200);
 
   down = true;
   await context.setOffline(true);
@@ -86,7 +94,8 @@ test('se instala y funciona sin conexión; /api y /admin/ no se guardan', async 
     await assert.rejects(other.goto(origin + '/admin/'));
     const files = Object.values(await cached(page)).flat();
     assert.ok(files.some(f => /laboratorio/.test(f)));
-    assert.deepEqual(files.filter(f => /^\/(api|admin)|\/admin-|sw\.js/.test(f)), []);
+    assert.ok(files.every(f => f.startsWith(SUB + '/')));
+    assert.deepEqual(files.filter(f => /\/(api|admin)\/|\/admin-|sw\.js/.test(f)), []);
   } finally {
     down = false;
     await context.close();
