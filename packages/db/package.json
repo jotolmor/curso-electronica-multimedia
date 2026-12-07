@@ -1,0 +1,14 @@
+{
+  "name": "@curso/db",
+  "license": "MIT",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "dependencies": {
+    "@curso/board-schema": "*",
+    "mysql2": "^3.26.1"
+  }
+}

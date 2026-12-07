@@ -1,0 +1,37 @@
+// Configuración de la API, de .env (que git ignora) o del entorno. Ver apps/api/README.md.
+import { dbConfig, loadEnv } from '@curso/db';
+
+// Versión de la política de privacidad que se acepta al registrarse. Cambia cuando cambie el texto.
+export const PRIVACY_VERSION = '2026-12-07';
+
+const list = s => s.split(',').map(x => x.trim()).filter(Boolean);
+
+export function apiConfig(overrides = {}) {
+  const e = loadEnv();
+  const production = e.NODE_ENV === 'production';
+  if (production && (!e.API_ORIGENES || list(e.API_ORIGENES).some(o => !o.startsWith('https://')))) {
+    throw new Error('En producción, API_ORIGENES es obligatorio y solo admite orígenes https://');
+  }
+  return {
+    port: Number(e.API_PUERTO || 3000),
+    host: e.API_HOST || '127.0.0.1',
+    // Orígenes desde los que el navegador puede usar la API (el sitio). Con ellos se comprueba Origin y se responde a CORS.
+    origins: list(e.API_ORIGENES || 'http://localhost:5173,http://127.0.0.1:5173'),
+    // Dirección del sitio, para los enlaces de los correos
+    siteUrl: (e.API_URL_SITIO || 'http://localhost:5173').replace(/\/$/, ''),
+    // Cookie solo por HTTPS; en local, por HTTP
+    secureCookie: e.API_COOKIE_SEGURA ? e.API_COOKIE_SEGURA === '1' : production,
+    // Detrás de Nginx: número de proxies de confianza (1). La IP del cliente sale de X-Forwarded-For, que Nginx
+    // tiene que escribir entero (proxy_set_header X-Forwarded-For $remote_addr), no añadir al que mande el cliente.
+    trustProxy: e.API_PROXY ? Number(e.API_PROXY) : false,
+    mail: {
+      transport: e.MAIL || (production ? 'brevo' : 'archivo'),
+      brevoKey: e.BREVO_API_KEY || '',
+      from: e.MAIL_REMITENTE || 'no-responder@cursoelectronicamultimedia.com',
+      fromName: e.MAIL_NOMBRE || 'Curso de Electrónica Multimedia',
+    },
+    db: dbConfig(),
+    logger: e.API_LOG !== '0',
+    ...overrides,
+  };
+}

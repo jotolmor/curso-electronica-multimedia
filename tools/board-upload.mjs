@@ -3,7 +3,7 @@
 // Valida el documento; si es igual que la última versión guardada, no sube nada. Credenciales en .env.
 import fs from 'node:fs';
 import { parseArgs } from 'node:util';
-import { connect, dbError, uploadBoard } from './lib/db.mjs';
+import { connect, dbError, uploadBoard } from '@curso/db';
 
 const { values, positionals } = parseArgs({ allowPositionals: true, options: { nota: { type: 'string' }, por: { type: 'string' } } });
 if (positionals.length !== 1) {

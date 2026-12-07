@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { promisify } from 'node:util';
 import mysql from 'mysql2/promise';
-import { connect, createSchema, dbConfig, documentHash, downloadBoard, uploadBoard } from './lib/db.mjs';
+import { connect, createSchema, dbConfig, documentHash, downloadBoard, migrations, uploadBoard } from '@curso/db';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const NAME = 'curso_pruebas';
@@ -29,8 +29,8 @@ let conn;
 before(async () => {
   if (!server) return;
   await server.query(`DROP DATABASE IF EXISTS ${NAME}`);
-  await createSchema(config);
-  await createSchema(config); // dos veces: solo crea lo que falta
+  assert.deepEqual(await createSchema(config), migrations().map(m => m.name));
+  assert.deepEqual(await createSchema(config), [], 'la segunda vez no aplica nada');
   conn = await connect(config);
 });
 after(async () => {
@@ -39,6 +39,20 @@ after(async () => {
     await server.query(`DROP DATABASE IF EXISTS ${NAME}`);
     await server.end();
   }
+});
+
+test('migraciones: todas apuntadas, y la base de antes de las migraciones se pone al día', { skip }, async () => {
+  const [rows] = await conn.query('SELECT version, name FROM schema_migrations ORDER BY version');
+  assert.deepEqual(rows.map(r => r.name), migrations().map(m => m.name));
+  // Una base creada en la fase 2 tenía las tablas de la 001 sin schema_migrations
+  const old = dbConfig({ database: NAME + '_antigua' });
+  await server.query(`DROP DATABASE IF EXISTS ${old.database}`);
+  await server.query(`CREATE DATABASE ${old.database}`);
+  const c = await connect(old);
+  for (const q of migrations()[0].sql.replace(/--.*$/gm, '').split(';')) if (q.trim()) await c.query(q);
+  await c.end();
+  assert.deepEqual(await createSchema(old), migrations().map(m => m.name));
+  await server.query(`DROP DATABASE ${old.database}`);
 });
 
 test('subir: versión nueva solo si cambia el contenido', { skip }, async () => {

@@ -1,0 +1,54 @@
+# API del curso
+
+Node.js 24.7 o posterior (Argon2id de `node:crypto`), Fastify 5 y MySQL 8 o MariaDB 10.11. Especificación: `docs/FASE-3.md`.
+
+```powershell
+npm run db:crear       # aplica las migraciones de db/migraciones
+npm run db:lecciones   # pone la tabla lessons igual que las lecciones del sitio
+npm run api            # API en http://127.0.0.1:3000/api/v1, se reinicia al cambiar el código
+```
+
+## Configuración (`.env`, que git ignora)
+
+| Variable | Para qué | Por defecto |
+|---|---|---|
+| `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` | Base de datos (ver `db/README.md`) | XAMPP local |
+| `API_PUERTO`, `API_HOST` | Dónde escucha | `3000`, `127.0.0.1` |
+| `API_ORIGENES` | Orígenes del sitio, separados por comas: CORS y comprobación de `Origin`. En producción es obligatorio y solo `https://` | `http://localhost:5173,http://127.0.0.1:5173` |
+| `API_URL_SITIO` | Dirección del sitio, para los enlaces de los correos | `http://localhost:5173` |
+| `API_COOKIE_SEGURA` | `1`: la cookie solo viaja por HTTPS | `1` con `NODE_ENV=production` |
+| `API_PROXY` | Número de proxies de confianza: `1` detrás de Nginx, que debe poner `proxy_set_header X-Forwarded-For $remote_addr;` (no `$proxy_add_x_forwarded_for`, que deja al cliente elegir su IP) | — |
+| `MAIL` | `brevo`, `archivo` (deja los correos en `apps/api/buzon/`) | `archivo`; `brevo` en producción |
+| `BREVO_API_KEY`, `MAIL_REMITENTE`, `MAIL_NOMBRE` | Envío con Brevo | — |
+| `API_LOG` | `0` para no escribir el registro de peticiones | — |
+
+## Rutas (`/api/v1`)
+
+| Ruta | Acceso |
+|---|---|
+| `GET /salud` | Público |
+| `POST /auth/register` (`email`, `password`, `nombre`, `idioma`, `edad: true`) | Público. Responde 202 siempre; el enlace de verificación va por correo |
+| `POST /auth/verify` (`token`, `password`) · `POST /auth/verify/resend` (`email`) | Público. Verificar pide la contraseña elegida al registrarse (si no, quien registrara el correo de otro se quedaría con la cuenta) y abre sesión |
+| `POST /auth/login` · `POST /auth/logout` | Público |
+| `POST /auth/password/forgot` (`email`) · `POST /auth/password/reset` (`token`, `password`) | Público. Cambiarla cierra las demás sesiones y abre una |
+| `GET`, `PATCH`, `DELETE /me` · `GET /me/export` · `GET /me/sessions` · `DELETE /me/sessions/:id` | Sesión |
+| `GET /progress` · `PUT /progress/lessons/:slug` (`completada`) · `POST /progress/import` (`lecciones`) | Sesión |
+
+- Errores: `{ "error": { "codigo": "…", "mensaje": "…" } }`. El sitio traduce por el código.
+- Lo que no es `GET` necesita `Origin` de `API_ORIGENES` y cuerpo JSON (no se admite `text/plain`).
+- Un campo que no está en el esquema de la ruta es un error 400.
+- Límites, en memoria (un solo proceso): por IP en las rutas de `auth`; fallos de acceso, 5 por correo e IP y 50 por correo cada 15 minutos; 5 fallos de la contraseña actual por cuenta en el perfil; 3 correos por dirección y hora.
+- Los correos salen sin esperar respuesta (un fallo de Brevo queda en el registro): así el tiempo de respuesta no dice si una cuenta existe.
+- Las sesiones caducan a los 30 días sin uso y a los 90 de abrirse.
+- El registro de peticiones guarda método, ruta y respuesta; ni IP ni cabeceras.
+
+## Código
+
+- `src/app.js`: `buildApp(config, { db, mailer })`, sin abrir puertos. `src/server.js` la arranca.
+- `src/routes/`: `auth`, `me` y `progress`. El usuario siempre sale de la sesión (`requireUser`), nunca de la petición.
+- `src/lib/`: contraseñas y tokens (`secrets.js`), sesiones, correo y limpieza.
+- `tools/limpieza.mjs`: sesiones caducadas, enlaces usados o caducados y cuentas sin verificar de más de 7 días. En producción, una vez al día.
+
+## Pruebas
+
+`node --test apps/api/test/` (también dentro de `npm test`). Cada archivo usa su propia base, `curso_pruebas_api_<nombre>`, que crea y borra, y el correo en memoria. Sin servidor de base de datos se omiten; con `DB_EXIGIR=1`, como en GitHub Actions, fallan.

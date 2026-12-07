@@ -2,7 +2,7 @@
 //   node tools/board-download.mjs <id> [--version n] > placa.json
 // Sin --version, la última. Credenciales en .env.
 import { parseArgs } from 'node:util';
-import { connect, dbError, downloadBoard } from './lib/db.mjs';
+import { connect, dbError, downloadBoard } from '@curso/db';
 
 const { values, positionals } = parseArgs({ allowPositionals: true, options: { version: { type: 'string' } } });
 const version = values.version === undefined ? undefined : Number(values.version);

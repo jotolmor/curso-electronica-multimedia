@@ -1,5 +1,5 @@
--- Tablas de las placas (fase 2). Funciona en MariaDB 10.11 (XAMPP) y en MySQL 8.
--- Se puede aplicar varias veces: solo crea lo que falta. Se aplica con «npm run db:crear».
+-- Migración 001: tablas de las placas (fase 2). Funciona en MariaDB 10.11 (XAMPP) y en MySQL 8.
+-- Se escribió para poder aplicarse varias veces (CREATE TABLE IF NOT EXISTS): las bases creadas antes de las migraciones ya la tienen.
 --
 -- El documento va en LONGTEXT con CHECK (json_valid(...)) y no en una columna JSON: MySQL 8 guarda JSON en binario y
 -- al leerlo reordena las claves y reescribe los números, y el documento debe salir tal como entró. En MariaDB,

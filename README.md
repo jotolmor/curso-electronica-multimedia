@@ -10,11 +10,12 @@ Abre `curso/index.html` en Chrome, Edge o Firefox. Necesita conexión a internet
 
 ## Desarrollo
 
-Necesita Node.js 22.12 o superior y Chrome, o el navegador de Playwright (`npx playwright install chromium`).
+Necesita Node.js 24.7 o superior y Chrome, o el navegador de Playwright (`npx playwright install chromium`).
 
 ```sh
 npm install
 npm run dev     # sitio en desarrollo
+npm run api     # API en desarrollo (ver apps/api/README.md)
 npm run build   # sitio construido en apps/web/dist
 npm test        # construye, recorre el sitio en los dos idiomas y compara las lecturas y el aspecto de las placas
 ```
@@ -24,10 +25,10 @@ npm test        # construye, recorre el sitio en los dos idiomas y compara las l
 `curso/index.html` es la versión original en una sola página y sirve de referencia. El sitio nuevo está en `apps/web`, en español y en inglés (`/en/`), y el motor de los laboratorios, en `packages/board-engine`.
 
 - Las placas son documentos JSON (`apps/web/src/boards/`), con el formato y el validador de `packages/board-schema`.
-- La base de datos de las placas está en `db/` (ver `db/README.md`).
+- La base de datos está en `db/` (ver `db/README.md`), y la API de cuentas y progreso, en `apps/api` (ver su `README.md`).
 - Las traducciones al inglés y su estado: `node tools/traducciones.mjs` y el glosario `i18n/glosario.csv`.
 
-El plan para convertirla en un SaaS público (Node.js, MySQL, español e inglés) está en `CLAUDE.md`, `docs/PLAN.md` y `docs/FASE-2.md`.
+El plan para convertirla en un SaaS público (Node.js, MySQL, español e inglés) está en `CLAUDE.md`, `docs/PLAN.md` y `docs/FASE-3.md` (fase en curso).
 
 ## Licencia
 

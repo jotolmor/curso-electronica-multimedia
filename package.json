@@ -8,16 +8,18 @@
     "packages/*"
   ],
   "engines": {
-    "node": "^20.19.0 || >=22.12.0"
+    "node": ">=24.7.0"
   },
   "scripts": {
     "dev": "npm run dev -w apps/web",
+    "api": "npm run dev -w apps/api",
     "build": "npm run build -w apps/web",
     "build:privado": "node tools/build-private.mjs",
     "preview": "npm run preview -w apps/web",
     "check-private": "node tools/check-private.mjs",
     "db:crear": "node tools/db-create.mjs",
-    "test": "npm run check-private && npm run build && npm run build:privado && node --test tools/check-private.test.mjs tools/traducciones.test.mjs tools/db.test.mjs packages/board-engine/test/expr.test.mjs packages/board-schema/test/validate.test.mjs packages/board-schema/test/boards.test.mjs apps/web/test/site.test.mjs apps/web/test/lessons.test.mjs apps/web/test/ingles.test.mjs apps/web/test/visual.test.mjs apps/web/test/lab.test.mjs packages/board-engine/test/readings.test.mjs"
+    "db:lecciones": "node tools/lecciones-db.mjs",
+    "test": "npm run check-private && npm run build && npm run build:privado && node --test tools/check-private.test.mjs tools/traducciones.test.mjs tools/db.test.mjs apps/api/test/cuentas.test.mjs apps/api/test/limites.test.mjs packages/board-engine/test/expr.test.mjs packages/board-schema/test/validate.test.mjs packages/board-schema/test/boards.test.mjs apps/web/test/site.test.mjs apps/web/test/lessons.test.mjs apps/web/test/ingles.test.mjs apps/web/test/visual.test.mjs apps/web/test/lab.test.mjs packages/board-engine/test/readings.test.mjs"
   },
   "devDependencies": {
     "mysql2": "^3.26.1",

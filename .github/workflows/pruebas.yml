@@ -13,7 +13,7 @@ jobs:
   pruebas:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    # MySQL 8 para las pruebas de la base de datos (tools/db.test.mjs). Solo de prueba: la contraseña no es secreta,
+    # MySQL 8 para las pruebas de la base de datos y de la API (tools/db.test.mjs, apps/api/test). Solo de prueba: la contraseña no es secreta,
     # y aquí nunca se sube la placa Samsung.
     services:
       mysql:
@@ -34,7 +34,7 @@ jobs:
 
       - uses: actions/setup-node@v5
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
 
       - run: npm ci
