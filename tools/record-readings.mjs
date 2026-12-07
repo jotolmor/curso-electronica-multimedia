@@ -3,6 +3,9 @@
 //   node tools/record-readings.mjs [placa...]                     graba desde private-boards/original (las placas
 //                                                                  «(actual)», desde el sitio privado)
 //   node tools/record-readings.mjs --comparar <html|carpeta> [placa...]
+//   node tools/record-readings.mjs --desde <html|carpeta> --sobrescribir [placa...]
+//                                                                  graba desde otra copia, por ejemplo apps/web/dist,
+//                                                                  cuando el motor cambia a propósito lo que se lee
 //
 // Una grabación existente no se cambia salvo con --sobrescribir: es la referencia de toda la fase 1.
 import fs from 'node:fs';
@@ -13,7 +16,7 @@ import { PRIVATE_ORIGINAL, PUBLIC_BOARDS, compare, privateBoards, record, string
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
-  options: { comparar: { type: 'string' }, sobrescribir: { type: 'boolean' } },
+  options: { comparar: { type: 'string' }, desde: { type: 'string' }, sobrescribir: { type: 'boolean' } },
 });
 const boards = [...PUBLIC_BOARDS, ...privateBoards()].filter(b => !positionals.length || positionals.includes(b.nombre));
 if (!boards.length) throw new Error('Ninguna placa con ese nombre.');
@@ -21,7 +24,7 @@ if (!boards.length) throw new Error('Ninguna placa con ese nombre.');
 const browser = await launch();
 try {
   for (const board of boards) {
-    const t = Date.now(), source = values.comparar ?? board.fuente ?? PRIVATE_ORIGINAL;
+    const t = Date.now(), source = values.comparar ?? values.desde ?? board.fuente ?? PRIVATE_ORIGINAL;
     if (!fs.existsSync(source)) throw new Error('No existe ' + source);
     const data = await record(browser, source, board);
     const exists = fs.existsSync(board.fixture);
