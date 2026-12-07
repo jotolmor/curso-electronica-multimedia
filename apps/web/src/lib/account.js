@@ -124,7 +124,9 @@ function registerView() {
       newPassword(t('Contraseña (10 caracteres o más)')),
       input('nombre', 'text', t('Nombre visible (opcional)'), { required: false, maxLength: 80, autocomplete: 'nickname' }),
       h('label', { className: 'check' }, h('input', { name: 'edad', type: 'checkbox', required: true }), t('Tengo 14 años o más')),
-      h('p', { className: 'sub' }, t('Solo guardamos tu correo, tu contraseña cifrada, tu nombre visible si lo pones, tu idioma y tu progreso.')),
+      h('p', { className: 'sub' }, t('Guardamos tu correo, tu contraseña cifrada, tu nombre visible si lo pones, tu idioma, tu progreso, tus intentos de reparación y tus sesiones abiertas, sin la dirección IP.')),
+      // Relativo: cada idioma lleva a la suya. En otra pestaña, para no perder lo escrito
+      h('p', { className: 'sub' }, h('a', { href: 'legal/privacidad.html', target: '_blank', rel: 'noopener' }, t('Leer la política de privacidad'))),
     ], t('Crear la cuenta'), async (d, say, f) => {
       await api('POST', '/auth/register', {
         email: d.email, password: d.password, idioma: lang, edad: true, ...(d.nombre.trim() && { nombre: d.nombre.trim() }),

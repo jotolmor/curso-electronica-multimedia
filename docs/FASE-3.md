@@ -72,7 +72,7 @@ Hecho.
 - El progreso se importa al entrar y se guarda en el servidor; sin sesión o sin API, como hasta ahora.
 - Pruebas en navegador con la API y la base de pruebas. Las pruebas de las fases 1 y 2 no cambian: se pasan sin API.
 - Cómo quedó: la dirección de la API sale de `VITE_API_URL` al construir (en `npm run dev`, `/api/v1`). Sin ella, el sitio no hace ninguna petición; con ella, pregunta `GET /auth/session` al cargar y, si no responde, no muestra la cuenta. Al entrar (acceso, verificación o contraseña nueva) se importa el progreso del navegador; con la sesión ya abierta, al cargar manda lo guardado en la cuenta. Al salir o borrar la cuenta, el progreso del navegador se queda. En la fase 4, Cloudflare Pages construye con `VITE_API_URL=https://api.cursoelectronicamultimedia.com/api/v1`.
-- Falta el enlace a la política de privacidad en el registro (paso 6).
+- El enlace a la política de privacidad en el registro llegó con el paso 6.
 
 ### 5. Placas desde la base de datos y panel de administración
 
@@ -87,9 +87,12 @@ Hecho.
 
 ### 6. Textos legales
 
+Hecho, a falta de los datos del titular y de la revisión profesional.
+
 - Aviso legal (LSSI), política de privacidad (RGPD y LOPDGDD) y nota de cookies (solo la de sesión, técnica: sin banner), en español e inglés, enlazados en el pie del sitio y en el registro.
 - Registro de actividades de tratamiento en `docs/legal/`.
 - Los datos del titular (nombre, NIF, dirección, correo de contacto) quedan como `[pendiente: …]` hasta que el autor los dé. **Los revisa un profesional antes de abrir** (puerta 7).
+- Cómo quedó: los textos son fragmentos en `apps/web/src/legal/es/` y `en/` que `vite.config.js` inserta en `legal/*.html` y `en/legal/*.html`; entran en el inventario de traducciones. Prueba: `apps/web/test/legal.test.mjs`. Los pendientes y las dudas para el profesional están en `docs/legal/README.md`; las tipografías las sirve el sitio (`apps/web/src/fonts.css`), sin Google Fonts. Antes de abrir, además: programar `tools/limpieza.mjs` a diario (la política cuenta con ella).
 
 ### 7. Revisión de seguridad y cierre
 

@@ -3,6 +3,8 @@ import path from 'node:path';
 import { defineConfig } from 'vite';
 
 const LESSONS = path.join(import.meta.dirname, 'src/lessons');
+const LEGAL = path.join(import.meta.dirname, 'src/legal');
+const LEGAL_PAGES = ['aviso-legal', 'privacidad', 'cookies'];
 const PRIVATE = path.resolve(import.meta.dirname, '../../private-boards');
 
 // Pone las lecciones de cada idioma en su página (index.html y en/index.html), por el orden de su número. Así la página
@@ -17,6 +19,29 @@ const lessons = {
   },
   handleHotUpdate({ file, server }) {
     if (path.dirname(path.dirname(path.resolve(file))) === LESSONS) server.ws.send({ type: 'full-reload' });
+  },
+};
+
+// Pone en cada página legal (legal/ y en/legal/) su texto, src/legal/<idioma>/<página>.html. Si falta el inglés, va el
+// español con un aviso; si falta el español, solo el aviso.
+const fragment = (lang, name) => {
+  const file = path.join(LEGAL, lang, name + '.html');
+  return fs.existsSync(file) ? fs.readFileSync(file, 'utf8').replace(/^\uFEFF?<!--[\s\S]*?-->\r?\n/, '') : null;
+};
+const legal = {
+  name: 'legales',
+  transformIndexHtml: {
+    order: 'pre',
+    handler: html => html.replace(/<!-- legal: (es|en)\/([\w-]+) -->/, (m, lang, name) => {
+      const own = fragment(lang, name);
+      if (own !== null) return own;
+      const spanish = lang === 'en' && fragment('es', name);
+      return spanish ? `<p class="tip">This page is not available in English yet. This is the Spanish text.</p>\n<div lang="es">\n${spanish}\n</div>`
+        : `<p class="tip">${lang === 'en' ? 'This page is not available yet.' : 'Esta página todavía no está disponible.'}</p>`;
+    }),
+  },
+  handleHotUpdate({ file, server }) {
+    if (path.dirname(path.dirname(path.resolve(file))) === LEGAL) server.ws.send({ type: 'full-reload' });
   },
 };
 
@@ -54,10 +79,15 @@ function privateBoards(include, reference) {
 export default defineConfig(({ command, mode }) => ({
   // La API local («npm run api») en la misma dirección que el sitio, como en producción: la cookie de sesión viaja sola
   server: { proxy: { '/api': 'http://127.0.0.1:' + (process.env.API_PUERTO || 3000) } },
-  plugins: [lessons, privateBoards(command === 'serve' || mode.startsWith('privado'), mode === 'privado-referencia')],
+  plugins: [lessons, legal, privateBoards(command === 'serve' || mode.startsWith('privado'), mode === 'privado-referencia')],
   build: {
-    // Una página por idioma y el panel de administración (sin enlace desde el curso)
-    rollupOptions: { input: { es: path.join(import.meta.dirname, 'index.html'), en: path.join(import.meta.dirname, 'en/index.html'), admin: path.join(import.meta.dirname, 'admin/index.html') } },
+    // Una página por idioma, las legales y el panel de administración (sin enlace desde el curso)
+    rollupOptions: {
+      input: {
+        es: path.join(import.meta.dirname, 'index.html'), en: path.join(import.meta.dirname, 'en/index.html'), admin: path.join(import.meta.dirname, 'admin/index.html'),
+        ...Object.fromEntries(LEGAL_PAGES.flatMap(p => [['legal-es-' + p, path.join(import.meta.dirname, `legal/${p}.html`)], ['legal-en-' + p, path.join(import.meta.dirname, `en/legal/${p}.html`)]])),
+      },
+    },
     ...(mode.startsWith('privado') && { outDir: path.join(PRIVATE, mode === 'privado' ? 'sitio' : 'sitio-referencia'), emptyOutDir: true }),
     // three.js ocupa unos 600 KB sin comprimir: es lo esperado, y solo se carga en las lecciones con laboratorio
     chunkSizeWarningLimit: 900,

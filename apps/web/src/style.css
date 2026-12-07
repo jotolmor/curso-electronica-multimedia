@@ -74,6 +74,8 @@ section.view{max-width:760px;margin-bottom:56px} body.js section.view{display:no
 #cuenta input[type=email],#cuenta input[type=password]{padding:6px 8px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
 #cuenta .foot{margin-top:4px} #cuenta .msg:empty{display:none} #cuenta form.danger button{background:var(--warn);border-color:var(--warn)} #cuenta .sub{color:var(--mute);font-size:13px;margin:0} button:disabled{opacity:.6;cursor:wait}
 #modelos .small{font-size:14px}
+nav .legal-links{display:flex;flex-wrap:wrap;gap:2px 4px;margin-top:20px;padding-top:10px;border-top:1px solid var(--line)} nav .legal-links a{font-size:13px;color:var(--mute)}
+main.legal{max-width:800px;margin:0 auto} .legal-top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-bottom:24px} main.legal h2{font-size:24px;margin-top:28px} main.legal table{display:block;overflow-x:auto}
 .panel{max-width:1100px;margin:0 auto;padding:28px 20px 80px} .panel h2{margin-top:28px}
 .admin-form{display:grid;gap:10px;max-width:480px;margin:12px 0} .admin-form label{display:flex;flex-direction:column;gap:3px;font-size:14px;color:var(--mute)}
 .admin-form input{font:15px var(--body);padding:6px 8px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}

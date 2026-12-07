@@ -50,7 +50,10 @@ export async function openCourse(browser, target, { initScript, viewport = { wid
         errors.push('no encontrado: ' + url.pathname);
         return route.fulfill({ status: 404 });
       }
-      return route.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] ?? 'application/octet-stream' });
+      let body = fs.readFileSync(f);
+      // Sin las tipografías del sitio, igual que la página original sin las de Google: las dos dibujan con las de reserva
+      if (path.extname(f) === '.css') body = body.toString().replace(/@font-faces*{[^}]*}/g, '');
+      return route.fulfill({ body, contentType: TYPES[path.extname(f)] ?? 'application/octet-stream' });
     }
     if (CDN[url.href]) return route.fulfill({ body: fs.readFileSync(CDN[url.href]), contentType: TYPES['.js'] });
     if (url.hostname === 'fonts.googleapis.com') return route.fulfill({ body: '', contentType: TYPES['.css'] });

@@ -94,7 +94,7 @@ export default async function auth(app) {
     if (id) mailLater('verificar', address, b.idioma, siteLink(config, b.idioma, 'verificar', await issueToken(id, 'verificar')));
     else {
       const [[existing]] = await db.execute('SELECT email, lang FROM users WHERE email = ?', [address]);
-      mailLater('yaExiste', existing.email, existing.lang, `${config.siteUrl}${existing.lang === 'en' ? '/en/' : '/'}#cuenta/olvidada`);
+      mailLater('yaExiste', existing.email, existing.lang, `${config.siteUrl}${existing.lang === 'en' ? '/en/' : '/'}#cuenta/olvido`);
     }
     reply.code(202).send({ ok: true });
   });

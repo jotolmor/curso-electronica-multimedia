@@ -23,6 +23,10 @@ if (command === '--sellar' || command === '--revisada') {
   const state = { public: loadState('public'), private: loadState('private') };
   for (const item of pick()) {
     const which = item.privada ? 'private' : 'public';
+    if (item.problemas.includes('falta el archivo')) {
+      console.log(`Falta, no se puede ${command === '--sellar' ? 'sellar' : 'revisar'}: ${item.en}`);
+      continue;
+    }
     if (command === '--sellar') state[which][item.en] = { origen: item.origen, huella: item.huella, revisada: false };
     else if (!state[which][item.en] || state[which][item.en].huella !== item.huella) {
       console.error(`${item.en}: séllala antes de marcarla como revisada`);

@@ -55,6 +55,11 @@ export function inventory() {
   for (const f of list('apps/web/src/lessons/en', /\.(html|js)$/)) {
     if (!exists(`apps/web/src/lessons/es/${f}`)) items.push({ en: `apps/web/src/lessons/en/${f}`, origen: '', huella: '', problemas: ['no hay lección española con ese nombre'] });
   }
+  // Páginas legales
+  for (const f of list('apps/web/src/legal/es', /\.html$/)) pair(`apps/web/src/legal/es/${f}`, `apps/web/src/legal/en/${f}`);
+  for (const f of list('apps/web/src/legal/en', /\.html$/)) {
+    if (!exists(`apps/web/src/legal/es/${f}`)) items.push({ en: `apps/web/src/legal/en/${f}`, origen: '', huella: '', problemas: ['no hay página legal española con ese nombre'] });
+  }
   // Página e índice
   pair('apps/web/index.html', 'apps/web/en/index.html');
   // Datos de los simuladores: X.en.js sale de X.js
@@ -123,7 +128,8 @@ function visible(item) {
   if (!exists(item.en)) return '';
   const src = read(item.en);
   if (/\.js$/.test(item.en)) return [...src.matchAll(/'((?:[^'\\]|\\.)*)'|`([^`]*)`|"((?:[^"\\]|\\.)*)"/g)].map(m => m[1] ?? m[2] ?? m[3]).join('\n');
-  return src.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ');
+  // Lo marcado como español (el nombre de una ley, por ejemplo) no cuenta
+  return src.replace(/<(\w+)[^>]*\slang="es"[^>]*>[^<]*<\/\1>/g, ' ').replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ');
 }
 
 // Palabras que en un texto inglés delatan español sin traducir

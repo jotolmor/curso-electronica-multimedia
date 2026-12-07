@@ -117,7 +117,7 @@
   "Contraseña (10 caracteres o más)": "Password (10 characters or more)",
   "Nombre visible (opcional)": "Display name (optional)",
   "Tengo 14 años o más": "I am 14 or older",
-  "Solo guardamos tu correo, tu contraseña cifrada, tu nombre visible si lo pones, tu idioma y tu progreso.": "We only store your email, your hashed password, your display name if you give one, your language and your progress.",
+  "Guardamos tu correo, tu contraseña cifrada, tu nombre visible si lo pones, tu idioma, tu progreso, tus intentos de reparación y tus sesiones abiertas, sin la dirección IP.": "We store your email, your hashed password, your display name if you give one, your language, your progress, your repair attempts and your open sessions, without the IP address.",
   "Crear la cuenta": "Create account",
   "Te hemos enviado un correo a {email}. Abre el enlace que lleva para confirmar la cuenta; caduca en 7 días.": "We have sent an email to {email}. Open the link in it to confirm your account; it expires in 7 days.",
   "Ya tengo cuenta": "I already have an account",
@@ -157,5 +157,6 @@
   "Borrar mi cuenta": "Delete my account",
   "Tu cuenta se ha borrado.": "Your account has been deleted.",
   "Fuentes consultadas:": "Sources consulted:",
-  " y ": " and "
+  " y ": " and ",
+  "Leer la política de privacidad": "Read the privacy policy"
 }

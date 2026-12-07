@@ -1,7 +1,7 @@
 {
   "apps/web/en/index.html": {
     "origen": "apps/web/index.html",
-    "huella": "38f234b7ce4084db",
+    "huella": "4dd1f7076309822f",
     "revisada": false
   },
   "apps/web/src/boards/conmutada.json#en": {
@@ -21,7 +21,22 @@
   },
   "apps/web/src/i18n/en.json": {
     "origen": "textos t() de apps/web/src",
-    "huella": "78d4ed284816f5d3",
+    "huella": "906cd752a52e7a2a",
+    "revisada": false
+  },
+  "apps/web/src/legal/en/aviso-legal.html": {
+    "origen": "apps/web/src/legal/es/aviso-legal.html",
+    "huella": "ca22d2cbb15af539",
+    "revisada": false
+  },
+  "apps/web/src/legal/en/cookies.html": {
+    "origen": "apps/web/src/legal/es/cookies.html",
+    "huella": "b24a8e6681b3fc5a",
+    "revisada": false
+  },
+  "apps/web/src/legal/en/privacidad.html": {
+    "origen": "apps/web/src/legal/es/privacidad.html",
+    "huella": "40b8c459fcba5316",
     "revisada": false
   },
   "apps/web/src/lessons/en/00-inicio.html": {

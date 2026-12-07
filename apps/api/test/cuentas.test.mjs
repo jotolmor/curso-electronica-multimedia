@@ -96,6 +96,7 @@ test('registrarse con un correo que ya existe responde igual y avisa por correo'
   assert.equal(r.status, 202);
   assert.deepEqual(r.json, { ok: true });
   assert.equal(ctx.outbox.at(-1).kind, 'yaExiste');
+  assert.match(JSON.stringify(ctx.outbox.at(-1)), /#cuenta\/olvido(?![a-z])/);
   const [[{ n }]] = await ctx.db.query("SELECT COUNT(*) AS n FROM users WHERE email = 'repe@prueba.es'");
   assert.equal(n, 1);
   // Volver a pedir la verificación de una cuenta ya verificada no envía nada

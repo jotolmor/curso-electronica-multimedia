@@ -111,10 +111,10 @@ export async function tourLessons(browser, target, start) {
   const { page, errors, close } = await openCourse(browser, target, { initScript: control, viewport: TALL, start });
   try {
     page.setDefaultTimeout(0);
-    // El índice sin el cambio de idioma, que la página original no tiene
+    // El índice sin el cambio de idioma ni los enlaces legales, que la página original no tiene
     const nav = () => {
       const copy = document.querySelector('nav').cloneNode(true);
-      copy.querySelectorAll('a[data-lang]').forEach(a => {
+      copy.querySelectorAll('a[data-lang], [data-legal]').forEach(a => {
         if (a.nextSibling?.nodeType === 3 && !a.nextSibling.textContent.trim()) a.nextSibling.remove();
         a.remove();
       });
