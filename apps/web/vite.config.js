@@ -23,6 +23,20 @@ const lessons = {
   },
 };
 
+// Botón de donación voluntaria: la dirección de la página de Ko-fi va en donaciones.json (o en KOFI_URL). Sin ella, el
+// enlace no sale. Es un enlace normal: el sitio no carga nada de Ko-fi.
+const donations = {
+  name: 'donaciones',
+  transformIndexHtml: {
+    order: 'pre',
+    handler: html => {
+      const url = process.env.KOFI_URL || JSON.parse(fs.readFileSync(path.join(import.meta.dirname, 'donaciones.json'), 'utf8')).kofi;
+      if (url && !/^https:\/\/ko-fi\.com\/\w+$/.test(url)) throw new Error('donaciones.json: la dirección debe ser https://ko-fi.com/<nombre>');
+      return url ? html.replace('__KOFI__', url) : html.replace(/<a [^>]*data-apoyo[^>]*>[^<]*<\/a>\r?\n/, '');
+    },
+  },
+};
+
 // Pone en cada página legal (legal/ y en/legal/) su texto, src/legal/<idioma>/<página>.html. Si falta el inglés, va el
 // español con un aviso; si falta el español, solo el aviso.
 const fragment = (lang, name) => {
@@ -105,7 +119,7 @@ const serviceWorker = () => {
 export default defineConfig(({ command, mode }) => ({
   // La API local («npm run api») en la misma dirección que el sitio, como en producción: la cookie de sesión viaja sola
   server: { proxy: { '/api': 'http://127.0.0.1:' + (process.env.API_PUERTO || 3000) } },
-  plugins: [lessons, legal, privateBoards(command === 'serve' || mode.startsWith('privado'), mode === 'privado-referencia'), serviceWorker()],
+  plugins: [lessons, donations, legal, privateBoards(command === 'serve' || mode.startsWith('privado'), mode === 'privado-referencia'), serviceWorker()],
   build: {
     // Una página por idioma, las legales y el panel de administración (sin enlace desde el curso)
     rollupOptions: {

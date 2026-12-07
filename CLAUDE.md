@@ -9,7 +9,7 @@ Curso interactivo de electrónica y reparación, de básico a avanzado, con labo
 - Dominio previsto: www.cursoelectronicamultimedia.com
 - Idiomas: español e inglés.
 - Repositorio: público.
-- Objetivo actual: SaaS público y gratuito. Más adelante, SaaS de pago.
+- El curso es y seguirá siendo gratuito; se pedirá una donación voluntaria para mantener el proyecto al día. No habrá pago, suscripciones ni contenido protegido (decidido el 2026-12-07).
 
 ## Estado actual
 
@@ -58,7 +58,7 @@ Curso interactivo de electrónica y reparación, de básico a avanzado, con labo
 3. Cuentas y progreso: API Node.js y MySQL, registro y acceso, progreso sincronizado, textos legales (RGPD, LOPDGDD, LSSI).
 4. Lanzamiento: Cloudflare Pages y Hetzner, app instalable (PWA), pruebas en móvil.
 
-Después: pago con Stripe Billing, contenido protegido y certificados.
+Después: donaciones voluntarias por Ko-fi (la dirección va en `apps/web/donaciones.json`; vacía, no sale el botón), por enlace externo, sin scripts de terceros ni ventajas para quien dona. Las tablas `plans` y `subscriptions` quedan sin usar.
 
 - Placa Samsung BN44-00604: se publica tal cual y debe acercarse lo máximo posible a la placa real. Nunca se publica el PDF ni una copia del esquema, solo la simulación; se puede retirar al instante desde el panel si hubiera una reclamación.
 - Traducción al inglés: la hace Claude en las sesiones de trabajo, sin API de traducción ni cuenta externa, respetando el glosario `i18n/glosario.csv`. Las traducciones se guardan en archivos por idioma, cada una con la huella del texto español del que sale y si está revisada; las pruebas avisan si el español cambia y la traducción se queda atrás. Se revisan antes de publicarse; no se traduce al vuelo. (Antes estaba decidido Google Cloud Translation; se cambió el 2026-12-06.)
