@@ -15,6 +15,7 @@ import resistenciaLed from './resistencia-led.js';
 import taller from './taller.js';
 import temporizador555 from './temporizador-555.js';
 import transistor from './transistor.js';
+import { API } from '../lib/api.js';
 
 export const SIMS = {
   fundamentos: [ohm],
@@ -28,10 +29,12 @@ export const SIMS = {
   taller: [taller],
 };
 
-// Simuladores con three.js, que se descargan al abrir su lección. boxes: los elementos donde se montan
+// Simuladores con three.js, que se descargan al abrir su lección. boxes: los elementos donde se montan. Su default()
+// devuelve (o promete) la función que dibuja un fotograma
 export const LABS = {
   seguridad: { boxes: ['labCon'], load: () => import('./laboratorio-conmutada.js') },
-  // Con boxes vacío no hay placas reales en esta copia
-  modelos: { boxes: [...document.querySelectorAll('#modelos .sim')].map(s => s.id), load: () => import('./placas-privadas.js') },
+  // Placas reales: sus elementos los crea el propio módulo (dynamic). Solo se cargan si esta copia tiene placas privadas
+  // (__PLACAS_PRIVADAS__, de vite.config.js) o API de donde sacarlas
+  ...((__PLACAS_PRIVADAS__ || API) && { modelos: { boxes: [], dynamic: true, load: () => import('./placas-reales.js') } }),
   placa3d: { boxes: ['b3d', 'labLin', 'labTr'], load: () => import('./laboratorios-placas.js') },
 };

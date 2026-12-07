@@ -4,10 +4,11 @@
 export const API = import.meta.env.VITE_API_URL ?? (import.meta.env.DEV ? '/api/v1' : '');
 
 export class ApiFailure extends Error {
-  constructor(status, code, message) {
+  constructor(status, code, message, details) {
     super(message ?? code);
     this.status = status;
     this.code = code;
+    this.details = details; // lista { ruta, mensaje } en algunos errores (una placa que no valida)
   }
 }
 
@@ -24,6 +25,6 @@ export async function api(method, path, body) {
     throw new ApiFailure(0, 'sin_conexion');
   }
   const data = res.status === 204 ? null : await res.json().catch(() => null);
-  if (!res.ok) throw new ApiFailure(res.status, data?.error?.codigo ?? 'error', data?.error?.mensaje);
+  if (!res.ok) throw new ApiFailure(res.status, data?.error?.codigo ?? 'error', data?.error?.mensaje, data?.error?.detalles);
   return data;
 }

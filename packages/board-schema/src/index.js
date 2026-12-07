@@ -55,6 +55,14 @@ function semantic(doc, err) {
     faults.add(f.id);
     if (!parts.has(f.part)) err(`faults/${i}/part`, `componente desconocido «${f.part}»`);
   });
+  /* Práctica: un solo bloque lab, y tablas con tantas celdas por fila como columnas */
+  if (doc.practice) {
+    const blocks = doc.practice.blocks;
+    if (blocks.filter(b => b.kind === 'lab').length !== 1) err('practice/blocks', 'la práctica necesita un bloque «lab», y solo uno');
+    blocks.forEach((b, i) => b.kind === 'table' && b.rows.forEach((r, j) => {
+      if (r.length !== b.head.length) err(`practice/blocks/${i}/rows/${j}`, `la fila tiene ${r.length} celdas y la tabla ${b.head.length} columnas`);
+    }));
+  }
   const part = (path, k) => { if (!parts.has(k)) err(path, `componente desconocido «${k}»`); };
   doc.seq.forEach((k, i) => part(`seq/${i}`, k));
 

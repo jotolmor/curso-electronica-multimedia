@@ -73,5 +73,11 @@ section.view{max-width:760px;margin-bottom:56px} body.js section.view{display:no
 #cuenta input[type=email],#cuenta input[type=password],#cuenta input[type=text],#cuenta select{width:100%;font:15px var(--body)}
 #cuenta input[type=email],#cuenta input[type=password]{padding:6px 8px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
 #cuenta .foot{margin-top:4px} #cuenta .msg:empty{display:none} #cuenta form.danger button{background:var(--warn);border-color:var(--warn)} #cuenta .sub{color:var(--mute);font-size:13px;margin:0} button:disabled{opacity:.6;cursor:wait}
+#modelos .small{font-size:14px}
+.panel{max-width:1100px;margin:0 auto;padding:28px 20px 80px} .panel h2{margin-top:28px}
+.admin-form{display:grid;gap:10px;max-width:480px;margin:12px 0} .admin-form label{display:flex;flex-direction:column;gap:3px;font-size:14px;color:var(--mute)}
+.admin-form input{font:15px var(--body);padding:6px 8px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
+.panel table.boards td{vertical-align:top} .panel .versions table{margin-top:8px;font-size:13.5px}
+button.danger{background:var(--warn);border-color:var(--warn);color:var(--panel)}
 .sessions{list-style:none;padding:0}.sessions li{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);max-width:none}
 @media (max-width:800px){.shell{grid-template-columns:1fr}nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);max-height:46vh}main{padding:20px 16px 60px}h1{font-size:30px}h2{font-size:25px}}

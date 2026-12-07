@@ -16,6 +16,7 @@ const CW = 876; // ancho de la vista 2D, en píxeles del canvas
 /* Monta el laboratorio de una placa dentro de root. board es un documento JSON que ha pasado el validador
    (packages/board-schema).
    options.state: valores con los que sustituir el estado inicial de la placa. options.lang: idioma ('es' o 'en').
+   options.onRepair({ fault, part }): se llama al reparar una avería (part: componente extraído o en la punta roja).
    Devuelve { tick, destroy }: tick() avanza y dibuja un fotograma si el laboratorio está a la vista. */
 export function createLab(root, board, options = {}) {
   if (board?.schema === undefined) throw new Error('createLab espera un documento JSON de placa (packages/board-schema)');
@@ -148,6 +149,9 @@ export function createLab(root, board, options = {}) {
       return;
     }
     S.fixed = faultData(c, S, parts, S.f);
+    // Quien use el laboratorio (el sitio, para guardar el intento) sabe qué avería se reparó y qué componente
+    // tenía el alumno extraído o en la punta roja
+    options.onRepair?.({ fault: S.f, part: S.ext ?? S.sel ?? null });
     S.f = '';
     select.value = '';
     if (S.ext) {

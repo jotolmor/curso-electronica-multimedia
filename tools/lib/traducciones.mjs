@@ -88,8 +88,7 @@ export function inventory() {
     for (const d of fs.readdirSync(PRIVATE, { withFileTypes: true })) {
       if (!d.isDirectory()) continue;
       const dir = rel(path.join(PRIVATE, d.name));
-      if (exists(`${dir}/placa.json`)) board(`${dir}/placa.json`, true);
-      if (exists(`${dir}/practica.html`)) pair(`${dir}/practica.html`, `${dir}/practica.en.html`, { privada: true });
+      if (exists(`${dir}/placa.json`)) board(`${dir}/placa.json`, true); // con el texto de su práctica 18 (practice)
     }
   }
   return items;

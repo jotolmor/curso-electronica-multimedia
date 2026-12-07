@@ -155,5 +155,7 @@
   "Se borran en el acto la cuenta, el progreso guardado en ella y sus sesiones. No se puede deshacer. El progreso de este navegador se queda en él.": "The account, the progress saved in it and its sessions are deleted at once. This cannot be undone. The progress in this browser stays there.",
   "Escribe tu contraseña para confirmarlo": "Enter your password to confirm",
   "Borrar mi cuenta": "Delete my account",
-  "Tu cuenta se ha borrado.": "Your account has been deleted."
+  "Tu cuenta se ha borrado.": "Your account has been deleted.",
+  "Fuentes consultadas:": "Sources consulted:",
+  " y ": " and "
 }

@@ -6,7 +6,9 @@ import rateLimit from '@fastify/rate-limit';
 import { createPool } from '@curso/db';
 import { ApiError, errorHandler, notFoundHandler } from './errors.js';
 import { createMailer } from './lib/mail.js';
+import admin from './routes/admin.js';
 import auth from './routes/auth.js';
+import boards from './routes/boards.js';
 import me from './routes/me.js';
 import progress from './routes/progress.js';
 
@@ -55,6 +57,8 @@ export async function buildApp(config, { db = createPool(config.db), mailer = cr
     await api.register(auth);
     await api.register(me);
     await api.register(progress);
+    await api.register(boards);
+    await api.register(admin);
   }, { prefix: PREFIX });
 
   return app;

@@ -252,8 +252,9 @@ function prepare({ raiz, condensador }) {
 }
 
 // Abre la placa en una página y graba las averías que le va dando next()
-async function worker(browser, target, board, next) {
-  const { page, errors, close } = await openCourse(browser, target, { initScript: control, viewport: TALL });
+// board.api, si está, atiende las peticiones a la API (placas servidas por la API); no pasa a la página
+async function worker(browser, target, { api, ...board }, next) {
+  const { page, errors, close } = await openCourse(browser, target, { initScript: control, viewport: TALL, api });
   try {
     page.setDefaultTimeout(0);
     await openLesson(page, board.seccion);

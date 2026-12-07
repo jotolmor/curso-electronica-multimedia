@@ -48,6 +48,22 @@ Las **plantillas** son textos con expresiones entre llaves: `"{round(v)} V"`. So
 
 `status` es una lista de `{ label, value }`. `value` son reglas `{ when, text, tone }`: vale la primera cuyo `when` se cumple. `tone` colorea el valor: `"ok"` (verde) o `"warn"` (rojo), por ejemplo para avisar de que el primario tiene tensión.
 
+## Práctica (placas reales)
+
+`practice`, opcional, es el texto de la práctica 18 de una placa real, como datos y sin HTML: el sitio lo pinta
+(`apps/web/src/lib/practice.js`). Lleva `title` y `blocks`, una lista de bloques según su `kind`:
+
+| `kind` | Campos |
+|---|---|
+| `paragraph` | `text`; `small: true` para letra pequeña |
+| `table` | `head` (columnas) y `rows`, con tantas celdas por fila como columnas |
+| `warning` | `text` y, opcional, `title` (en negrita) |
+| `tip` | `text` |
+| `lab` | Donde se monta el laboratorio; `id` opcional (por omisión `lab-<id de la placa>`). Exactamente uno |
+| `sources` | `links` (`text` y `url`, solo `https://`) y `note` opcional. Se pinta «Fuentes consultadas: …» |
+
+Todos los textos son `{ es, en }`. Sin `practice`, la práctica 18 muestra el nombre de la placa y su laboratorio.
+
 ## Formas 3D
 
 `shape` es una lista de piezas:

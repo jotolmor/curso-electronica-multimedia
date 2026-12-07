@@ -11,6 +11,9 @@ let user = null; // perfil de la cuenta con la sesión abierta
 let notice = ''; // aviso para la próxima vista (por ejemplo, «Has cerrado la sesión»)
 let section, link;
 
+/* Si hay sesión abierta (para guardar los intentos de los laboratorios) */
+export const signedIn = () => !!user;
+
 const ERRORS = {
   sin_conexion: t('No hay conexión con el servidor. Prueba de nuevo más tarde.'),
   credenciales_incorrectas: t('El correo o la contraseña no son correctos.'),

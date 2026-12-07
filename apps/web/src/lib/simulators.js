@@ -11,21 +11,23 @@ let visible;
 async function startLabs(id, ticks) {
   const { boxes, load } = LABS[id], section = $(id);
   boxes.forEach(box => $(box).querySelector('[data-error]')?.remove());
+  section.querySelector(':scope > [data-error]')?.remove();
   section.setAttribute('aria-busy', 'true');
   try {
-    const tick = (await load()).default();
+    const tick = await (await load()).default();
     if (tick) ticks.push(tick);
   } catch (error) {
     console.error(error);
     started.delete(id); // se vuelve a intentar la próxima vez que se abra la lección
-    for (const box of boxes) {
-      if ($(box).childElementCount) continue;
+    const failed = () => {
       const p = document.createElement('p');
       p.className = 'msg ko';
       p.dataset.error = '';
       p.textContent = t('No se pudo cargar el motor 3D en este navegador.');
-      $(box).append(p);
-    }
+      return p;
+    };
+    for (const box of boxes) if (!$(box).childElementCount) $(box).append(failed());
+    if (LABS[id].dynamic) section.append(failed()); // sus elementos los crea el módulo, que no llegó a cargarse
   }
   section.removeAttribute('aria-busy');
 }
@@ -35,7 +37,7 @@ export function showSimulators(id) {
   if (started.has(id)) return;
   const ticks = (SIMS[id] || []).map(start => start()).filter(Boolean);
   started.set(id, ticks);
-  if (LABS[id]?.boxes.length) startLabs(id, ticks);
+  if (LABS[id]?.boxes.length || LABS[id]?.dynamic) startLabs(id, ticks);
 }
 
 export function animate() {

@@ -106,3 +106,25 @@ test('aislamiento', () => {
   assert.deepEqual(errorsOf(d => { iso(d); delete d.gnd; }), [], 'con isolation, gnd es opcional');
   rejects(d => { delete d.gnd; }, /falta el campo «gnd» \(solo se puede omitir con isolation\)/);
 });
+
+test('práctica: bloques como datos, un solo laboratorio y enlaces https', () => {
+  const tx = es => ({ es, en: es });
+  const practice = blocks => d => { d.practice = { title: tx('Placa'), blocks }; };
+  const ok = [
+    { kind: 'paragraph', text: tx('Texto') },
+    { kind: 'table', head: [tx('A'), tx('B')], rows: [[tx('1'), tx('2')]] },
+    { kind: 'warning', title: tx('Cuidado.'), text: tx('Red') },
+    { kind: 'tip', text: tx('Consejo') },
+    { kind: 'lab', id: 'labX' },
+    { kind: 'sources', links: [{ text: tx('Hilo'), url: 'https://ejemplo.test/a?b=1' }], note: tx('Nota') },
+    { kind: 'paragraph', text: tx('Pie'), small: true },
+  ];
+  assert.deepEqual(errorsOf(practice(ok)), []);
+  rejects(practice(ok.filter(b => b.kind !== 'lab')), /^practice\/blocks: la práctica necesita un bloque «lab»/);
+  rejects(practice([...ok, { kind: 'lab' }]), /^practice\/blocks: la práctica necesita un bloque «lab»/);
+  rejects(practice([{ kind: 'lab' }, { kind: 'table', head: [tx('A'), tx('B')], rows: [[tx('1')]] }]), /^practice\/blocks\/1\/rows\/0: la fila tiene 1 celdas/);
+  for (const url of ['http://ejemplo.test', 'javascript:alert(1)', 'https://a.test/"><script>']) {
+    rejects(practice([{ kind: 'lab' }, { kind: 'sources', links: [{ text: tx('x'), url }] }]), /^practice\/blocks\/1/);
+  }
+  rejects(practice([{ kind: 'lab' }, { kind: 'html', text: tx('<b>no</b>') }]), /^practice\/blocks\/1/);
+});

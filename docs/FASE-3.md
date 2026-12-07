@@ -76,11 +76,14 @@ Hecho.
 
 ### 5. Placas desde la base de datos y panel de administración
 
+Hecho.
+
 - `GET /catalog` (lecciones y placas publicadas) y `GET /boards/:slug` (documento de la versión publicada; una placa retirada o en borrador no existe para el público).
 - Administración: `POST /admin/boards` (subir), `GET /admin/boards/:slug/versions`, `POST /admin/boards/:slug/publish` y `PATCH /admin/boards/:slug` (estado, plan mínimo). Un panel, `apps/web/admin/`, sin enlace desde el curso.
 - La práctica 18 carga las placas reales de la API. El texto de su práctica entra en el documento de la placa como datos (sin HTML), con su campo en el esquema.
 - `POST /attempts` y `GET /attempts?board=`: cada diagnóstico de una avería en el laboratorio, con sesión.
 - Las pruebas de lecturas y de aspecto de las placas privadas siguen pasando, ahora también con la placa servida por la API.
+- Cómo quedó: el campo `practice` (título y bloques paragraph, table, warning, tip, lab y sources; enlaces solo https) lo pinta `apps/web/src/lib/practice.js`, sin HTML. La introducción general de la práctica («Cómo se añade una placa», el proceso con Claude) no era de ninguna placa y ya no se muestra. `GET /admin/boards` y `GET /admin/boards/:slug/versions/:version` se añadieron para el panel. Los intentos los manda el sitio al pulsar «Reparar la avería» (`onRepair` del motor), en cualquier laboratorio cuya placa esté publicada en la base; si acertó lo decide la API (el componente que el alumno tenía extraído o en la punta roja es el de la avería).
 
 ### 6. Textos legales
 

@@ -34,8 +34,11 @@ npm run api            # API en http://127.0.0.1:3000/api/v1, se reinicia al cam
 | `POST /auth/password/forgot` (`email`) · `POST /auth/password/reset` (`token`, `password`) | Público. Cambiarla cierra las demás sesiones y abre una |
 | `GET`, `PATCH`, `DELETE /me` · `GET /me/export` · `GET /me/sessions` · `DELETE /me/sessions/:id` | Sesión |
 | `GET /progress` · `PUT /progress/lessons/:slug` (`completada`) · `POST /progress/import` (`lecciones`) | Sesión |
+| `GET /catalog` (lecciones y placas publicadas) · `GET /boards/:slug` (documento de la versión publicada, tal como se subió; cabecera `x-version`) | Público. Una placa en borrador o retirada da 404 |
+| `POST /attempts` (`placa`, `version`, `averia`, `diagnostico`) · `GET /attempts?board=` | Sesión. Si acertó lo decide la API con el documento de esa versión |
+| `GET /admin/boards` · `POST /admin/boards` (`documento`: el texto JSON, hasta 2 MB; `nota`) · `GET /admin/boards/:slug/versions` · `GET /admin/boards/:slug/versions/:version` · `POST /admin/boards/:slug/publish` (`version`) · `PATCH /admin/boards/:slug` (`estado`, `planMinimo`) | Administrador (`node tools/admin.mjs <correo>` da el rol). Una placa que no valida da 400 `placa_no_valida` con `detalles` |
 
-- Errores: `{ "error": { "codigo": "…", "mensaje": "…" } }`. El sitio traduce por el código.
+- Errores: `{ "error": { "codigo": "…", "mensaje": "…" } }` (algunos, con `detalles`). El sitio traduce por el código.
 - Lo que no es `GET` necesita `Origin` de `API_ORIGENES` y cuerpo JSON (no se admite `text/plain`).
 - Un campo que no está en el esquema de la ruta es un error 400.
 - Límites, en memoria (un solo proceso): por IP en las rutas de `auth`; fallos de acceso, 5 por correo e IP y 50 por correo cada 15 minutos; 5 fallos de la contraseña actual por cuenta en el perfil; 3 correos por dirección y hora.
@@ -46,7 +49,7 @@ npm run api            # API en http://127.0.0.1:3000/api/v1, se reinicia al cam
 ## Código
 
 - `src/app.js`: `buildApp(config, { db, mailer })`, sin abrir puertos. `src/server.js` la arranca.
-- `src/routes/`: `auth`, `me` y `progress`. El usuario siempre sale de la sesión (`requireUser`), nunca de la petición.
+- `src/routes/`: `auth`, `me`, `progress`, `boards` (catálogo, placas e intentos) y `admin`. El usuario siempre sale de la sesión (`requireUser`), nunca de la petición.
 - `src/lib/`: contraseñas y tokens (`secrets.js`), sesiones, correo y limpieza.
 - `tools/limpieza.mjs`: sesiones caducadas, enlaces usados o caducados y cuentas sin verificar de más de 7 días. En producción, una vez al día.
 

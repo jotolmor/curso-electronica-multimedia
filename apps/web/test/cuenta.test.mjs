@@ -7,10 +7,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { build } from 'vite';
-import { ROOT, launch, openCourse, openLesson } from '../../../tools/lib/browser.mjs';
+import { launch, openCourse, openLesson } from '../../../tools/lib/browser.mjs';
 import { spanishIn } from '../../../tools/lib/traducciones.mjs';
 import { setup, tokenFrom } from '../../api/test/ayuda.mjs';
+import { buildWithApi, device, realErrors as real, until } from './con-api.mjs';
 
 const SITE = path.join(os.tmpdir(), 'curso-sitio-con-api');
 const PASSWORD = 'contraseña de prueba';
@@ -20,8 +20,7 @@ let browser;
 
 before(async () => {
   if (skip) return;
-  process.env.VITE_API_URL = '/api/v1';
-  await build({ root: path.join(ROOT, 'apps/web'), configFile: path.join(ROOT, 'apps/web/vite.config.js'), logLevel: 'warn', build: { outDir: SITE, emptyOutDir: true } });
+  await buildWithApi(SITE);
   browser = await launch();
 });
 after(async () => {
@@ -29,42 +28,14 @@ after(async () => {
   await ctx.close?.();
 });
 
-/* Un equipo: pasa las peticiones de la página a la API y guarda su cookie de sesión, como haría el navegador */
-function device() {
-  let cookie = null;
-  return async route => {
-    const r = route.request();
-    const url = new URL(r.url());
-    const headers = { ...r.headers() };
-    delete headers.cookie;
-    if (cookie) headers.cookie = cookie;
-    const res = await ctx.app.inject({ method: r.method(), url: url.pathname + url.search, headers, payload: r.postDataBuffer() ?? undefined });
-    const m = /^sesion=([^;]*)/m.exec([].concat(res.headers['set-cookie'] ?? []).join('\n'));
-    if (m) cookie = m[1] ? `sesion=${m[1]}` : null;
-    const out = {};
-    for (const [k, v] of Object.entries(res.headers)) if (!['set-cookie', 'content-length', 'connection', 'transfer-encoding'].includes(k)) out[k] = String(v);
-    await route.fulfill({ status: res.statusCode, headers: out, body: res.rawPayload });
-  };
-}
-
-async function until(fn, what) {
-  for (const end = Date.now() + 15_000; ;) {
-    const v = await fn();
-    if (v) return v;
-    if (Date.now() > end) throw new Error('No llega: ' + what);
-    await new Promise(r => setTimeout(r, 50));
-  }
-}
 const mail = (to, kind) => until(() => { try { return tokenFrom(ctx.outbox, to, kind); } catch { return null; } }, `correo ${kind}`);
 const progress = async email => {
   const [rows] = await ctx.db.query('SELECT p.lesson_slug FROM lesson_progress p JOIN users u ON u.id = p.user_id WHERE u.email = ? AND p.completed = 1 ORDER BY 1', [email]);
   return rows.map(r => r.lesson_slug).join(',');
 };
-// Las respuestas 4xx de la API las anota la consola del navegador; las demás cosas que salgan son errores de verdad
-const real = errors => errors.filter(e => !/Failed to load resource/.test(e));
 
 async function open(start = '/') {
-  const c = await openCourse(browser, SITE, { api: device(), start });
+  const c = await openCourse(browser, SITE, { api: device(ctx.app), start });
   const page = c.page;
   const account = page.locator('#cuenta');
   return {

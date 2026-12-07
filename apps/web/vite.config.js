@@ -20,10 +20,11 @@ const lessons = {
   },
 };
 
-/* Placas de equipos reales, que no están en git: private-boards/<placa>/ con placa.json, practica.html y practica.en.html
-   (texto de la práctica 18 en cada idioma) y grabacion.json (raiz: el elemento donde se monta). Sin placas, la práctica
-   18 se queda como está. Con reference, cada placa va sin los campos de su grabacion.json referenciaSin: es la placa
-   tal como la grabó la página original, para compararla con sus lecturas de referencia. */
+/* Placas de equipos reales, que no están en git: private-boards/<placa>/placa.json (con el texto de su práctica 18 en
+   el campo practice) y grabacion.json. Las da el módulo virtual:placas-privadas (una lista de documentos), y
+   __PLACAS_PRIVADAS__ dice cuántas hay. Sin placas, la práctica 18 se queda como está. Con reference, cada placa va sin
+   los campos de su grabacion.json referenciaSin: es la placa tal como la grabó la página original, para compararla
+   con sus lecturas de referencia. */
 const boardFile = dir => path.join(dir, 'placa.json');
 function privateBoards(include, reference) {
   const boards = !include || !fs.existsSync(PRIVATE) ? [] : fs.readdirSync(PRIVATE)
@@ -32,6 +33,7 @@ function privateBoards(include, reference) {
   const ID = 'virtual:placas-privadas';
   return {
     name: 'placas-privadas',
+    config: () => ({ define: { __PLACAS_PRIVADAS__: String(boards.length) } }),
     resolveId: id => (id === ID ? '\0' + ID : undefined),
     load(id) {
       if (id !== '\0' + ID) return;
@@ -41,15 +43,7 @@ function privateBoards(include, reference) {
         for (const k of JSON.parse(read(d, 'grabacion.json')).referenciaSin ?? []) delete doc[k];
         return `const placa${i} = ${JSON.stringify(doc)};\n`;
       });
-      const list = boards.map((d, i) => `[${JSON.stringify(JSON.parse(read(d, 'grabacion.json')).raiz.slice(1))}, placa${i}]`);
-      return imports.join('') + `export default [${list.join(', ')}];`;
-    },
-    transformIndexHtml(html) {
-      if (!boards.length) return html;
-      const en = /<html lang="en"/.test(html);
-      const gap = en ? '<p>No real boards are available in this copy.</p>\n' : '<p>No hay placas reales disponibles en esta copia.</p>\n';
-      if (!html.includes(gap)) throw new Error('La práctica 18 no tiene el hueco de las placas privadas');
-      return html.replace(gap, () => boards.map(d => read(d, en ? 'practica.en.html' : 'practica.html')).join(''));
+      return imports.join('') + `export default [${boards.map((d, i) => 'placa' + i).join(', ')}];`;
     },
   };
 }
@@ -62,8 +56,8 @@ export default defineConfig(({ command, mode }) => ({
   server: { proxy: { '/api': 'http://127.0.0.1:' + (process.env.API_PUERTO || 3000) } },
   plugins: [lessons, privateBoards(command === 'serve' || mode.startsWith('privado'), mode === 'privado-referencia')],
   build: {
-    // Una página por idioma
-    rollupOptions: { input: { es: path.join(import.meta.dirname, 'index.html'), en: path.join(import.meta.dirname, 'en/index.html') } },
+    // Una página por idioma y el panel de administración (sin enlace desde el curso)
+    rollupOptions: { input: { es: path.join(import.meta.dirname, 'index.html'), en: path.join(import.meta.dirname, 'en/index.html'), admin: path.join(import.meta.dirname, 'admin/index.html') } },
     ...(mode.startsWith('privado') && { outDir: path.join(PRIVATE, mode === 'privado' ? 'sitio' : 'sitio-referencia'), emptyOutDir: true }),
     // three.js ocupa unos 600 KB sin comprimir: es lo esperado, y solo se carga en las lecciones con laboratorio
     chunkSizeWarningLimit: 900,

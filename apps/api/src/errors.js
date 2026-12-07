@@ -1,10 +1,12 @@
 // Errores de la API. Siempre salen como { error: { codigo, mensaje } }: el sitio traduce por el código; el mensaje,
 // en español, es para quien lea la respuesta. Nunca llevan detalles internos.
 export class ApiError extends Error {
-  constructor(statusCode, codigo, mensaje) {
+  /* detalles, opcional: lista para quien hizo la petición (por ejemplo, los errores de una placa que no valida) */
+  constructor(statusCode, codigo, mensaje, detalles) {
     super(mensaje);
     this.statusCode = statusCode;
     this.codigo = codigo;
+    this.detalles = detalles;
   }
 }
 
@@ -21,9 +23,9 @@ const BY_STATUS = {
 
 export function errorHandler(err, request, reply) {
   let status = err.statusCode ?? 500;
-  let codigo, mensaje;
+  let codigo, mensaje, detalles;
   if (err instanceof ApiError) {
-    ({ codigo, message: mensaje } = err);
+    ({ codigo, message: mensaje, detalles } = err);
     if (status >= 500) request.log.error(err.cause ?? err);
   }
   else if (err.validation) {
@@ -38,7 +40,7 @@ export function errorHandler(err, request, reply) {
     codigo = 'error_interno';
     mensaje = 'Algo ha fallado en el servidor.';
   }
-  reply.code(status).send({ error: { codigo, mensaje } });
+  reply.code(status).send({ error: { codigo, mensaje, ...(detalles && { detalles }) } });
 }
 
 export function notFoundHandler(request, reply) {

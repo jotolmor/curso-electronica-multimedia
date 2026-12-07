@@ -327,6 +327,28 @@
           "$ref": "#/$defs/text"
         }
       }
+    },
+    "practice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "blocks"
+      ],
+      "description": "Texto de la práctica 18 (placas reales), como datos y sin HTML: el sitio lo pinta. Lleva un bloque lab, donde se monta el laboratorio",
+      "properties": {
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "blocks": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 60,
+          "items": {
+            "$ref": "#/$defs/practiceBlock"
+          }
+        }
+      }
     }
   },
   "$defs": {
@@ -985,6 +1007,202 @@
           "description": "Ranura de aislamiento en 2D: x0, z0, x1, z1"
         }
       }
+    },
+    "practiceBlock": {
+      "type": "object",
+      "description": "Un bloque de la práctica: paragraph, table, warning (aviso), tip (consejo), lab (el laboratorio) o sources (fuentes consultadas)",
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "paragraph",
+            "table",
+            "warning",
+            "tip",
+            "lab",
+            "sources"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "paragraph"
+              }
+            }
+          },
+          "then": {
+            "additionalProperties": false,
+            "required": [
+              "text"
+            ],
+            "properties": {
+              "kind": true,
+              "text": {
+                "$ref": "#/$defs/text"
+              },
+              "small": {
+                "type": "boolean",
+                "description": "Letra más pequeña (notas al pie)"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "table"
+              }
+            }
+          },
+          "then": {
+            "additionalProperties": false,
+            "required": [
+              "head",
+              "rows"
+            ],
+            "properties": {
+              "kind": true,
+              "head": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 6,
+                "items": {
+                  "$ref": "#/$defs/text"
+                }
+              },
+              "rows": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 60,
+                "items": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 6,
+                  "items": {
+                    "$ref": "#/$defs/text"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "warning"
+              }
+            }
+          },
+          "then": {
+            "additionalProperties": false,
+            "required": [
+              "text"
+            ],
+            "properties": {
+              "kind": true,
+              "title": {
+                "$ref": "#/$defs/text"
+              },
+              "text": {
+                "$ref": "#/$defs/text"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "tip"
+              }
+            }
+          },
+          "then": {
+            "additionalProperties": false,
+            "required": [
+              "text"
+            ],
+            "properties": {
+              "kind": true,
+              "text": {
+                "$ref": "#/$defs/text"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "lab"
+              }
+            }
+          },
+          "then": {
+            "additionalProperties": false,
+            "required": [],
+            "properties": {
+              "kind": true,
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+                "description": "id del elemento donde se monta; por omisión lab-<id de la placa>"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "sources"
+              }
+            }
+          },
+          "then": {
+            "additionalProperties": false,
+            "required": [
+              "links"
+            ],
+            "properties": {
+              "kind": true,
+              "links": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 20,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "text",
+                    "url"
+                  ],
+                  "properties": {
+                    "text": {
+                      "$ref": "#/$defs/text"
+                    },
+                    "url": {
+                      "type": "string",
+                      "maxLength": 500,
+                      "pattern": "^https://[^\\s\"'<>]+$"
+                    }
+                  }
+                }
+              },
+              "note": {
+                "$ref": "#/$defs/text"
+              }
+            }
+          }
+        }
+      ]
     }
   }
 }

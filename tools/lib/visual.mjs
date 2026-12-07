@@ -23,6 +23,11 @@ function shoot(raiz) {
   const canvases = all('canvas');
   const flat = canvases.find(c => c.width === 876);
   const solid = canvases.find(c => c !== flat);
+  // La rueda y el clic (MouseEvent) llevan coordenadas enteras: sin esto, el punto exacto dependería de la parte
+  // decimal de la posición del laboratorio en la página, es decir, de lo que haya encima. Se mueve el laboratorio (sin
+  // cambiar la maqueta) hasta que la vista 2D empiece en un píxel entero; el desplazamiento de la página es entero.
+  const at = flat.getBoundingClientRect();
+  root.style.transform = `translate(${Math.ceil(at.left) - at.left}px, ${Math.ceil(at.top) - at.top}px)`;
   const steps = all('li[data-s]');
   const select = all('select')[0];
   const frames = n => { for (let i = 0; i < n; i++) C.paso(100); };
@@ -88,8 +93,8 @@ function shoot(raiz) {
   return shots;
 }
 
-export async function shootLab(browser, target, { seccion, raiz }) {
-  const { page, errors, close } = await openCourse(browser, target, { initScript: control, viewport: TALL });
+export async function shootLab(browser, target, { seccion, raiz, api }) {
+  const { page, errors, close } = await openCourse(browser, target, { initScript: control, viewport: TALL, api });
   try {
     page.setDefaultTimeout(0);
     await openLesson(page, seccion);
