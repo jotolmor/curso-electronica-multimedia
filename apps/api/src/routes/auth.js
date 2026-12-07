@@ -201,7 +201,8 @@ export default async function auth(app) {
   });
 
   /* Contraseña nueva con el enlace del correo. Abrir el enlace también confirma el correo. Cierra todas las sesiones
-     y abre una nueva. */
+     y no abre ninguna (como aconseja OWASP): se entra después con la contraseña nueva. Devuelve el correo para
+     ponerlo en el formulario de acceso; quien tiene el enlace ya lo conoce. */
   app.post('/auth/password/reset', { config: limit(20, '15 minutes'), schema: body({ token, password }) }, async (request, reply) => {
     const hash = await hashPassword(request.body.password); // antes de gastar el enlace: si falla, el enlace sigue valiendo
     const userId = await spendToken(request.body.token, 'contrasena');
@@ -209,7 +210,6 @@ export default async function auth(app) {
     await db.execute('DELETE FROM sessions WHERE user_id = ?', [userId]);
     const [[u]] = await db.execute('SELECT email FROM users WHERE id = ?', [userId]);
     emailFailures.clear(u.email);
-    await startSession(app, request, reply, userId);
-    reply.code(204).send();
+    return { email: u.email };
   });
 }

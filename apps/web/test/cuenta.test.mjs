@@ -9,7 +9,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { launch, openCourse, openLesson } from '../../../tools/lib/browser.mjs';
 import { spanishIn } from '../../../tools/lib/traducciones.mjs';
-import { setup, tokenFrom } from '../../api/test/ayuda.mjs';
+import { client, setup, tokenFrom } from '../../api/test/ayuda.mjs';
 import { buildWithApi, device, realErrors as real, until } from './con-api.mjs';
 
 const SITE = path.join(os.tmpdir(), 'curso-sitio-con-api');
@@ -130,7 +130,12 @@ test('registro, confirmación y progreso guardado en el servidor y visto desde o
   assert.equal(await a.link.textContent(), 'Entrar o registrarse');
   assert.equal(await a.page.textContent('#ptxt'), '1 de 18 lecciones completadas');
 
-  // Contraseña olvidada: el enlace del correo abre la sesión con la nueva
+  // Sin sesión, una lección más en este navegador: al volver a entrar se preguntará por ella
+  await a.mark('pasivos');
+  await a.go('cuenta');
+  await a.waitText('#cuenta h2', 'Entrar');
+
+  // Contraseña olvidada: el enlace del correo cambia la contraseña sin abrir sesión
   await a.account.getByRole('link', { name: 'He olvidado la contraseña' }).click();
   // La vista de acceso tiene el mismo campo de correo: sin esperar, se rellena la que está a punto de desaparecer
   await a.waitText('#cuenta h2', 'He olvidado la contraseña');
@@ -140,13 +145,53 @@ test('registro, confirmación y progreso guardado en el servidor y visto desde o
   await a.go('cuenta/contrasena/' + await mail('eva@prueba.es', 'contrasena'));
   await a.field('Contraseña nueva (10 caracteres o más)', 'otra contraseña larga');
   await a.press('Cambiar la contraseña');
-  await a.waitText('#cuenta', 'Contraseña cambiada. Ya has entrado.');
+  await a.waitText('#cuenta', 'Contraseña cambiada. Entra con la contraseña nueva.');
+  assert.equal(await a.page.evaluate(() => location.hash), '#cuenta');
+  assert.equal(await a.link.textContent(), 'Entrar o registrarse');
+  assert.equal(await a.account.getByLabel('Correo electrónico', { exact: true }).inputValue(), 'eva@prueba.es');
+
+  // Al entrar, pregunta por la lección que la cuenta no tiene: sin añadirla, manda la cuenta
+  await a.field('Contraseña', 'otra contraseña larga');
+  await a.press('Entrar');
+  await a.waitText('#cuenta h2', 'Progreso de este navegador');
+  await a.waitText('#cuenta', 'Este navegador tiene 1 lección completada que no está en tu cuenta.');
+  await a.press('No, solo las de mi cuenta');
+  await a.waitText('#cuenta h2', 'Tu cuenta');
+  await a.waitText('#ptxt', '1 de 18 lecciones completadas');
+  assert.equal(await progress('eva@prueba.es'), 'fundamentos');
+
+  // Otra vez, añadiéndola
+  await a.press('Cerrar sesión');
+  await a.waitText('#cuenta h2', 'Entrar');
+  await a.mark('pasivos');
+  await a.go('cuenta');
+  await a.waitText('#cuenta h2', 'Entrar');
+  await a.field('Correo electrónico', 'eva@prueba.es');
+  await a.field('Contraseña', 'otra contraseña larga');
+  await a.press('Entrar');
+  await a.waitText('#cuenta h2', 'Progreso de este navegador');
+  await a.press('Sí, añadir');
+  await a.waitText('#cuenta h2', 'Tu cuenta');
+  assert.equal(await progress('eva@prueba.es'), 'fundamentos,pasivos');
+  assert.equal(await a.page.textContent('#ptxt'), '2 de 18 lecciones completadas');
+
+  // El enlace de cambiar la contraseña, abierto con la sesión abierta: la cierra también en el sitio
+  await client(ctx.app, { origin: 'http://curso.test' }).post('/auth/password/forgot', { email: 'eva@prueba.es' });
+  await a.go('cuenta/contrasena/' + await mail('eva@prueba.es', 'contrasena'));
+  await a.waitText('#cuenta h2', 'Nueva contraseña');
+  await a.field('Contraseña nueva (10 caracteres o más)', 'la tercera contraseña');
+  await a.press('Cambiar la contraseña');
+  await a.waitText('#cuenta', 'Contraseña cambiada. Entra con la contraseña nueva.');
+  assert.equal(await a.link.textContent(), 'Entrar o registrarse');
+  await a.field('Contraseña', 'la tercera contraseña');
+  await a.press('Entrar');
+  await a.waitText('#cuenta h2', 'Tu cuenta'); // el navegador no tiene nada que la cuenta no tenga: no pregunta
 
   // Borrar la cuenta: pide la contraseña y se lleva todo lo suyo
   await a.field('Escribe tu contraseña para confirmarlo', PASSWORD);
   await a.press('Borrar mi cuenta');
   await a.waitText('#cuenta .msg.ko', 'La contraseña no es correcta.');
-  await a.field('Escribe tu contraseña para confirmarlo', 'otra contraseña larga');
+  await a.field('Escribe tu contraseña para confirmarlo', 'la tercera contraseña');
   await a.press('Borrar mi cuenta');
   await a.waitText('#cuenta', 'Tu cuenta se ha borrado.');
   const [[{ n }]] = await ctx.db.query("SELECT COUNT(*) AS n FROM users WHERE email = 'eva@prueba.es'");

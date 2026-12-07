@@ -34,7 +34,7 @@ Con `NODE_ENV=production` la API se niega a arrancar si `API_ORIGENES` falta o n
 | `POST /auth/verify` (`token`, `password`) · `POST /auth/verify/resend` (`email`) | Público. Verificar pide la contraseña elegida al registrarse (si no, quien registrara el correo de otro se quedaría con la cuenta) y abre sesión |
 | `GET /auth/session` | Público. El perfil con la sesión abierta, o `{ "usuario": null }` (sin error 401): el sitio la pregunta al cargar |
 | `POST /auth/login` · `POST /auth/logout` | Público. Una cuenta sin verificar recibe el mismo 401 `credenciales_incorrectas` aunque la contraseña sea buena; entonces se envía otro enlace |
-| `POST /auth/password/forgot` (`email`) · `POST /auth/password/reset` (`token`, `password`) | Público. Cambiarla cierra las demás sesiones y abre una |
+| `POST /auth/password/forgot` (`email`) · `POST /auth/password/reset` (`token`, `password`) | Público. Cierra todas las sesiones y no abre ninguna: devuelve `{ email }` para el formulario de acceso |
 | `GET /me` · `PATCH /me` (`nombre`, `idioma`, `contrasenaActual`, `contrasenaNueva`; cambiar la contraseña cierra las demás sesiones y renueva el token de esta) · `DELETE /me` (`contrasena`) · `GET /me/export` · `GET /me/sessions` · `DELETE /me/sessions/:id` | Sesión |
 | `GET /progress` · `PUT /progress/lessons/:slug` (`completada`) · `POST /progress/import` (`lecciones`) | Sesión |
 | `GET /catalog` (lecciones y placas publicadas) · `GET /boards/:slug` (documento de la versión publicada, tal como se subió; cabecera `x-version`) | Público. Una placa en borrador o retirada da 404 |
@@ -51,7 +51,7 @@ Con `NODE_ENV=production` la API se niega a arrancar si `API_ORIGENES` falta o n
 - El nombre de una placa en el catálogo es el de la versión publicada.
 - Los permisos (sesión y rol) se comprueban antes de leer el cuerpo.
 - Los correos salen sin esperar respuesta (un fallo de Brevo queda en el registro): así el tiempo de respuesta no dice si una cuenta existe.
-- Las sesiones caducan a los 30 días sin uso y a los 90 de abrirse.
+- Las sesiones caducan a los 30 días sin uso y a los 90 de abrirse; las de un administrador, a las 12 horas sin uso y a los 7 días de abrirse (`LIFETIMES` en `src/lib/sessions.js`).
 - El registro de peticiones guarda método, ruta y respuesta; ni IP ni cabeceras.
 
 ## Código

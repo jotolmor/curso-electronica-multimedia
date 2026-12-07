@@ -20,7 +20,7 @@ Se crea la API (Node.js y MySQL) con cuentas opcionales, el progreso guardado en
 - **Node 24 o posterior** para la API: trae Argon2id en `node:crypto` y no hace falta ningún módulo nativo. GitHub Actions pasa a Node 24.
 - **Fastify 5**: valida cada entrada con un esquema JSON (ajv, el mismo que el validador de placas) y prueba las rutas sin abrir puertos (`inject`). Límite de peticiones con `@fastify/rate-limit`, en memoria (un solo proceso en PM2).
 - **Contraseñas**: Argon2id con los parámetros mínimos de OWASP (19 MiB, 2 pasadas, 1 hilo), guardadas en formato PHC. Mínimo 10 caracteres, sin más reglas de composición.
-- **Sesiones**: un token aleatorio de 32 bytes en una cookie `HttpOnly`, `Secure` (salvo en local), `SameSite=Lax`, `Path=/api`. En la base solo va su SHA-256. Caducan a los 30 días sin uso y a los 90 de abrirse. Se guarda el navegador (de su `User-Agent`, resumido) para listarlas en el perfil; la IP no se guarda.
+- **Sesiones**: un token aleatorio de 32 bytes en una cookie `HttpOnly`, `Secure` (salvo en local), `SameSite=Lax`, `Path=/api`. En la base solo va su SHA-256. Caducan a los 30 días sin uso y a los 90 de abrirse (las de administrador, a las 12 horas y a los 7 días). Se guarda el navegador (de su `User-Agent`, resumido) para listarlas en el perfil; la IP no se guarda.
 - **Peticiones que cambian algo**: solo con cuerpo JSON y con `Origin` de la lista permitida (`API_ORIGENES`). Con `SameSite=Lax`, eso basta contra CSRF.
 - **Sin enumerar cuentas**: registrarse con un correo que ya existe y pedir el cambio de contraseña responden igual que con uno nuevo; el aviso va por correo. El acceso da el mismo error con un correo que no existe que con una contraseña mala.
 - **Verificación del correo**: registrarse envía un enlace (7 días) y hasta abrirlo no se puede entrar; abrirlo, con la contraseña elegida al registrarse, abre la sesión. Así nadie crea cuentas con el correo de otro, y el registro responde igual exista o no el correo. Las cuentas sin verificar en 7 días se borran solas.
@@ -28,7 +28,7 @@ Se crea la API (Node.js y MySQL) con cuentas opcionales, el progreso guardado en
 - **Datos mínimos**: correo, contraseña, nombre visible (opcional) e idioma. Nada más.
 - **Correo**: Brevo por su API HTTP (`BREVO_API_KEY` en `.env`). En local y en las pruebas, `MAIL=archivo` deja cada correo en `apps/api/buzon/`, que git ignora. Textos de los correos en español e inglés, según el idioma de la cuenta.
 - **Cambios de la base**: migraciones numeradas en `db/migraciones/NNN-nombre.sql`, aplicadas en orden y apuntadas en la tabla `schema_migrations`. `npm run db:crear` aplica las que falten. `db/schema.sql` pasa a ser la migración 001.
-- **Progreso**: la unión gana. Al importar, una lección completada en el navegador o en el servidor queda completada. Desmarcar una lección con la sesión abierta la desmarca en el servidor.
+- **Progreso**: la unión gana. Al importar, una lección completada en el navegador o en el servidor queda completada. Desmarcar una lección con la sesión abierta la desmarca en el servidor. Al entrar en una cuenta que ya existe, la unión solo se hace si se acepta (ver el paso 7).
 - **Sin API**: si la API no responde, el sitio oculta la cuenta y guarda el progreso en el navegador, como hasta ahora. Nunca hace falta registrarse para estudiar.
 
 ## Pasos
@@ -107,7 +107,11 @@ Queda para la fase 4, al desplegar:
 - Brevo: envío real, SPF, DKIM y DMARC, sin seguimiento de enlaces.
 - Cloudflare Pages: `_headers` con CSP (`frame-ancestors 'none'`), probada antes como solo informe; los scripts en línea necesitan su hash. Sin analítica ni funciones que inyecten scripts.
 
-Por decidir: si tras restablecer la contraseña no se abre sesión sola, si se pregunta antes de importar el progreso de un equipo compartido y si las sesiones de administrador duran menos.
+Decidido (2026-12-07):
+
+- Tras restablecer la contraseña no se abre sesión sola (como aconseja OWASP): se cierran todas y el sitio muestra el acceso con el correo ya puesto.
+- Al entrar, si el navegador tiene lecciones completadas que la cuenta no tiene, se pregunta si se añaden (en un equipo compartido pueden ser de otra persona). Al confirmar una cuenta nueva no se pregunta: el progreso del navegador pasa a ella.
+- Las sesiones de administrador caducan a las 12 horas sin uso y a los 7 días de abrirse (`LIFETIMES` en `apps/api/src/lib/sessions.js`).
 
 - Revisión de las rutas: que nadie lea ni cambie lo de otro, entradas validadas, errores sin detalles internos, sin claves en el repositorio.
 - `README.md`, `CLAUDE.md`, `db/README.md` y `apps/api/README.md` al día.

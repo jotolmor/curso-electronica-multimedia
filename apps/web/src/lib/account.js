@@ -36,7 +36,7 @@ function h(tag, props = {}, ...children) {
 }
 const go = (hash, text) => h('a', { href: '#' + hash }, text);
 const input = (name, type, label, props = {}) => h('label', {}, label, h('input', { name, type, required: true, ...props }));
-const email = () => input('email', 'email', t('Correo electrónico'), { autocomplete: 'email', maxLength: 254 });
+const email = (props = {}) => input('email', 'email', t('Correo electrónico'), { autocomplete: 'email', maxLength: 254, ...props });
 const newPassword = label => input('password', 'password', label, { autocomplete: 'new-password', minLength: 10, maxLength: 200 });
 const date = iso => new Date(iso).toLocaleDateString(LOCALE, { day: 'numeric', month: 'long', year: 'numeric' });
 
@@ -94,25 +94,71 @@ function disconnected() {
   syncWith(null);
 }
 
-/* Al entrar (acceso, verificación o contraseña nueva): el progreso del navegador se une al de la cuenta */
-async function enter(message) {
-  const local = Object.fromEntries(Object.entries(completed()).filter(([id]) => /^[\w-]{1,64}$/.test(id)).slice(0, 200));
-  replaceProgress(fromServer(await api('POST', '/progress/import', { lecciones: local })));
+/* Lecciones completadas en este navegador que existen en el curso (puede haber de versiones anteriores) */
+const localLessons = () => Object.fromEntries(Object.keys(completed())
+  .filter(id => /^[\w-]{1,64}$/.test(id) && document.getElementById(id)?.matches('section.mod')).slice(0, 200).map(id => [id, true]));
+
+/* Ya con la sesión abierta: perfil, aviso y vista de la cuenta */
+async function signedInView(message) {
   connected(await api('GET', '/me'));
   notice = message;
-  if (location.hash !== '#cuenta') history.replaceState(null, '', '#cuenta'); // fuera de la dirección el token del enlace
   show([]);
+}
+
+/* Al confirmar la cuenta: el progreso del navegador pasa a la cuenta nueva, sin preguntar */
+async function enterNew(message) {
+  replaceProgress(fromServer(await api('POST', '/progress/import', { lecciones: localLessons() })));
+  history.replaceState(null, '', '#cuenta'); // fuera de la dirección el token del enlace
+  await signedInView(message);
+}
+
+/* Al entrar: si el navegador tiene lecciones que la cuenta no, se pregunta si se añaden (en un equipo compartido
+   pueden ser de otra persona). Si no, manda lo guardado en la cuenta. */
+async function enter() {
+  const account = fromServer(await api('GET', '/progress'));
+  const extra = Object.keys(localLessons()).filter(id => !account[id]);
+  if (!extra.length) {
+    replaceProgress(account);
+    return signedInView('');
+  }
+  const add = h('button', { type: 'button' }, t('Sí, añadir'));
+  const skip = h('button', { type: 'button', className: 'ghost' }, t('No, solo las de mi cuenta'));
+  const msg = h('p', { className: 'msg', role: 'status' });
+  const choose = async lessons => {
+    add.disabled = skip.disabled = true;
+    try {
+      if (lessons) replaceProgress(fromServer(await api('POST', '/progress/import', { lecciones: lessons })));
+      else replaceProgress(fromServer(await api('GET', '/progress')));
+      await signedInView('');
+    } catch (e) {
+      if (e.code === 'sin_sesion') {
+        disconnected();
+        return show([]);
+      }
+      msg.className = 'msg ko';
+      msg.textContent = errorText(e);
+      add.disabled = skip.disabled = false;
+    }
+  };
+  add.onclick = () => choose(localLessons());
+  skip.onclick = () => choose(null);
+  view(t('Progreso de este navegador'),
+    h('p', {}, extra.length === 1
+      ? t('Este navegador tiene 1 lección completada que no está en tu cuenta. ¿La añadimos a tu cuenta?')
+      : t('Este navegador tiene {n} lecciones completadas que no están en tu cuenta. ¿Las añadimos a tu cuenta?', { n: extra.length })),
+    h('p', { className: 'sub' }, t('Si este equipo lo usan otras personas, puede que no sean tuyas.')),
+    h('div', { className: 'foot' }, add, skip), msg);
 }
 
 /* ---- Vistas sin sesión ---- */
 
-function loginView() {
+function loginView(address = '') {
   view(t('Entrar'),
     h('p', {}, t('La cuenta es opcional. Sin ella, tu progreso se guarda en este navegador; con ella, se guarda también en el servidor y lo ves en cualquier equipo donde entres.')),
-    form([email(), input('password', 'password', t('Contraseña'), { autocomplete: 'current-password', maxLength: 200 })], t('Entrar'),
+    form([email({ value: address }), input('password', 'password', t('Contraseña'), { autocomplete: 'current-password', maxLength: 200 })], t('Entrar'),
       async d => {
         await api('POST', '/auth/login', { email: d.email, password: d.password });
-        await enter('');
+        await enter();
       }),
     h('p', {}, go('cuenta/registro', t('Crear una cuenta')), ' · ', go('cuenta/olvido', t('He olvidado la contraseña'))));
 }
@@ -147,15 +193,19 @@ function verifyView(token) {
         if (e.code !== 'enlace_no_valido') throw e;
         return say(errorText(e), false, ' ', go('cuenta/reenviar', t('Pedir otro enlace')));
       }
-      await enter(t('Cuenta confirmada. Ya has entrado.'));
+      await enterNew(t('Cuenta confirmada. Ya has entrado.'));
     }));
 }
 
 function resetView(token) {
   view(t('Nueva contraseña'),
     form([newPassword(t('Contraseña nueva (10 caracteres o más)'))], t('Cambiar la contraseña'), async d => {
-      await api('POST', '/auth/password/reset', { token, password: d.password });
-      await enter(t('Contraseña cambiada. Ya has entrado.'));
+      // No abre sesión: se entra con la contraseña nueva, con el correo ya puesto
+      const { email: address } = await api('POST', '/auth/password/reset', { token, password: d.password });
+      history.replaceState(null, '', '#cuenta'); // fuera de la dirección el token del enlace
+      disconnected(); // si este navegador tenía la sesión abierta, la API la ha cerrado
+      notice = t('Contraseña cambiada. Entra con la contraseña nueva.');
+      loginView(address);
     }));
 }
 
