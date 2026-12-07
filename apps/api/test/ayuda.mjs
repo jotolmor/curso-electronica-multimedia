@@ -11,12 +11,19 @@ export const ORIGIN = 'http://sitio.prueba';
 export async function setup(name, overrides = {}) {
   const config = dbConfig({ database: `curso_pruebas_api_${name}` });
   let server;
-  try {
-    const { database, ...rest } = config;
-    server = await mysql.createConnection(rest);
-  } catch (e) {
-    if (process.env.DB_EXIGIR) throw new Error('No hay servidor de base de datos: ' + e.code);
-    return { skip: 'sin servidor de base de datos (arranca MySQL en XAMPP)' };
+  // Con muchas pruebas a la vez, MariaDB de XAMPP corta a veces la conexión al abrirla: se reintenta
+  for (let attempt = 1; !server; attempt++) {
+    try {
+      const { database, ...rest } = config;
+      server = await mysql.createConnection(rest);
+    } catch (e) {
+      if (['ECONNRESET', 'PROTOCOL_CONNECTION_LOST'].includes(e.code) && attempt < 5) {
+        await new Promise(r => setTimeout(r, 500 * attempt));
+        continue;
+      }
+      if (process.env.DB_EXIGIR) throw new Error('No hay servidor de base de datos: ' + e.code);
+      return { skip: 'sin servidor de base de datos (arranca MySQL en XAMPP)' };
+    }
   }
   await server.query(`DROP DATABASE IF EXISTS ${config.database}`);
   await createSchema(config);
