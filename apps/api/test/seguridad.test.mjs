@@ -100,7 +100,7 @@ test('sin cupo de correos, los enlaces enviados siguen valiendo', { skip }, asyn
   const reset = tokenFrom(ctx.outbox, 'cupo2@prueba.es', 'contrasena');
   assert.equal((await c.post('/auth/password/forgot', { email: 'cupo2@prueba.es' })).status, 202);
   assert.equal(mailsTo('cupo2@prueba.es').length, 3);
-  assert.equal((await c.post('/auth/password/reset', { token: reset, password: 'nueva contraseña' })).status, 204);
+  assert.equal((await c.post('/auth/password/reset', { token: reset, password: 'nueva contraseña' })).status, 200);
 });
 
 test('fallos de acceso: en IPv6 cuentan por red /64', { skip }, async () => {

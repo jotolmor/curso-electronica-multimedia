@@ -46,7 +46,7 @@ export default async function me(app) {
       await db.execute('UPDATE users SET password_hash = ? WHERE id = ?', [await hashPassword(b.contrasenaNueva), id]);
       // Las demás sesiones se cierran; esta sigue, con un token nuevo
       await db.execute('DELETE FROM sessions WHERE user_id = ? AND id <> ?', [id, request.user.session_id]);
-      await renewSession(app, reply, request.user.session_id);
+      await renewSession(app, reply, request.user);
       await db.execute("DELETE FROM email_tokens WHERE user_id = ? AND kind = 'contrasena'", [id]);
     }
     if ('nombre' in b) await db.execute('UPDATE users SET display_name = ? WHERE id = ?', [b.nombre?.trim() || null, id]);

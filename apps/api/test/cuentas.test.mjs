@@ -142,7 +142,7 @@ test('acceso: errores iguales para correo y contraseña, y límite de fallos por
   assert.equal(res.statusCode, 204);
 });
 
-test('contraseña olvidada: enlace de un solo uso que cierra las demás sesiones', { skip }, async () => {
+test('contraseña olvidada: enlace de un solo uso que cierra las sesiones y no abre ninguna', { skip }, async () => {
   const a = await account(ctx, 'eva@prueba.es');
   const sent = ctx.outbox.length;
   assert.equal((await client(ctx.app).post('/auth/password/forgot', { email: 'nadie@prueba.es' })).status, 202);
@@ -152,8 +152,11 @@ test('contraseña olvidada: enlace de un solo uso que cierra las demás sesiones
   const token = tokenFrom(ctx.outbox, 'eva@prueba.es', 'contrasena');
   assert.match(ctx.outbox.at(-1).link, /\/#cuenta\/contrasena\//);
   assert.equal((await b.post('/auth/password/reset', { token, password: 'corta' })).status, 400);
-  assert.equal((await b.post('/auth/password/reset', { token, password: 'nueva contraseña' })).status, 204);
-  assert.equal((await b.get('/me')).status, 200, 'abre sesión');
+  const reset = await b.post('/auth/password/reset', { token, password: 'nueva contraseña' });
+  assert.equal(reset.status, 200);
+  assert.deepEqual(reset.json, { email: 'eva@prueba.es' }, 'el correo, para el formulario de acceso');
+  assert.equal(b.cookie, null, 'no abre sesión: se entra con la contraseña nueva');
+  assert.equal((await b.get('/me')).status, 401);
   assert.equal((await a.get('/me')).status, 401, 'la sesión de antes se ha cerrado');
   assert.equal((await b.post('/auth/password/reset', { token, password: 'otra más larga' })).json.error.codigo, 'enlace_no_valido');
   assert.equal((await client(ctx.app).post('/auth/login', { email: 'eva@prueba.es', password: 'contraseña segura' })).status, 401);
@@ -162,6 +165,35 @@ test('contraseña olvidada: enlace de un solo uso que cierra las demás sesiones
   await b.post('/auth/password/forgot', { email: 'eva@prueba.es' });
   await ctx.db.query("UPDATE email_tokens SET expires_at = UTC_TIMESTAMP() - INTERVAL 1 MINUTE WHERE kind = 'contrasena' AND used_at IS NULL");
   assert.equal((await b.post('/auth/password/reset', { token: tokenFrom(ctx.outbox, 'eva@prueba.es', 'contrasena'), password: 'nueva contraseña 2' })).status, 400);
+});
+
+test('sesiones de administrador: 12 horas sin uso y 7 días como máximo', { skip }, async () => {
+  const alumno = await account(ctx, 'alumna@prueba.es');
+  await alumno.post('/auth/logout');
+  await ctx.db.query("UPDATE users SET role = 'administrador' WHERE email = 'alumna@prueba.es'");
+  const admin = client(ctx.app);
+  assert.equal((await admin.post('/auth/login', { email: 'alumna@prueba.es', password: 'contraseña segura' })).status, 204);
+  assert.match(admin.lastSetCookie, /^sesion=[\w-]+; Max-Age=43200;/);
+  const [[{ min }]] = await ctx.db.query("SELECT TIMESTAMPDIFF(MINUTE, UTC_TIMESTAMP(), s.expires_at) AS min FROM sessions s JOIN users u ON u.id = s.user_id WHERE u.email = 'alumna@prueba.es'");
+  assert.ok(min > 700 && min <= 720, `caduca en 12 horas (${min} min)`);
+  const set = (cambio, where = '') => ctx.db.query(
+    `UPDATE sessions s JOIN users u ON u.id = s.user_id SET ${cambio} WHERE u.email = 'alumna@prueba.es' ${where}`);
+  // Usada hace 11 horas: sigue, y se alarga
+  await set('s.last_used_at = UTC_TIMESTAMP() - INTERVAL 11 HOUR');
+  assert.equal((await admin.get('/me')).status, 200);
+  assert.match(admin.lastSetCookie, /Max-Age=43200/);
+  // Más de 12 horas sin uso: cerrada, aunque expires_at no lo diga (sesión abierta antes de dar el rol)
+  await set('s.last_used_at = UTC_TIMESTAMP() - INTERVAL 13 HOUR, s.expires_at = UTC_TIMESTAMP() + INTERVAL 1 DAY');
+  assert.equal((await admin.get('/me')).status, 401);
+  // Abierta hace más de 7 días: cerrada, aunque se haya usado ahora
+  const otra = client(ctx.app);
+  await otra.post('/auth/login', { email: 'alumna@prueba.es', password: 'contraseña segura' });
+  await set('s.created_at = UTC_TIMESTAMP() - INTERVAL 8 DAY', 'AND s.last_used_at > UTC_TIMESTAMP() - INTERVAL 1 MINUTE');
+  assert.equal((await otra.get('/me')).status, 401);
+  // A un alumno, 8 días desde que se abrió no le cierra la sesión
+  const alumno2 = await account(ctx, 'alumno2@prueba.es');
+  await ctx.db.query("UPDATE sessions s JOIN users u ON u.id = s.user_id SET s.created_at = UTC_TIMESTAMP() - INTERVAL 8 DAY WHERE u.email = 'alumno2@prueba.es'");
+  assert.equal((await alumno2.get('/me')).status, 200);
 });
 
 test('perfil: cambiar nombre, idioma y contraseña', { skip }, async () => {
