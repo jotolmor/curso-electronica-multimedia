@@ -1,3 +1,4 @@
+import { startAccount } from './lib/account.js';
 import { lang } from './lib/i18n.js';
 import { $ } from './lib/page.js';
 import { startNavigation } from './lib/navigation.js';
@@ -10,3 +11,4 @@ const QUIZZES = lang === 'en' ? QUIZZES_EN : QUIZZES_ES;
 for (const id in QUIZZES) addQuiz($(id), QUIZZES[id]);
 startNavigation(showSimulators);
 animate();
+startAccount();

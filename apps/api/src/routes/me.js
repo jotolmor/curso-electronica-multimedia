@@ -2,14 +2,10 @@
 // El usuario siempre sale de la sesión, nunca de la petición.
 import { ApiError } from '../errors.js';
 import { hashPassword, verifyPassword } from '../lib/secrets.js';
-import { clearCookie, requireUser } from '../lib/sessions.js';
+import { clearCookie, profile, requireUser } from '../lib/sessions.js';
 import { failureCounter, lang, password } from './auth.js';
 
 const iso = d => (d ? d.toISOString() : null);
-const profile = u => ({
-  email: u.email, nombre: u.display_name, idioma: u.lang, rol: u.role,
-  verificado: !!u.email_verified_at, creada: iso(u.created_at),
-});
 
 export default async function me(app) {
   const { db } = app;

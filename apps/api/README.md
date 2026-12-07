@@ -29,6 +29,7 @@ npm run api            # API en http://127.0.0.1:3000/api/v1, se reinicia al cam
 | `GET /salud` | Público |
 | `POST /auth/register` (`email`, `password`, `nombre`, `idioma`, `edad: true`) | Público. Responde 202 siempre; el enlace de verificación va por correo |
 | `POST /auth/verify` (`token`, `password`) · `POST /auth/verify/resend` (`email`) | Público. Verificar pide la contraseña elegida al registrarse (si no, quien registrara el correo de otro se quedaría con la cuenta) y abre sesión |
+| `GET /auth/session` | Público. El perfil con la sesión abierta, o `{ "usuario": null }` (sin error 401): el sitio la pregunta al cargar |
 | `POST /auth/login` · `POST /auth/logout` | Público |
 | `POST /auth/password/forgot` (`email`) · `POST /auth/password/reset` (`token`, `password`) | Público. Cambiarla cierra las demás sesiones y abre una |
 | `GET`, `PATCH`, `DELETE /me` · `GET /me/export` · `GET /me/sessions` · `DELETE /me/sessions/:id` | Sesión |

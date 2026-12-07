@@ -66,4 +66,12 @@ input[type=text]{font:15px var(--body);padding:6px 8px;border:1px solid var(--li
 #s2d,.lab2d{max-width:none;cursor:pointer;background:#0f4f33}
 .lab3d canvas,#az3d canvas,#s3d canvas,#b3d canvas{max-width:none;touch-action:none;cursor:grab;background:var(--bg)}
 select.wide{width:auto;max-width:100%}
+nav a.acct{display:inline-block;margin:2px 0 10px 6px;padding:2px 10px;border:1px solid var(--accent);border-radius:12px;font-size:13px;color:var(--accent)} nav a.acct.on{background:var(--accent-soft)}
+section.view{max-width:760px;margin-bottom:56px} body.js section.view{display:none} body.js section.view.show{display:block}
+#cuenta h2:focus{outline:none} #cuenta form{display:grid;gap:12px;max-width:420px;margin:12px 0}
+#cuenta form label{display:flex;flex-direction:column;gap:3px;font-size:14px;color:var(--mute)} #cuenta form label.check{flex-direction:row;align-items:center;gap:8px;color:var(--ink)}
+#cuenta input[type=email],#cuenta input[type=password],#cuenta input[type=text],#cuenta select{width:100%;font:15px var(--body)}
+#cuenta input[type=email],#cuenta input[type=password]{padding:6px 8px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
+#cuenta .foot{margin-top:4px} #cuenta .msg:empty{display:none} #cuenta form.danger button{background:var(--warn);border-color:var(--warn)} #cuenta .sub{color:var(--mute);font-size:13px;margin:0} button:disabled{opacity:.6;cursor:wait}
+.sessions{list-style:none;padding:0}.sessions li{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);max-width:none}
 @media (max-width:800px){.shell{grid-template-columns:1fr}nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);max-height:46vh}main{padding:20px 16px 60px}h1{font-size:30px}h2{font-size:25px}}

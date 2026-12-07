@@ -27,8 +27,9 @@ export async function launch() {
 export const TALL = { width: 1280, height: 12000 };
 
 // target: archivo .html o carpeta con index.html. start: ruta que se abre, por ejemplo '/en/' para la página en inglés.
-// Devuelve la página y la lista viva de errores.
-export async function openCourse(browser, target, { initScript, viewport = { width: 1280, height: 900 }, start = '/' } = {}) {
+// api: función que atiende las peticiones a /api/ del sitio (sin ella, no hay API). Devuelve la página y la lista viva
+// de errores.
+export async function openCourse(browser, target, { initScript, viewport = { width: 1280, height: 900 }, start = '/', api } = {}) {
   const file = fs.statSync(target).isDirectory() ? path.join(target, 'index.html') : target;
   const dir = path.resolve(path.dirname(file));
   const context = await browser.newContext({ viewport });
@@ -41,6 +42,7 @@ export async function openCourse(browser, target, { initScript, viewport = { wid
   await page.route('**/*', route => {
     const url = new URL(route.request().url());
     if (url.protocol === 'data:' || url.protocol === 'blob:') return route.continue();
+    if (url.origin === ORIGIN && api && url.pathname.startsWith('/api/')) return api(route);
     if (url.origin === ORIGIN) {
       const f = path.join(dir, decodeURIComponent(url.pathname === '/' ? path.basename(file) : url.pathname.endsWith('/') ? url.pathname + 'index.html' : url.pathname));
       if (url.pathname === '/favicon.ico') return route.fulfill({ status: 204 });

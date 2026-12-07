@@ -66,9 +66,13 @@ Hecho.
 
 ### 4. Sitio: cuenta y progreso
 
+Hecho.
+
 - Sección «Cuenta» en el sitio, en español e inglés: registro, acceso, contraseña olvidada, verificación, perfil con descarga y borrado. Sin dependencias nuevas.
 - El progreso se importa al entrar y se guarda en el servidor; sin sesión o sin API, como hasta ahora.
 - Pruebas en navegador con la API y la base de pruebas. Las pruebas de las fases 1 y 2 no cambian: se pasan sin API.
+- Cómo quedó: la dirección de la API sale de `VITE_API_URL` al construir (en `npm run dev`, `/api/v1`). Sin ella, el sitio no hace ninguna petición; con ella, pregunta `GET /auth/session` al cargar y, si no responde, no muestra la cuenta. Al entrar (acceso, verificación o contraseña nueva) se importa el progreso del navegador; con la sesión ya abierta, al cargar manda lo guardado en la cuenta. Al salir o borrar la cuenta, el progreso del navegador se queda. En la fase 4, Cloudflare Pages construye con `VITE_API_URL=https://api.cursoelectronicamultimedia.com/api/v1`.
+- Falta el enlace a la política de privacidad en el registro (paso 6).
 
 ### 5. Placas desde la base de datos y panel de administración
 

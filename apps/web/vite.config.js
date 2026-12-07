@@ -58,6 +58,8 @@ function privateBoards(include, reference) {
 // «npm run build:privado» las incluye y deja el sitio en private-boards/sitio, y la versión de referencia (modo
 // privado-referencia) en private-boards/sitio-referencia.
 export default defineConfig(({ command, mode }) => ({
+  // La API local («npm run api») en la misma dirección que el sitio, como en producción: la cookie de sesión viaja sola
+  server: { proxy: { '/api': 'http://127.0.0.1:' + (process.env.API_PUERTO || 3000) } },
   plugins: [lessons, privateBoards(command === 'serve' || mode.startsWith('privado'), mode === 'privado-referencia')],
   build: {
     // Una página por idioma

@@ -78,9 +78,14 @@ test('registro, verificación del correo y acceso', { skip }, async () => {
   assert.ok(!c.cookie.includes(s.token_hash));
   assert.equal(s.device, 'Chrome · Windows');
 
+  // El sitio pregunta al cargar quién tiene la sesión: sin sesión, null y no un 401
+  assert.equal((await c.get('/auth/session')).json.usuario.email, 'ana@prueba.es');
+  assert.deepEqual((await client(ctx.app).get('/auth/session')).json, { usuario: null });
+
   // Salir y volver a entrar
   assert.equal((await c.post('/auth/logout')).status, 204);
   assert.equal((await c.get('/me')).status, 401);
+  assert.deepEqual((await c.get('/auth/session')).json, { usuario: null });
   assert.equal((await c.post('/auth/login', { email: 'ANA@prueba.es', password: 'contraseña segura' })).status, 204);
   assert.equal((await c.get('/me')).status, 200);
 });

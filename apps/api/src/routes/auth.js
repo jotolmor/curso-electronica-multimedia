@@ -5,7 +5,7 @@ import { PRIVACY_VERSION } from '../config.js';
 import { ApiError } from '../errors.js';
 import { siteLink } from '../lib/mail.js';
 import { burnTime, hashPassword, newToken, sha256, verifyPassword } from '../lib/secrets.js';
-import { clearCookie, COOKIE, startSession } from '../lib/sessions.js';
+import { clearCookie, COOKIE, profile, sessionUser, startSession } from '../lib/sessions.js';
 
 const HOUR = 3600 * 1000;
 const TOKEN_LIFE = { verificar: 7 * 24 * HOUR, contrasena: HOUR };
@@ -147,6 +147,14 @@ export default async function auth(app) {
     if (!user.email_verified_at) throw new ApiError(403, 'correo_sin_verificar', 'Antes de entrar, confirma tu correo con el enlace que te enviamos.');
     await startSession(app, request, reply, user.id);
     reply.code(204).send();
+  });
+
+  /* Para el sitio al cargar: si la API responde y quién tiene la sesión abierta (null sin sesión, sin error 401) */
+  app.get('/auth/session', async (request, reply) => {
+    const s = await sessionUser(app, request, reply);
+    if (!s) return { usuario: null };
+    const [[u]] = await db.execute('SELECT * FROM users WHERE id = ?', [s.id]);
+    return { usuario: profile(u) };
   });
 
   app.post('/auth/logout', async (request, reply) => {

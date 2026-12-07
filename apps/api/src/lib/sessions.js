@@ -4,6 +4,14 @@ import { ApiError } from '../errors.js';
 import { newToken, sha256 } from './secrets.js';
 
 export const COOKIE = 'sesion';
+
+const iso = d => (d ? d.toISOString() : null);
+
+/* Lo que el sitio ve de la cuenta (perfil y sesión) */
+export const profile = u => ({
+  email: u.email, nombre: u.display_name, idioma: u.lang, rol: u.role,
+  verificado: !!u.email_verified_at, creada: iso(u.created_at),
+});
 const DAYS = 30;
 const DAY = 24 * 3600 * 1000;
 
