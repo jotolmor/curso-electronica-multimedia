@@ -2,6 +2,8 @@
 
 Especificación para Claude Code. Lee antes `CLAUDE.md`, `docs/PLAN.md` y la lista «para la fase 4» del paso 7 de `docs/FASE-3.md`.
 
+**Decisión (2026-12-07, más tarde):** el curso es gratuito y se publica en GitHub Pages, sin API ni cuentas: `.github/workflows/pages.yml` publica `apps/web/dist` cuando pasan las pruebas de `main`. Lo que sigue sobre Hetzner, Brevo, Cloudflare y la API queda aparcado.
+
 **Decisión (2026-12-07):** el dominio todavía no está registrado. Primero se prueba entero en un servidor local en el equipo del autor (`npm run local`); el despliegue (pasos 4 a 6) queda aplazado.
 
 ## Puerta de salida

@@ -1,0 +1,82 @@
+# Publica el curso en GitHub Pages cuando las pruebas de main pasan (o a mano, desde la pestaña Actions).
+# Publica apps/web/dist, el sitio sin API: lecciones, laboratorios y progreso en el navegador.
+# Hay que activarlo una vez: Settings → Pages → Build and deployment → Source: GitHub Actions.
+name: Publicar en GitHub Pages
+
+on:
+  workflow_run:
+    workflows: [Pruebas]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Una publicación cada vez; si llega otra, espera a que acabe la que está en marcha
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  construir:
+    # Solo después de unas pruebas que pasan en un push a main
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      publicar: ${{ steps.vigente.outputs.publicar }}
+    steps:
+      # Si mientras tanto llegó otro push a main, se publica ese, no este: así una versión vieja nunca pisa a la nueva
+      - name: Comprobar que es la última versión de main
+        id: vigente
+        env:
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+          EVENTO: ${{ github.event_name }}
+        run: |
+          actual=$(git ls-remote "https://github.com/$REPO" refs/heads/main | cut -f1)
+          if [ "$EVENTO" = workflow_run ] && [ "$actual" != "$SHA" ]; then
+            echo "::notice::$SHA ya no es la última versión de main ($actual): no se publica."
+            echo "publicar=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "publicar=si" >> "$GITHUB_OUTPUT"
+          fi
+
+      - if: steps.vigente.outputs.publicar == 'si'
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          persist-credentials: false
+
+      - if: steps.vigente.outputs.publicar == 'si'
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - if: steps.vigente.outputs.publicar == 'si'
+        run: npm ci
+
+      - if: steps.vigente.outputs.publicar == 'si'
+        run: npm run build
+
+      - if: steps.vigente.outputs.publicar == 'si'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: apps/web/dist
+
+  publicar:
+    needs: construir
+    if: needs.construir.outputs.publicar == 'si'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publicacion.outputs.page_url }}
+    steps:
+      - id: publicacion
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

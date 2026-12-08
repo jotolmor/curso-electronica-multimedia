@@ -1,8 +1,8 @@
-# Cabeceras de Cloudflare Pages. Las comprueba apps/web/test/cabeceras.test.mjs contra el sitio construido.
-# Los sha256 son los de los scripts en línea de los HTML: si uno cambia, la prueba dice el hash nuevo.
-# La dirección de la API (connect-src) tiene que coincidir con VITE_API_URL.
+# Cabeceras para los servidores que leen este archivo (Cloudflare Pages, «npm run local»). GitHub Pages no lo lee.
+# La CSP va en una <meta> de cada página, que calcula vite.config.js al construir; aquí solo lo que una <meta> no
+# puede llevar. Las comprueba apps/web/test/cabeceras.test.mjs contra el sitio construido.
 /*
-  Content-Security-Policy: default-src 'none'; script-src 'self' 'sha256-wSqud6Q9sBNs5Jef1PxEVbzRTJQDLq4eWCk+0igW/RM=' 'sha256-RlvH9/b4bb0N9GprTjzKTf7VgP/+aN7qQ2pTzYqhb10=' 'sha256-mvr7neKy4dNeRwKh2nsfqWsQC85hjjOEyqGjS7suBg4='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://api.cursoelectronicamultimedia.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'; frame-ancestors 'none'
+  Content-Security-Policy: frame-ancestors 'none'
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin

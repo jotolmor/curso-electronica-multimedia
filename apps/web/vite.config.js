@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 
 const LESSONS = path.join(import.meta.dirname, 'src/lessons');
 const LEGAL = path.join(import.meta.dirname, 'src/legal');
@@ -72,64 +72,99 @@ function privateBoards(include, reference) {
   const read = (dir, file) => fs.readFileSync(path.join(dir, file), 'utf8');
   const ID = 'virtual:placas-privadas';
   return {
-    name: 'placas-privadas',
-    config: () => ({ define: { __PLACAS_PRIVADAS__: String(boards.length) } }),
-    resolveId: id => (id === ID ? '\0' + ID : undefined),
-    load(id) {
-      if (id !== '\0' + ID) return;
-      const imports = boards.map((d, i) => {
-        if (!reference) return `import placa${i} from ${JSON.stringify(boardFile(d).replaceAll('\\', '/'))};\n`;
-        const doc = JSON.parse(read(d, 'placa.json'));
-        for (const k of JSON.parse(read(d, 'grabacion.json')).referenciaSin ?? []) delete doc[k];
-        return `const placa${i} = ${JSON.stringify(doc)};\n`;
-      });
-      return imports.join('') + `export default [${boards.map((d, i) => 'placa' + i).join(', ')}];`;
-    },
-  };
-}
-
-/* Escribe sw.js en el sitio construido: src/lib/sw.js con la lista de sus archivos y su huella como versión, así que
-   cualquier cambio publicado instala una versión nueva. Quedan fuera el panel de administración, la configuración del
-   alojamiento y las tipografías woff, que solo piden navegadores sin service worker. */
-export function writeServiceWorker(dir) {
-  const source = fs.readFileSync(path.join(import.meta.dirname, 'src/lib/sw.js'), 'utf8');
-  const files = fs.readdirSync(dir, { recursive: true, withFileTypes: true }).filter(f => f.isFile())
-    .map(f => path.relative(dir, path.join(f.parentPath, f.name)).replaceAll(path.sep, '/'))
-    .filter(f => !/^(admin\/|assets\/admin-|sw\.js$|_headers$|_redirects$)|\.(woff|map)$/.test(f)).sort();
-  const hash = createHash('sha256').update(source);
-  for (const f of files) hash.update(f + '\0').update(fs.readFileSync(path.join(dir, f)));
-  const head = `const VERSION = '${hash.digest('hex').slice(0, 16)}';\nconst FILES = ${JSON.stringify(files.map(f => '/' + f))};\n`;
-  fs.writeFileSync(path.join(dir, 'sw.js'), head + source);
-}
-const serviceWorker = () => {
-  let outDir, failed;
-  return {
-    name: 'service-worker',
-    apply: (config, { command, mode }) => command === 'build' && mode === 'production',
-    configResolved: config => { outDir = path.resolve(config.root, config.build.outDir); },
-    buildStart: () => { failed = false; },
-    buildEnd: error => { failed = !!error; },
-    closeBundle() { if (!failed) writeServiceWorker(outDir); },
-  };
-};
-
-// «npm run dev» incluye las placas privadas. «npm run build» no, aunque estén en el equipo: dist/ es lo que se publica.
-// «npm run build:privado» las incluye y deja el sitio en private-boards/sitio, y la versión de referencia (modo
-// privado-referencia) en private-boards/sitio-referencia.
-export default defineConfig(({ command, mode }) => ({
-  // La API local («npm run api») en la misma dirección que el sitio, como en producción: la cookie de sesión viaja sola
-  server: { proxy: { '/api': 'http://127.0.0.1:' + (process.env.API_PUERTO || 3000) } },
-  plugins: [lessons, donations, legal, privateBoards(command === 'serve' || mode.startsWith('privado'), mode === 'privado-referencia'), serviceWorker()],
-  build: {
-    // Una página por idioma, las legales y el panel de administración (sin enlace desde el curso)
-    rollupOptions: {
-      input: {
-        es: path.join(import.meta.dirname, 'index.html'), en: path.join(import.meta.dirname, 'en/index.html'), admin: path.join(import.meta.dirname, 'admin/index.html'),
-        ...Object.fromEntries(LEGAL_PAGES.flatMap(p => [['legal-es-' + p, path.join(import.meta.dirname, `legal/${p}.html`)], ['legal-en-' + p, path.join(import.meta.dirname, `en/legal/${p}.html`)]])),
+      name: 'placas-privadas',
+      config: () => ({ define: { __PLACAS_PRIVADAS__: String(boards.length) } }),
+      resolveId: id => (id === ID ? '\0' + ID : undefined),
+      load(id) {
+        if (id !== '\0' + ID) return;
+        const imports = boards.map((d, i) => {
+          if (!reference) return `import placa${i} from ${JSON.stringify(boardFile(d).replaceAll('\\', '/'))};\n`;
+          const doc = JSON.parse(read(d, 'placa.json'));
+          for (const k of JSON.parse(read(d, 'grabacion.json')).referenciaSin ?? []) delete doc[k];
+          return `const placa${i} = ${JSON.stringify(doc)};\n`;
+        });
+        return imports.join('') + `export default [${boards.map((d, i) => 'placa' + i).join(', ')}];`;
       },
+    };
+  }
+
+  /* Política de seguridad (CSP) en una etiqueta <meta> de cada página, porque GitHub Pages no deja poner cabeceras. Se
+     calcula al construir: lleva el hash de cada script en línea de la página, así que cambiar uno no obliga a tocar
+     nada. connect-src añade el origen de la API si el sitio se construye con una (VITE_API_URL). Lo que una <meta> no
+     puede llevar (frame-ancestors y las demás cabeceras) está en public/_headers, para los servidores que lo leen. */
+  export function contentSecurityPolicy(html, apiUrl) {
+    const hashes = [...html.replace(/<!--[\s\S]*?-->/g, '').matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)]
+      .filter(([, attrs]) => !/\ssrc=/.test(attrs))
+      .map(([, , body]) => `'sha256-${createHash('sha256').update(body).digest('base64')}'`);
+    const api = /^https?:\/\//.test(apiUrl ?? '') ? ' ' + new URL(apiUrl).origin : '';
+    return [
+      "default-src 'none'", ['script-src', "'self'", ...new Set(hashes)].join(' '), "style-src 'self'", "style-src-attr 'unsafe-inline'",
+      "img-src 'self' data:", "font-src 'self' data:", `connect-src 'self'${api}`, "manifest-src 'self'", "worker-src 'self'",
+      "base-uri 'none'", "form-action 'self'", "object-src 'none'",
+    ].join('; ');
+  }
+  const csp = apiUrl => ({
+    name: 'csp',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler: html => html.replace(/(<meta charset="utf-8">\r?\n)/, (m, charset) => charset
+        + `<meta http-equiv="Content-Security-Policy" content="${contentSecurityPolicy(html, apiUrl)}">\n`
+        + '<meta name="referrer" content="strict-origin-when-cross-origin">\n'),
     },
-    ...(mode.startsWith('privado') && { outDir: path.join(PRIVATE, mode === 'privado' ? 'sitio' : 'sitio-referencia'), emptyOutDir: true }),
-    // three.js ocupa unos 600 KB sin comprimir: es lo esperado, y solo se carga en las lecciones con laboratorio
-    chunkSizeWarningLimit: 900,
-  },
-}));
+  });
+
+  /* Escribe sw.js en el sitio construido: src/lib/sw.js con la lista de sus archivos y su huella como versión, así que
+     cualquier cambio publicado instala una versión nueva. Quedan fuera el panel de administración, la configuración del
+     alojamiento y las tipografías woff, que solo piden navegadores sin service worker. */
+  export function writeServiceWorker(dir) {
+    const source = fs.readFileSync(path.join(import.meta.dirname, 'src/lib/sw.js'), 'utf8');
+    const files = fs.readdirSync(dir, { recursive: true, withFileTypes: true }).filter(f => f.isFile())
+      .map(f => path.relative(dir, path.join(f.parentPath, f.name)).replaceAll(path.sep, '/'))
+      .filter(f => !/^(admin\/|assets\/admin-|sw\.js$|_headers$|_redirects$)|\.(woff|map)$/.test(f)).sort();
+    const hash = createHash('sha256').update(source);
+    for (const f of files) hash.update(f + '\0').update(fs.readFileSync(path.join(dir, f)));
+    const head = `const VERSION = '${hash.digest('hex').slice(0, 16)}';\nconst FILES = ${JSON.stringify(files)};\n`;
+    fs.writeFileSync(path.join(dir, 'sw.js'), head + source);
+  }
+  const serviceWorker = () => {
+    let outDir, failed;
+    return {
+      name: 'service-worker',
+      apply: (config, { command, mode }) => command === 'build' && mode === 'production',
+      configResolved: config => { outDir = path.resolve(config.root, config.build.outDir); },
+      buildStart: () => { failed = false; },
+      buildEnd: error => { failed = !!error; },
+      closeBundle() { if (!failed) writeServiceWorker(outDir); },
+    };
+  };
+
+  // «npm run dev» incluye las placas privadas. «npm run build» no, aunque estén en el equipo: dist/ es lo que se publica.
+  // «npm run build:privado» las incluye y deja el sitio en private-boards/sitio, y la versión de referencia (modo
+  // privado-referencia) en private-boards/sitio-referencia.
+  export default defineConfig(({ command, mode }) => {
+    // La dirección de la API puede venir del entorno o de un .env de apps/web, como la lee el código del sitio
+    const apiUrl = process.env.VITE_API_URL ?? loadEnv(mode, import.meta.dirname, 'VITE_').VITE_API_URL;
+    return {
+    // Rutas relativas: el mismo sitio funciona en la raíz de un dominio y en una subcarpeta, como
+    // jotolmor.github.io/curso-electronica-multimedia/ en GitHub Pages
+    base: command === 'build' ? './' : '/',
+    // La API local («npm run api») en la misma dirección que el sitio, como en producción: la cookie de sesión viaja sola
+    server: { proxy: { '/api': 'http://127.0.0.1:' + (process.env.API_PUERTO || 3000) } },
+    plugins: [lessons, donations, legal, privateBoards(command === 'serve' || mode.startsWith('privado'), mode === 'privado-referencia'), csp(apiUrl), serviceWorker()],
+    build: {
+      // Una página por idioma, las legales y, si el sitio tiene API (VITE_API_URL), el panel de administración (sin
+      // enlace desde el curso). Sin API, el panel no sirve de nada y no se publica.
+      rollupOptions: {
+        input: {
+          es: path.join(import.meta.dirname, 'index.html'), en: path.join(import.meta.dirname, 'en/index.html'),
+          ...(apiUrl && { admin: path.join(import.meta.dirname, 'admin/index.html') }),
+          ...Object.fromEntries(LEGAL_PAGES.flatMap(p => [['legal-es-' + p, path.join(import.meta.dirname, `legal/${p}.html`)], ['legal-en-' + p, path.join(import.meta.dirname, `en/legal/${p}.html`)]])),
+        },
+      },
+      ...(mode.startsWith('privado') && { outDir: path.join(PRIVATE, mode === 'privado' ? 'sitio' : 'sitio-referencia'), emptyOutDir: true }),
+      // three.js ocupa unos 600 KB sin comprimir: es lo esperado, y solo se carga en las lecciones con laboratorio
+      chunkSizeWarningLimit: 900,
+    },
+  };
+});
