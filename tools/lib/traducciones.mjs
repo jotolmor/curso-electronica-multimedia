@@ -82,11 +82,14 @@ export function inventory() {
     });
   };
   for (const f of list('apps/web/src/boards', /\.json$/)) board(`apps/web/src/boards/${f}`, false);
+  // Placas reales publicadas, con el texto de su práctica 18 (practice)
+  const published = exists('apps/web/src/placas-reales') ? fs.readdirSync(path.join(ROOT, 'apps/web/src/placas-reales')) : [];
+  for (const d of published) if (exists(`apps/web/src/placas-reales/${d}/placa.json`)) board(`apps/web/src/placas-reales/${d}/placa.json`, false);
 
-  // Placas privadas, si están en este equipo
+  // Placas privadas, si están en este equipo (las que ya se publican, solo una vez: la publicada)
   if (fs.existsSync(PRIVATE)) {
     for (const d of fs.readdirSync(PRIVATE, { withFileTypes: true })) {
-      if (!d.isDirectory()) continue;
+      if (!d.isDirectory() || published.includes(d.name)) continue;
       const dir = rel(path.join(PRIVATE, d.name));
       if (exists(`${dir}/placa.json`)) board(`${dir}/placa.json`, true); // con el texto de su práctica 18 (practice)
     }

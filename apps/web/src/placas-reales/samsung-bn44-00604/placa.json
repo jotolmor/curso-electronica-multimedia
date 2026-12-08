@@ -1,0 +1,1536 @@
+{
+  "schema": 1,
+  "id": "samsung-bn44-00604",
+  "ficha": { "name": { "es": "Fuente de alimentación Samsung BN44-00604", "en": "Samsung BN44-00604 power supply" }, "didactic": false },
+  "practice": {
+    "title": {"es":"Samsung BN44-00604 (variantes A y B)","en":"Samsung BN44-00604 (variants A and B)"},
+    "blocks": [
+      {"kind":"paragraph","text":{"es":"Fuente con excitador de retroiluminación integrado para televisores Samsung de 32 pulgadas de la serie F4000. Placas L32S0_DSM y L32S0_DDY, familia PSLF660S05A, 81 W. El secundario de esta simulación sigue el esquema parcial publicado de la BN44-00604A (UN32F4000).","en":"Power supply with an integrated backlight driver for 32-inch Samsung F4000 series TVs. Boards L32S0_DSM and L32S0_DDY, family PSLF660S05A, 81 W. The secondary of this simulation follows the published partial schematic of the BN44-00604A (UN32F4000)."}},
+      {"kind":"table","head":[{"es":"Bloque","en":"Block"},{"es":"Qué dice el esquema","en":"What the schematic says"}],"rows":[[{"es":"Salida de 5 V","en":"5 V output"},{"es":"DM853 rectifica y CM855 filtra. De ahí sale A5V, siempre presente (modo de espera), y B5V a través del interruptor QM854.","en":"DM853 rectifies and CM855 filters. From there comes A5V, always present (standby), and B5V through switch QM854."}],[{"es":"Salida de 13 V","en":"13 V output"},{"es":"DM854 rectifica y CM854 filtra. B13V sale a través del interruptor QM855, gobernado por QM852.","en":"DM854 rectifies and CM854 filters. B13V comes out through switch QM855, driven by QM852."}],[{"es":"Encendido","en":"Power on"},{"es":"La placa principal activa POWER ON/OFF (patilla 14 de CNM803). Hasta entonces solo hay A5V.","en":"The main board activates POWER ON/OFF (pin 14 of CNM803). Until then only A5V is present."}],[{"es":"Retroiluminación","en":"Backlight"},{"es":"Un tercer devanado da 93 V (DM851, CM852). Un convertidor elevador (L9101, Q9101, D9102, C9110) los sube a VLED +195 V.","en":"A third winding gives 93 V (DM851, CM852). A boost converter (L9101, Q9101, D9102, C9110) raises it to VLED +195 V."}],[{"es":"Control de LED","en":"LED control"},{"es":"IC9101, un SEM5025: gobierna el elevador (patilla 3) y el MOSFET Q9102 que regula la corriente de las tiras (patilla 11), con R9120 como resistencia de sensado. En la variante 604B los técnicos citan un SLC1012C en su lugar.","en":"IC9101, a SEM5025: it drives the boost converter (pin 3) and the MOSFET Q9102 that regulates the strip current (pin 11), with R9120 as the sense resistor. In the 604B variant technicians mention an SLC1012C instead."}],[{"es":"Alimentación de IC9101","en":"IC9101 supply"},{"es":"Sale de B13V a través de Q9104, que solo conduce cuando la placa principal activa BLU ON/OFF (patilla 6) mediante Q9701.","en":"It comes from B13V through Q9104, which only conducts when the main board activates BLU ON/OFF (pin 6) through Q9701."}],[{"es":"Protección","en":"Protection"},{"es":"QQ9101 e ICQ9101 vigilan VLED y actúan sobre la patilla PROT de IC9101.","en":"QQ9101 and ICQ9101 monitor VLED and act on the PROT pin of IC9101."}],[{"es":"Conector CNM803","en":"CNM803 connector"},{"es":"1 y 3: B13V. 6: BLU ON/OFF. 11 y 13: B5V. 12: A5V. 14: POWER ON/OFF.","en":"1 and 3: B13V. 6: BLU ON/OFF. 11 and 13: B5V. 12: A5V. 14: POWER ON/OFF."}]]},
+      {"kind":"warning","title":{"es":"Qué es real y qué es reconstruido.","en":"What is real and what is reconstructed."},"text":{"es":"El secundario (salidas de 5 V y 13 V, interruptores, elevador de LED y control) usa los designadores y la estructura del esquema parcial. Ese esquema no incluye el primario ni la realimentación, ni los valores de la mayoría de componentes: el filtro de entrada, el puente, el control PWM, el optoacoplador y el TL431 siguen siendo la topología habitual, con designadores marcados con asterisco y valores típicos. Las tensiones que no figuran en el esquema (todas salvo 5 V, 13 V, 93 V y 195 V) son estimadas. El trazado de pistas es didáctico y las señales de control POWER ON/OFF y BLU ON/OFF no se dibujan como pistas: se manejan con los botones.","en":"The secondary (5 V and 13 V outputs, switches, LED boost converter and control) uses the designators and structure of the partial schematic. That schematic does not include the primary or the feedback, nor the values of most components: the input filter, the bridge, the PWM control, the optocoupler and the TL431 keep the usual topology, with designators marked with an asterisk and typical values. The voltages not shown in the schematic (all except 5 V, 13 V, 93 V and 195 V) are estimated. The trace layout is for teaching purposes, and the POWER ON/OFF and BLU ON/OFF control signals are not drawn as traces: they are operated with the buttons."}},
+      {"kind":"lab","id":"labSam"},
+      {"kind":"paragraph","text":{"es":"Esta fuente trabaja conectada a la red: el primario (zona roja) alcanza unos 311 V. En la placa real aplica todo lo aprendido en la lección 01, incluida la descarga de los condensadores principales antes de medir en modo de continuidad.","en":"This power supply works connected to the mains: the primary (red zone) reaches about 311 V. On the real board, apply everything you learned in lesson 01, including discharging the main capacitors before measuring in continuity mode."}},
+      {"kind":"sources","links":[{"url":"https://www.elektroda.pl/rtvforum/topic3371754.html","text":{"es":"hilo de Elektroda sobre la BN44-00604F","en":"Elektroda thread on the BN44-00604F"}},{"url":"https://elektrotanya.com/samsung_bn44-00604a_psfl660s05a_un32f4200_psu_partial_sch.pdf/download.html","text":{"es":"esquema parcial en Elektrotanya","en":"partial schematic on Elektrotanya"}},{"url":"https://www.mundotecnico.info/viewtopic.php?t=3601","text":{"es":"ficha de Mundo Técnico","en":"Mundo Técnico datasheet"}},{"url":"https://monitor.espec.ws/section9/topic256645.html","text":{"es":"hilo de Monitor sobre la 604B","en":"Monitor thread on the 604B"}},{"url":"https://manualmachine.com/samsung/ue32f4000/8521717-schematic/","text":{"es":"manual de servicio del UE32F4000","en":"UE32F4000 service manual"}}],"note":{"es":"El esquema parcial lo ha aportado el usuario.","en":"The partial schematic was provided by the user."}}
+    ]
+  },
+  "size": [17.2, 8.4],
+  "gnd": [9.45, 1.9],
+  "seq": [
+    "ent",
+    "fus",
+    "emi",
+    "pte",
+    "cap",
+    "pwm",
+    "mos",
+    "tra",
+    "dm853",
+    "cm855",
+    "qm854",
+    "dm854",
+    "cm854",
+    "qm855",
+    "out",
+    "vcc",
+    "dm851",
+    "cm852",
+    "l9101",
+    "q9101",
+    "d9102",
+    "c9110",
+    "ovp",
+    "ds",
+    "led",
+    "q9102",
+    "rs",
+    "drv",
+    "tl",
+    "opt"
+  ],
+  "state": { "on": false, "pwr": true, "blu": true },
+  "buttons": [
+    { "k": "on", "off": { "es": "Enchufar a la red", "en": "Plug into the mains" }, "on": { "es": "Desenchufar", "en": "Unplug" }, "power": true },
+    {
+      "k": "pwr",
+      "off": { "es": "POWER ON/OFF: en espera (pulsa para encender)", "en": "POWER ON/OFF: standby (click to turn on)" },
+      "on": { "es": "POWER ON/OFF: encendido (pulsa para dejar en espera)", "en": "POWER ON/OFF: on (click to go to standby)" }
+    },
+    {
+      "k": "blu",
+      "off": { "es": "BLU ON/OFF: retroiluminación apagada (pulsa para encender)", "en": "BLU ON/OFF: backlight off (click to turn on)" },
+      "on": { "es": "BLU ON/OFF: retroiluminación encendida (pulsa para apagar)", "en": "BLU ON/OFF: backlight on (click to turn off)" }
+    }
+  ],
+  "ok": {
+    "es": "Funcionamiento normal. En espera solo hay A5V. Con la orden POWER ON, QM855 y QM854 dan paso a B13V y B5V. Con la orden BLU ON, Q9104 alimenta a IC9101, el elevador sube los 93 V a 195 V y Q9102 regula la corriente de las tiras LED.",
+    "en": "Normal operation. In standby there is only A5V. With the POWER ON command, QM855 and QM854 let B13V and B5V through. With the BLU ON command, Q9104 powers IC9101, the boost converter raises the 93 V to 195 V and Q9102 regulates the current of the LED strips."
+  },
+  "live": "on",
+  "vars": {
+    "acMains": "on && f != 'b1'",
+    "acFused": "acMains && !(f in ['b2', 'b4', 'b7'])",
+    "acFiltered": "acFused && f != 'b3'",
+    "mode": "f == 'b6' ? 'no' : (f in ['b8', 'c1', 'c4', 'c11'] || (f == 'c7' && pwr)) ? 'hic' : f == 'b9' ? 'ovp' : 'ok'",
+    "runs": "acFiltered && mode != 'no'",
+    "regulates": "runs && mode == 'ok'",
+    "switching": "runs && (mode == 'hic' ? time % 1.5 < 0.25 : mode == 'ovp' ? time % 4 < 1.5 : true)",
+    "v93": "!regulates || f == 'c8' ? 0 : f == 'c9' ? 85 : f == 'b10' ? 46 : 93",
+    "hasVcc": "regulates && pwr && blu && !(f in ['c3', 'c18', 'b10'])",
+    "boosts": "v93 > 0 && hasVcc && !(f in ['c10', 'c12', 'c14'])",
+    "ledsOn": "boosts && !(f in ['c15', 'c16', 'c17', 'c19', 'c20'])",
+    "screenA5": "!runs ? '0.0 V' : mode == 'hic' ? '0.4 V' : mode == 'ovp' ? '6.6 V' : f == 'b10' ? '2.6 V' : f == 'c5' ? '5.0 V' : '5.3 V'",
+    "screenB13": "!runs ? '0.0 V' : mode == 'hic' ? '0.4 V' : mode == 'ovp' ? '17 V' : !pwr || f == 'c3' ? '0.0 V' : f == 'b10' ? '6.4 V' : f == 'c2' ? '12.3 V' : f == 'b5' ? '12.7 V' : '13.1 V'",
+    "V": "round(v)"
+  },
+  "conditions": {
+    "pl": "acMains",
+    "a1": "acFused",
+    "a2": "acFiltered",
+    "sw": "switching",
+    "fb": "switching && f != 'b9'",
+    "b13": "regulates && pwr && f != 'c3'",
+    "b5": "regulates && pwr && f != 'c6'",
+    "h93": "v93 > 0",
+    "vl": "v93 > 0 && !(f in ['c10', 'c12'])",
+    "vc": "hasVcc",
+    "bs": "boosts",
+    "ld": "ledsOn && (!(f in ['c9', 'c13']) || time % 0.5 < 0.3)"
+  },
+  "parts": [
+    {
+      "k": "ent",
+      "ref": "CN1*",
+      "name": { "es": "Entrada de red", "en": "Mains input" },
+      "info": { "es": "Recibe los 230 V de alterna.", "en": "Receives the 230 V AC." },
+      "bad": { "es": "Conector o soldaduras recalentadas.", "en": "Overheated connector or solder joints." },
+      "props": { "es": "Conector de 2 polos, 250 V de alterna", "en": "2-pole connector, 250 V AC" },
+      "x": -7.5,
+      "z": 1.6,
+      "h": 0.9,
+      "size": [1.1, 1.3],
+      "shape": [
+        { "use": "block", "params": { "color": "#1f5fbf" } }
+      ],
+      "zone": "p"
+    },
+    {
+      "k": "fus",
+      "ref": "F1*",
+      "name": { "es": "Fusible", "en": "Fuse" },
+      "info": { "es": "Corta la entrada ante una sobrecorriente.", "en": "Cuts the input on overcurrent." },
+      "bad": { "es": "Fundido por un corto del MOSFET o del puente.", "en": "Blown by a MOSFET or bridge short." },
+      "props": { "es": "Retardado, 250 V (valor estimado: T3,15 A)", "en": "Time-delay, 250 V (estimated value: T3.15 A)" },
+      "x": -7.300000000000001,
+      "z": -1.7,
+      "h": 0.7,
+      "size": [1.9, 0.6],
+      "shape": [
+        { "type": "cyl", "args": [0.24, 1.3], "mat": { "color": "#ddeeff", "opacity": 0.45 }, "at": [0, 0.4, 0], "flat": true },
+        { "type": "cyl", "args": [0.27, 0.3], "mat": "metal", "at": [-0.75, 0.4, 0], "flat": true },
+        { "type": "cyl", "args": [0.27, 0.3], "mat": "metal", "at": [0.75, 0.4, 0], "flat": true }
+      ],
+      "zone": "p"
+    },
+    {
+      "k": "emi",
+      "ref": "LF1*",
+      "name": { "es": "Filtro EMI", "en": "EMI filter" },
+      "info": { "es": "Bobina de modo común y condensador X2 que frenan el ruido hacia la red.", "en": "Common-mode choke and X2 capacitor that block noise toward the mains." },
+      "bad": { "es": "Soldaduras agrietadas en la bobina.", "en": "Cracked solder joints on the choke." },
+      "props": { "es": "Valores estimados", "en": "Estimated values" },
+      "x": -5.6,
+      "z": -1.8,
+      "h": 0.6,
+      "size": [1.5, 1.5],
+      "shape": [
+        { "type": "torus", "args": [0.5, 0.2, 12, 28], "mat": "#8a5a2b", "at": [0, 0.28, 0], "rot": [1.5707963267948966, 0, 0] }
+      ],
+      "zone": "p"
+    },
+    {
+      "k": "pte",
+      "ref": "BD1*",
+      "name": { "es": "Puente rectificador", "en": "Bridge rectifier" },
+      "info": { "es": "Convierte la alterna en continua pulsante.", "en": "Converts AC into pulsating DC." },
+      "bad": { "es": "Diodos en corto: funde el fusible.", "en": "Shorted diodes: blows the fuse." },
+      "props": { "es": "Estimado: 4 A y 600 V", "en": "Estimated: 4 A and 600 V" },
+      "x": -4.1,
+      "z": -1.8,
+      "h": 0.8,
+      "size": [1.3, 1.1],
+      "shape": [
+        { "type": "box", "args": [1.3, 0.8, 1], "mat": "#1c1c1c", "at": [0, 0.4, 0] }
+      ],
+      "zone": "p"
+    },
+    {
+      "k": "cap",
+      "ref": "C1*",
+      "name": { "es": "Condensador principal", "en": "Main capacitor" },
+      "info": { "es": "Almacena la energía rectificada a unos 311 V. Conserva la carga tras desenchufar.", "en": "Stores the rectified energy at about 311 V. It keeps its charge after unplugging." },
+      "bad": { "es": "Pérdida de capacidad: la tensión cae con el consumo y el televisor se apaga solo.", "en": "Loss of capacitance: the voltage drops under load and the TV turns itself off." },
+      "props": { "es": "68 µF, 400 o 450 V (dato de foros)", "en": "68 µF, 400 or 450 V (forum data)" },
+      "x": -2.7,
+      "z": 1.1,
+      "h": 2.3,
+      "size": [1.9, 1.9],
+      "round": true,
+      "shape": [
+        { "type": "cyl", "args": [0.9, 2.3], "mat": "#1b2f6b", "at": [0, 1.15, 0] },
+        { "type": "cyl", "args": [0.8280000000000001, 0.04], "mat": "metal", "at": [0, 2.3099999999999996, 0] }
+      ],
+      "zone": "p"
+    },
+    {
+      "k": "pwm",
+      "ref": "ICM801*",
+      "name": { "es": "Control PWM principal", "en": "Main PWM controller" },
+      "info": { "es": "Gobierna el MOSFET QM801 según la realimentación del optoacoplador.", "en": "Drives MOSFET QM801 according to the optocoupler feedback." },
+      "bad": { "es": "Dañado tras un corto del MOSFET.", "en": "Damaged after a MOSFET short." },
+      "props": { "es": "S3310 en la 604A; marcado 2S110 en la 604B; SSC3S111 en la 604F", "en": "S3310 on the 604A; marked 2S110 on the 604B; SSC3S111 on the 604F" },
+      "x": -5.300000000000001,
+      "z": 2.2,
+      "h": 0.35,
+      "size": [1, 0.9],
+      "shape": [
+        { "type": "box", "args": [0.9500000000000001, 0.05, 0.7], "mat": "metal", "at": [0, 0.04, 0] },
+        { "type": "box", "args": [0.8, 0.25, 0.5599999999999999], "mat": "black", "at": [0, 0.17, 0] }
+      ],
+      "zone": "p"
+    },
+    {
+      "k": "mos",
+      "ref": "QM801",
+      "name": { "es": "MOSFET principal", "en": "Main MOSFET" },
+      "info": { "es": "Interruptor que conmuta el primario del transformador.", "en": "Switch that switches the transformer primary." },
+      "bad": { "es": "Cortocircuito entre drenador y fuente: funde el fusible.", "en": "Short circuit between drain and source: blows the fuse." },
+      "props": { "es": "Canal N, 600 V: 9NM60N en la 604A", "en": "N-channel, 600 V: 9NM60N on the 604A" },
+      "x": -1.4000000000000001,
+      "z": -2.2,
+      "h": 1.9,
+      "size": [1, 0.5],
+      "shape": [
+        { "type": "box", "args": [1, 1, 0.4], "mat": "black", "at": [0, 0.8, 0] },
+        { "type": "box", "args": [1, 1.6, 0.08], "mat": "metal", "at": [0, 1, -0.25] }
+      ],
+      "zone": "p"
+    },
+    {
+      "k": "tra",
+      "ref": "TM801S",
+      "name": { "es": "Transformador", "en": "Transformer" },
+      "info": { "es": "Transfiere la energía a tres secundarios (93 V, 13 V y 5 V) y aísla de la red.", "en": "Transfers the energy to three secondaries (93 V, 13 V and 5 V) and isolates from the mains." },
+      "bad": { "es": "Espiras en corto: la fuente se protege en ráfagas.", "en": "Shorted turns: the power supply protects itself in bursts." },
+      "props": { "es": "Tres secundarios. En el esquema aparece rotulado TM8015", "en": "Three secondaries. In the schematic it is labeled TM8015" },
+      "x": 0.04999999999999982,
+      "z": -0.65,
+      "h": 2.1,
+      "size": [2.2, 2.2],
+      "shape": [
+        { "type": "box", "args": [2.2, 1.9, 2.2], "mat": "#d8b400", "at": [0, 0.95, 0] },
+        { "type": "box", "args": [2.5, 0.4, 1.3], "mat": "#3a3a3a", "at": [0, 1.9, 0] }
+      ]
+    },
+    {
+      "k": "opt",
+      "ref": "PC1*",
+      "name": { "es": "Optoacoplador", "en": "Optocoupler" },
+      "info": { "es": "Lleva la realimentación del secundario al primario sin contacto eléctrico.", "en": "Carries the feedback from the secondary to the primary with no electrical contact." },
+      "bad": { "es": "LED interno abierto: las salidas suben hasta que actúa la protección.", "en": "Internal LED open: the outputs rise until the protection trips." },
+      "props": { "es": "Estimado: tipo PC817", "en": "Estimated: PC817 type" },
+      "x": 0.04999999999999982,
+      "z": 2.3,
+      "h": 0.4,
+      "size": [1, 0.7],
+      "shape": [
+        { "type": "box", "args": [0.9, 0.35, 0.6], "mat": "#e8e8e8", "at": [0, 0.175, 0] }
+      ]
+    },
+    {
+      "k": "tl",
+      "ref": "IC2*",
+      "name": { "es": "Referencia de la realimentación", "en": "Feedback reference" },
+      "info": { "es": "Compara la salida con 2,50 V y gobierna el optoacoplador. No figura en el esquema parcial.", "en": "Compares the output with 2.50 V and drives the optocoupler. It is not in the partial schematic." },
+      "bad": { "es": "En corto: la fuente regula muy por debajo de su tensión.", "en": "Shorted: the power supply regulates far below its voltage." },
+      "props": { "es": "Estimado: TL431", "en": "Estimated: TL431" },
+      "x": 3.3000000000000003,
+      "z": 2.9,
+      "h": 0.6,
+      "size": [1, 0.5],
+      "shape": [
+        { "type": "cyl", "args": [0.22, 0.6], "mat": "black", "at": [0, 0.3, 0] }
+      ]
+    },
+    {
+      "k": "dm854",
+      "ref": "DM854",
+      "name": { "es": "Rectificador de 13 V", "en": "13 V rectifier" },
+      "info": { "es": "Diodo doble que rectifica el secundario de 13 V.", "en": "Dual diode that rectifies the 13 V secondary." },
+      "bad": { "es": "En corto: la fuente intenta arrancar y se protege.", "en": "Shorted: the power supply tries to start and protects itself." },
+      "props": { "es": "Diodo doble de cátodo común", "en": "Common-cathode dual diode" },
+      "x": 1.6999999999999997,
+      "z": -0.5,
+      "h": 1.5,
+      "size": [0.9, 0.5],
+      "shape": [
+        { "type": "box", "args": [1, 1, 0.4], "mat": "black", "at": [0, 0.8, 0] },
+        { "type": "box", "args": [1, 1.6, 0.08], "mat": "metal", "at": [0, 1, -0.25] }
+      ]
+    },
+    {
+      "k": "cm854",
+      "ref": "CM854",
+      "name": { "es": "Condensador de 13 V", "en": "13 V capacitor" },
+      "info": { "es": "Filtra la línea de 13 V antes del interruptor QM855.", "en": "Filters the 13 V line before switch QM855." },
+      "bad": { "es": "ESR alta: rizado, reinicios y arranque difícil en frío.", "en": "High ESR: ripple, restarts and hard starting when cold." },
+      "props": { "es": "Electrolítico de baja ESR (valor no indicado en el esquema)", "en": "Low-ESR electrolytic (value not given in the schematic)" },
+      "x": 2.8,
+      "z": -0.9,
+      "h": 1.5,
+      "size": [0.7, 0.7],
+      "round": true,
+      "shape": [
+        { "type": "cyl", "args": [0.33, 1.5], "mat": "#20242a", "at": [0, 0.75, 0] },
+        { "type": "cyl", "args": [0.30360000000000004, 0.04], "mat": "metal", "at": [0, 1.51, 0] }
+      ]
+    },
+    {
+      "k": "qm855",
+      "ref": "QM855",
+      "name": { "es": "Interruptor de B13V", "en": "B13V switch" },
+      "info": { "es": "MOSFET de canal P que da paso a B13V cuando la placa principal activa POWER ON/OFF, a través de QM852.", "en": "P-channel MOSFET that lets B13V through when the main board activates POWER ON/OFF, via QM852." },
+      "bad": { "es": "Abierto, o QM852 averiado: hay 13 V antes y no después.", "en": "Open, or QM852 faulty: there is 13 V before it and none after." },
+      "props": { "es": "MOSFET de canal P; gobernado por QM852, RM868 y RM874", "en": "P-channel MOSFET; driven by QM852, RM868 and RM874" },
+      "x": 4.199999999999999,
+      "z": -0.5,
+      "h": 0.35,
+      "size": [0.8, 0.5],
+      "shape": [
+        { "type": "box", "args": [0.62, 0.04, 0.5], "mat": "metal", "at": [0, 0.03, 0] },
+        { "type": "box", "args": [0.5, 0.28, 0.4], "mat": "black", "at": [0, 0.18, 0] }
+      ]
+    },
+    {
+      "k": "dm853",
+      "ref": "DM853",
+      "name": { "es": "Rectificador de 5 V", "en": "5 V rectifier" },
+      "info": { "es": "Diodo doble que rectifica el secundario de 5 V.", "en": "Dual diode that rectifies the 5 V secondary." },
+      "bad": { "es": "En corto: la fuente intenta arrancar y se protege.", "en": "Shorted: the power supply tries to start and protects itself." },
+      "props": { "es": "Diodo doble de cátodo común", "en": "Common-cathode dual diode" },
+      "x": 1.6999999999999997,
+      "z": 1.1,
+      "h": 1.5,
+      "size": [0.9, 0.5],
+      "shape": [
+        { "type": "box", "args": [1, 1, 0.4], "mat": "black", "at": [0, 0.8, 0] },
+        { "type": "box", "args": [1, 1.6, 0.08], "mat": "metal", "at": [0, 1, -0.25] }
+      ]
+    },
+    {
+      "k": "cm855",
+      "ref": "CM855",
+      "name": { "es": "Condensador de 5 V", "en": "5 V capacitor" },
+      "info": { "es": "Filtra la línea de 5 V, de la que sale A5V para el modo de espera.", "en": "Filters the 5 V line, from which A5V comes for standby mode." },
+      "bad": { "es": "ESR alta: el televisor no sale de espera o se reinicia.", "en": "High ESR: the TV does not come out of standby or restarts." },
+      "props": { "es": "Electrolítico de baja ESR (valor no indicado en el esquema)", "en": "Low-ESR electrolytic (value not given in the schematic)" },
+      "x": 2.8,
+      "z": 0.7,
+      "h": 1.5,
+      "size": [0.7, 0.7],
+      "round": true,
+      "shape": [
+        { "type": "cyl", "args": [0.33, 1.5], "mat": "#20242a", "at": [0, 0.75, 0] },
+        { "type": "cyl", "args": [0.30360000000000004, 0.04], "mat": "metal", "at": [0, 1.51, 0] }
+      ]
+    },
+    {
+      "k": "qm854",
+      "ref": "QM854",
+      "name": { "es": "Interruptor de B5V", "en": "B5V switch" },
+      "info": { "es": "MOSFET de canal P que da paso a B5V con la orden POWER ON/OFF, a través de QQ853 y QQ854.", "en": "P-channel MOSFET that lets B5V through with the POWER ON/OFF command, via QQ853 and QQ854." },
+      "bad": { "es": "Abierto: hay A5V pero no B5V.", "en": "Open: there is A5V but no B5V." },
+      "props": { "es": "MOSFET de canal P; gobernado por QQ853, QQ854, RM881 y RQ857", "en": "P-channel MOSFET; driven by QQ853, QQ854, RM881 and RQ857" },
+      "x": 4.800000000000001,
+      "z": 1.1,
+      "h": 0.35,
+      "size": [0.8, 0.5],
+      "shape": [
+        { "type": "box", "args": [0.62, 0.04, 0.5], "mat": "metal", "at": [0, 0.03, 0] },
+        { "type": "box", "args": [0.5, 0.28, 0.4], "mat": "black", "at": [0, 0.18, 0] }
+      ]
+    },
+    {
+      "k": "out",
+      "ref": "CNM803",
+      "name": { "es": "Conector a la placa principal", "en": "Connector to the main board" },
+      "info": { "es": "Entrega A5V, B5V y B13V y recibe POWER ON/OFF y BLU ON/OFF.", "en": "Delivers A5V, B5V and B13V and receives POWER ON/OFF and BLU ON/OFF." },
+      "bad": { "es": "Un corto en la placa principal hunde B13V al encender.", "en": "A short on the main board pulls B13V down at power-on." },
+      "props": { "es": "1 y 3: B13V. 6: BLU ON/OFF. 11 y 13: B5V. 12: A5V. 14: POWER ON/OFF", "en": "1 and 3: B13V. 6: BLU ON/OFF. 11 and 13: B5V. 12: A5V. 14: POWER ON/OFF" },
+      "x": 7.9,
+      "z": 0.5,
+      "h": 0.7,
+      "size": [0.5, 2.4],
+      "shape": [
+        { "type": "box", "args": [0.5, 0.7, 2.3], "mat": "#e8e4d8", "at": [0, 0.35, 0] }
+      ]
+    },
+    {
+      "k": "dm851",
+      "ref": "DM851",
+      "name": { "es": "Rectificador de 93 V", "en": "93 V rectifier" },
+      "info": { "es": "Rectifica el secundario que alimenta la retroiluminación.", "en": "Rectifies the secondary that powers the backlight." },
+      "bad": { "es": "Abierto: hay sonido pero no imagen.", "en": "Open: there is sound but no picture." },
+      "props": { "es": "Diodo rápido", "en": "Fast diode" },
+      "x": 1.6999999999999997,
+      "z": -3,
+      "h": 0.45,
+      "size": [0.9, 0.4],
+      "shape": [
+        { "type": "cyl", "args": [0.16, 0.55], "mat": "black", "at": [0, 0.25, 0], "flat": true }
+      ]
+    },
+    {
+      "k": "cm852",
+      "ref": "CM852",
+      "name": { "es": "Condensador de 93 V", "en": "93 V capacitor" },
+      "info": { "es": "Filtra la entrada del elevador de LED.", "en": "Filters the input of the LED boost converter." },
+      "bad": { "es": "Seco: la retroiluminación parpadea.", "en": "Dried out: the backlight flickers." },
+      "props": { "es": "El esquema indica 93 V en este punto", "en": "The schematic shows 93 V at this point" },
+      "x": 2.6,
+      "z": -2.4,
+      "h": 1.7,
+      "size": [0.8, 0.8],
+      "round": true,
+      "shape": [
+        { "type": "cyl", "args": [0.38, 1.7], "mat": "#1b2f6b", "at": [0, 0.85, 0] },
+        { "type": "cyl", "args": [0.3496, 0.04], "mat": "metal", "at": [0, 1.71, 0] }
+      ]
+    },
+    {
+      "k": "l9101",
+      "ref": "L9101",
+      "name": { "es": "Bobina del elevador", "en": "Boost inductor" },
+      "info": { "es": "Almacena energía en cada ciclo para subir de 93 V a 195 V.", "en": "Stores energy in each cycle to step up from 93 V to 195 V." },
+      "bad": { "es": "Abierta o con soldadura rota: no hay tensión de LED.", "en": "Open or with a broken solder joint: there is no LED voltage." },
+      "props": { "es": "Inductor de potencia (valor no indicado)", "en": "Power inductor (value not given)" },
+      "x": 3.4999999999999996,
+      "z": -3,
+      "h": 0.75,
+      "size": [0.9, 0.7],
+      "shape": [
+        { "type": "cyl", "args": [0.38, 0.7], "mat": "#2a2a2a", "at": [0, 0.35, 0] },
+        { "type": "cyl", "args": [0.26, 0.05], "mat": "#b87333", "at": [0, 0.72, 0] }
+      ]
+    },
+    {
+      "k": "q9101",
+      "ref": "Q9101",
+      "name": { "es": "MOSFET del elevador", "en": "Boost MOSFET" },
+      "info": { "es": "Conmuta la bobina a masa. Su fuente pasa por R9103, la resistencia de sensado del elevador.", "en": "Switches the inductor to ground. Its source goes through R9103, the boost sense resistor." },
+      "bad": { "es": "En corto: hunde la línea de 93 V y la fuente se protege.", "en": "Shorted: pulls the 93 V line down and the power supply protects itself." },
+      "props": { "es": "MOSFET de canal N; puerta gobernada por la patilla 3 de IC9101", "en": "N-channel MOSFET; gate driven by pin 3 of IC9101" },
+      "x": 4.35,
+      "z": -2.5,
+      "h": 0.35,
+      "size": [0.6, 0.6],
+      "shape": [
+        { "type": "box", "args": [0.62, 0.04, 0.5], "mat": "metal", "at": [0, 0.03, 0] },
+        { "type": "box", "args": [0.5, 0.28, 0.4], "mat": "black", "at": [0, 0.18, 0] }
+      ]
+    },
+    {
+      "k": "d9102",
+      "ref": "D9102",
+      "name": { "es": "Diodo del elevador", "en": "Boost diode" },
+      "info": { "es": "Entrega la energía de la bobina a la línea VLED.", "en": "Delivers the inductor energy to the VLED line." },
+      "bad": { "es": "Abierto: no hay VLED. En corto: el elevador no puede trabajar.", "en": "Open: there is no VLED. Shorted: the boost converter cannot work." },
+      "props": { "es": "Diodo rápido", "en": "Fast diode" },
+      "x": 5.1,
+      "z": -3,
+      "h": 0.45,
+      "size": [0.9, 0.4],
+      "shape": [
+        { "type": "cyl", "args": [0.16, 0.55], "mat": "black", "at": [0, 0.25, 0], "flat": true }
+      ]
+    },
+    {
+      "k": "c9110",
+      "ref": "C9110",
+      "name": { "es": "Condensador de VLED", "en": "VLED capacitor" },
+      "info": { "es": "Filtra la tensión de las tiras LED.", "en": "Filters the LED strip voltage." },
+      "bad": { "es": "Seco: parpadeo y disparos de la protección.", "en": "Dried out: flicker and protection trips." },
+      "props": { "es": "El esquema indica VLED +195 V en este punto", "en": "The schematic shows VLED +195 V at this point" },
+      "x": 6,
+      "z": -2.4,
+      "h": 1.9,
+      "size": [0.8, 0.8],
+      "round": true,
+      "shape": [
+        { "type": "cyl", "args": [0.38, 1.9], "mat": "#1b2f6b", "at": [0, 0.95, 0] },
+        { "type": "cyl", "args": [0.3496, 0.04], "mat": "metal", "at": [0, 1.91, 0] }
+      ]
+    },
+    {
+      "k": "ovp",
+      "ref": "QQ9101",
+      "name": { "es": "Protección de sobretensión", "en": "Overvoltage protection" },
+      "info": { "es": "QQ9101 e ICQ9101 vigilan VLED mediante RQ9102, RQ9103 y RQ9104 y avisan a la patilla PROT de IC9101.", "en": "QQ9101 and ICQ9101 monitor VLED through RQ9102, RQ9103 and RQ9104 and signal the PROT pin of IC9101." },
+      "bad": { "es": "Disparo falso: la retroiluminación enciende y se apaga a los dos segundos.", "en": "False trip: the backlight comes on and goes off after two seconds." },
+      "props": { "es": "Transistor PNP QQ9101 y referencia ICQ9101", "en": "PNP transistor QQ9101 and reference ICQ9101" },
+      "x": 5.1,
+      "z": -3.75,
+      "h": 0.3,
+      "size": [0.8, 0.45],
+      "shape": [
+        { "type": "box", "args": [0.62, 0.04, 0.5], "mat": "metal", "at": [0, 0.03, 0] },
+        { "type": "box", "args": [0.5, 0.28, 0.4], "mat": "black", "at": [0, 0.18, 0] }
+      ]
+    },
+    {
+      "k": "ds",
+      "ref": "D9105-06",
+      "name": { "es": "Diodos de salida de LED", "en": "LED output diodes" },
+      "info": { "es": "Dos diodos en serie entre VLED y el conector de las tiras.", "en": "Two diodes in series between VLED and the strip connector." },
+      "bad": { "es": "Uno abierto: hay VLED pero no llega al conector.", "en": "One open: there is VLED but it does not reach the connector." },
+      "props": { "es": "D9106 y D9105 en serie", "en": "D9106 and D9105 in series" },
+      "x": 7,
+      "z": -3.4,
+      "h": 0.45,
+      "size": [0.9, 0.4],
+      "shape": [
+        { "type": "cyl", "args": [0.16, 0.55], "mat": "black", "at": [0, 0.25, 0], "flat": true }
+      ]
+    },
+    {
+      "k": "led",
+      "ref": "CNL802",
+      "name": { "es": "Conector de las tiras LED", "en": "LED strip connector" },
+      "info": { "es": "Patilla 1: positivo de las tiras. Patilla 7: retorno hacia Q9102. Las patillas 3 y 5 unen las dos tiras en serie.", "en": "Pin 1: strip positive. Pin 7: return to Q9102. Pins 3 and 5 join the two strips in series." },
+      "bad": { "es": "Un LED abierto interrumpe toda la cadena.", "en": "One open LED breaks the whole chain." },
+      "props": { "es": "1: LED+. 3 y 5: puente entre tiras. 7: retorno", "en": "1: LED+. 3 and 5: bridge between strips. 7: return" },
+      "x": 7.950000000000001,
+      "z": -3,
+      "h": 0.7,
+      "size": [0.5, 1.3],
+      "shape": [
+        { "type": "box", "args": [0.5, 0.7, 1.2], "mat": "#f5f5f5", "at": [0, 0.35, 0] }
+      ]
+    },
+    {
+      "k": "q9102",
+      "ref": "Q9102",
+      "name": { "es": "MOSFET regulador de LED", "en": "LED regulator MOSFET" },
+      "info": { "es": "Regula la corriente de las tiras. Lo gobierna la patilla 11 de IC9101.", "en": "Regulates the strip current. It is driven by pin 11 of IC9101." },
+      "bad": { "es": "En corto: corriente sin control y R9120 quemada.", "en": "Shorted: uncontrolled current and R9120 burnt." },
+      "props": { "es": "MOSFET de canal N", "en": "N-channel MOSFET" },
+      "x": 7.1,
+      "z": -2.6,
+      "h": 0.35,
+      "size": [0.8, 0.5],
+      "shape": [
+        { "type": "box", "args": [0.62, 0.04, 0.5], "mat": "metal", "at": [0, 0.03, 0] },
+        { "type": "box", "args": [0.5, 0.28, 0.4], "mat": "black", "at": [0, 0.18, 0] }
+      ]
+    },
+    {
+      "k": "rs",
+      "ref": "R9120",
+      "name": { "es": "Resistencia de sensado de LED", "en": "LED sense resistor" },
+      "info": { "es": "Convierte la corriente de las tiras en la tensión que mide IC9101.", "en": "Converts the strip current into the voltage that IC9101 measures." },
+      "bad": { "es": "Abierta o quemada: no hay retroiluminación.", "en": "Open or burnt: there is no backlight." },
+      "props": { "es": "Valor no indicado en el esquema (0,22 Ω en una reparación publicada de la 604B)", "en": "Value not given in the schematic (0.22 Ω in a published repair of the 604B)" },
+      "x": 6.800000000000001,
+      "z": -1.95,
+      "h": 0.2,
+      "size": [0.35, 0.8],
+      "shape": [
+        { "type": "box", "args": [0.3, 0.12, 0.6], "mat": "#1a1a1a", "at": [0, 0.06, 0] }
+      ]
+    },
+    {
+      "k": "drv",
+      "ref": "IC9101",
+      "name": { "es": "Control de LED", "en": "LED controller" },
+      "info": { "es": "Patilla 1: VCC. Patilla 3: gobierna el elevador. Patilla 6: OLP. Patilla 11: gobierna Q9102. Patilla 12: PROT.", "en": "Pin 1: VCC. Pin 3: drives the boost converter. Pin 6: OLP. Pin 11: drives Q9102. Pin 12: PROT." },
+      "bad": { "es": "Sin impulsos: VLED se queda en la tensión de entrada y no hay retroiluminación.", "en": "No pulses: VLED stays at the input voltage and there is no backlight." },
+      "props": { "es": "SEM5025 en la 604A; SLC1012C citado en la 604B", "en": "SEM5025 on the 604A; SLC1012C mentioned on the 604B" },
+      "x": 5.15,
+      "z": -2,
+      "h": 0.35,
+      "size": [0.8, 0.6],
+      "shape": [
+        { "type": "box", "args": [0.85, 0.05, 0.6], "mat": "metal", "at": [0, 0.04, 0] },
+        { "type": "box", "args": [0.7, 0.25, 0.48], "mat": "black", "at": [0, 0.17, 0] }
+      ]
+    },
+    {
+      "k": "vcc",
+      "ref": "Q9104",
+      "name": { "es": "Interruptor de VCC del control de LED", "en": "LED controller VCC switch" },
+      "info": { "es": "Transistor PNP que alimenta a IC9101 desde B13V cuando Q9701 recibe la orden BLU ON/OFF.", "en": "PNP transistor that powers IC9101 from B13V when Q9701 receives the BLU ON/OFF command." },
+      "bad": { "es": "Abierto, o Q9701 averiado: IC9101 no recibe VCC.", "en": "Open, or Q9701 faulty: IC9101 gets no VCC." },
+      "props": { "es": "PNP Q9104 con Q9701, R9134, R9703 y D9104", "en": "PNP Q9104 with Q9701, R9134, R9703 and D9104" },
+      "x": 5.199999999999999,
+      "z": -0.9,
+      "h": 0.3,
+      "size": [0.8, 0.45],
+      "shape": [
+        { "type": "box", "args": [0.62, 0.04, 0.5], "mat": "metal", "at": [0, 0.03, 0] },
+        { "type": "box", "args": [0.5, 0.28, 0.4], "mat": "black", "at": [0, 0.18, 0] }
+      ]
+    }
+  ],
+  "nets": [
+    {
+      "path": [[-7.699999999999999, 1.3], [-8.05, 0.9], [-8.05, -1.7]],
+      "width": 8,
+      "kind": "a",
+      "pads": "se",
+      "volt": "pl",
+      "flow": "a2",
+      "node": "ent"
+    },
+    {
+      "path": [[-6.550000000000001, -1.7], [-6.300000000000001, -2.2], [-6, -2.2]],
+      "width": 8,
+      "kind": "a",
+      "pads": "se",
+      "volt": "a1",
+      "flow": "a2",
+      "node": "fus"
+    },
+    {
+      "path": [[-5.199999999999999, -2.2], [-4.5, -2.2]],
+      "width": 8,
+      "kind": "a",
+      "pads": "se",
+      "volt": "a2",
+      "flow": "a2",
+      "node": "emi"
+    },
+    {
+      "path": [[-4.5, -1.5], [-4.800000000000001, -1.3], [-5.199999999999999, -1.3]],
+      "width": 8,
+      "kind": "r",
+      "pads": "se",
+      "volt": "no",
+      "flow": "a2",
+      "node": "g"
+    },
+    {
+      "path": [[-6, -1.3], [-6.4, -1.3], [-6.800000000000001, -0.9], [-6.800000000000001, 1.4], [-7.300000000000001, 1.9]],
+      "width": 8,
+      "kind": "r",
+      "pads": "se",
+      "volt": "no",
+      "flow": "a2",
+      "node": "g"
+    },
+    {
+      "path": [[-3.7, -2.2], [-3.1, -2.8], [-0.55, -2.8], [-0.55, -1.6]],
+      "width": 9,
+      "kind": "h",
+      "pads": "se",
+      "volt": "a2",
+      "flow": "sw",
+      "node": "cap"
+    },
+    { "path": [[-2.7, -2.8], [-2.7, 0.7]], "width": 9, "kind": "h", "pads": "e", "volt": "a2", "flow": "sw", "node": "cap" },
+    { "path": [[-0.55, -1], [-1.1, -1.3], [-1.1, -1.9]], "width": 9, "kind": "h", "pads": "se", "volt": "a2", "flow": "sw", "node": "mos" },
+    {
+      "path": [[-1.4000000000000001, -1.9], [-1.4000000000000001, 1.5], [-2.7, 1.5]],
+      "width": 9,
+      "kind": "r",
+      "pads": "se",
+      "volt": "no",
+      "flow": "sw",
+      "node": "g"
+    },
+    {
+      "path": [[-2.7, 1.5], [-3.4, 1.5], [-3.4, -1], [-3.7, -1.5]],
+      "width": 9,
+      "kind": "r",
+      "pads": "e",
+      "volt": "no",
+      "flow": "a2",
+      "node": "g"
+    },
+    { "path": [[-2.7, 0.4], [-3.1, 0.4]], "width": 4, "kind": "h", "pads": "e", "volt": "a2", "flow": "a2", "node": "cap" },
+    {
+      "path": [[-3.7, 0.4], [-4.65, 0.4], [-5.6, 1.3], [-5.6, 1.95]],
+      "width": 4,
+      "kind": "h",
+      "pads": "se",
+      "volt": "a2",
+      "flow": "a2",
+      "node": "cap"
+    },
+    { "path": [[-5, 1.95], [-4.6, 1.5], [-3.4, 1.5]], "width": 4, "kind": "r", "pads": "s", "volt": "no", "flow": "a2", "node": "g" },
+    {
+      "path": [[-5, 2.5], [-4.6, 2.8], [-1.85, 2.8], [-1.85, 1.85]],
+      "width": 4,
+      "kind": "g",
+      "pads": "se",
+      "volt": "sw",
+      "flow": "sw",
+      "node": "x"
+    },
+    {
+      "path": [[-1.85, 1.15], [-1.85, -1.6], [-1.7000000000000002, -1.9]],
+      "width": 4,
+      "kind": "g",
+      "pads": "se",
+      "volt": "sw",
+      "flow": "sw",
+      "node": "x"
+    },
+    {
+      "path": [[-0.30000000000000004, 2.3], [-0.7000000000000001, 3.2], [-6, 3.2], [-6, 2.75], [-5.6, 2.5]],
+      "width": 4,
+      "kind": "g",
+      "pads": "se",
+      "volt": "fb",
+      "flow": "fb",
+      "node": "x"
+    },
+    {
+      "path": [[8.35, -1.3], [1.1, -1.3], [0.6499999999999999, -1.2]],
+      "width": 8,
+      "kind": "r",
+      "pads": "e",
+      "volt": "no",
+      "flow": "sw",
+      "node": "g"
+    },
+    { "path": [[8.35, 1.9], [8.35, -1.3]], "width": 8, "kind": "r", "pads": "", "volt": "no", "flow": "sw", "node": "g" },
+    {
+      "path": [[7.9, 0.3], [1.1999999999999997, 0.3], [0.6499999999999999, -0.1]],
+      "width": 8,
+      "kind": "r",
+      "pads": "se",
+      "volt": "no",
+      "flow": "sw",
+      "node": "g"
+    },
+    { "path": [[8.35, 0.3], [7.9, 0.3]], "width": 8, "kind": "r", "pads": "", "volt": "no", "flow": "no", "node": "g" },
+    { "path": [[3.3000000000000003, 1.9], [8.35, 1.9]], "width": 6, "kind": "r", "pads": "", "volt": "no", "flow": "fb", "node": "g" },
+    {
+      "path": [[0.6499999999999999, -0.6], [1.1, -0.5], [1.4, -0.5]],
+      "width": 8,
+      "kind": "s",
+      "pads": "se",
+      "volt": "sw",
+      "flow": "sw",
+      "node": "x"
+    },
+    { "path": [[2, -0.5], [2.8, -0.5], [3.9, -0.5]], "width": 8, "kind": "s", "pads": "se", "volt": "sw", "flow": "b13", "node": "cm854" },
+    { "path": [[2.8, -1.3], [2.8, -1.3]], "width": 6, "kind": "r", "pads": "s", "volt": "no", "flow": "no", "node": "g" },
+    { "path": [[4.5, -0.5], [7.9, -0.5]], "width": 8, "kind": "s", "pads": "se", "volt": "b13", "flow": "b13", "node": "out" },
+    { "path": [[5.5, -0.5], [5.5, -0.8]], "width": 4, "kind": "s", "pads": "e", "volt": "b13", "flow": "vc", "node": "out" },
+    { "path": [[4.9, -1.6], [4.9, -1.75]], "width": 4, "kind": "s", "pads": "se", "volt": "vc", "flow": "vc", "node": "vcc" },
+    {
+      "path": [[0.6499999999999999, 0.3], [1, 0.7], [1.4, 1.1]],
+      "width": 8,
+      "kind": "s",
+      "pads": "se",
+      "volt": "sw",
+      "flow": "sw",
+      "node": "x"
+    },
+    { "path": [[2, 1.1], [2.8, 1.1], [4.5, 1.1]], "width": 8, "kind": "s", "pads": "se", "volt": "sw", "flow": "sw", "node": "cm855" },
+    { "path": [[2.8, 0.3], [2.8, 0.3]], "width": 6, "kind": "r", "pads": "s", "volt": "no", "flow": "no", "node": "g" },
+    { "path": [[5.1, 1.1], [7.9, 1.1]], "width": 8, "kind": "s", "pads": "se", "volt": "b5", "flow": "b5", "node": "qm854" },
+    {
+      "path": [[3.4999999999999996, 1.1], [3.4999999999999996, 1.5], [7.9, 1.5]],
+      "width": 5,
+      "kind": "s",
+      "pads": "e",
+      "volt": "sw",
+      "flow": "sw",
+      "node": "cm855"
+    },
+    { "path": [[2.4, 1.1], [2.4, 2.2]], "width": 4, "kind": "s", "pads": "e", "volt": "sw", "flow": "fb", "node": "cm855" },
+    {
+      "path": [[2.4, 2.8], [2.4, 3.4], [3.6, 3.4], [3.6, 2.9]],
+      "width": 4,
+      "kind": "s",
+      "pads": "se",
+      "volt": "sw",
+      "flow": "fb",
+      "node": "cm855"
+    },
+    {
+      "path": [[3.3000000000000003, 2.9], [3.3000000000000003, 1.9]],
+      "width": 4,
+      "kind": "r",
+      "pads": "s",
+      "volt": "no",
+      "flow": "fb",
+      "node": "g"
+    },
+    {
+      "path": [[2.9999999999999996, 2.9], [2.9999999999999996, 2.5], [0.7999999999999998, 2.5], [0.3999999999999999, 2.5]],
+      "width": 4,
+      "kind": "g",
+      "pads": "se",
+      "volt": "fb",
+      "flow": "fb",
+      "node": "opt"
+    },
+    {
+      "path": [[0.6499999999999999, -1.6], [1, -2.6], [1.4, -3]],
+      "width": 7,
+      "kind": "h",
+      "pads": "se",
+      "volt": "sw",
+      "flow": "h93",
+      "node": "x"
+    },
+    { "path": [[2, -3], [2.6, -3], [3.1, -3]], "width": 7, "kind": "h", "pads": "se", "volt": "h93", "flow": "bs", "node": "cm852" },
+    { "path": [[2.6, -1.8], [2.6, -1.3]], "width": 6, "kind": "r", "pads": "s", "volt": "no", "flow": "no", "node": "g" },
+    {
+      "path": [[3.9, -3], [4.35, -3], [4.800000000000001, -3]],
+      "width": 7,
+      "kind": "h",
+      "pads": "se",
+      "volt": "vl",
+      "flow": "bs",
+      "node": "q9101"
+    },
+    { "path": [[4.35, -2], [4.35, -1.3]], "width": 6, "kind": "r", "pads": "s", "volt": "no", "flow": "bs", "node": "g" },
+    {
+      "path": [[5.4, -3], [6, -3], [6.4, -3.4], [6.699999999999999, -3.4]],
+      "width": 7,
+      "kind": "h",
+      "pads": "se",
+      "volt": "vl",
+      "flow": "ld",
+      "node": "c9110"
+    },
+    { "path": [[6, -1.8], [6, -1.3]], "width": 6, "kind": "r", "pads": "s", "volt": "no", "flow": "no", "node": "g" },
+    {
+      "path": [[5.699999999999999, -3], [5.699999999999999, -3.75], [5.5, -3.75]],
+      "width": 4,
+      "kind": "h",
+      "pads": "e",
+      "volt": "vl",
+      "flow": "no",
+      "node": "c9110"
+    },
+    { "path": [[7.300000000000001, -3.4], [7.9, -3.4]], "width": 7, "kind": "h", "pads": "se", "volt": "vl", "flow": "ld", "node": "led" },
+    { "path": [[7.9, -2.6], [7.4, -2.6]], "width": 7, "kind": "h", "pads": "se", "volt": "ld", "flow": "ld", "node": "q9102" },
+    {
+      "path": [[6.800000000000001, -2.6], [6.800000000000001, -2.3]],
+      "width": 6,
+      "kind": "r",
+      "pads": "se",
+      "volt": "no",
+      "flow": "ld",
+      "node": "rs"
+    },
+    {
+      "path": [[6.800000000000001, -1.6], [6.800000000000001, -1.3]],
+      "width": 6,
+      "kind": "r",
+      "pads": "s",
+      "volt": "no",
+      "flow": "ld",
+      "node": "g"
+    },
+    { "path": [[4.800000000000001, -2.1], [4.65, -2.5]], "width": 4, "kind": "g", "pads": "se", "volt": "bs", "flow": "bs", "node": "x" },
+    {
+      "path": [[5.550000000000001, -2.1], [7.1, -2.1], [7.1, -2.25]],
+      "width": 4,
+      "kind": "g",
+      "pads": "se",
+      "volt": "ld",
+      "flow": "ld",
+      "node": "x"
+    },
+    { "path": [[5.4, -1.75], [5.4, -1.3]], "width": 4, "kind": "r", "pads": "s", "volt": "no", "flow": "no", "node": "g" },
+    { "path": [[2.8, -0.5], [2.8, -0.5]], "width": 6, "kind": "s", "pads": "s", "volt": "sw", "flow": "no", "node": "cm854" },
+    { "path": [[2.8, 1.1], [2.8, 1.1]], "width": 6, "kind": "s", "pads": "s", "volt": "sw", "flow": "no", "node": "cm855" }
+  ],
+  "jumpers": [
+    { "from": [-3.1, 0.4], "to": [-3.7, 0.4], "ref": "J1" },
+    { "from": [-1.85, 1.85], "to": [-1.85, 1.15], "ref": "J2" },
+    { "from": [4.9, -1], "to": [4.9, -1.6], "ref": "J3" },
+    { "from": [2.4, 2.2], "to": [2.4, 2.8], "ref": "J4" }
+  ],
+  "readings": {
+    "dc": [
+      {
+        "parts": ["ent", "fus", "emi"],
+        "when": "on",
+        "show": { "screen": "0.0 V", "text": { "es": "0 V en continua. Cuidado: aquí la tensión es alterna. Cambia a V alterna.", "en": "0 V DC. Careful: the voltage here is AC. Switch to V AC." } }
+      },
+      { "parts": ["ent", "fus", "emi"], "show": { "screen": "0.0 V", "text": { "es": "0 V en continua.", "en": "0 V DC." } } },
+      {
+        "parts": ["pte", "cap", "mos"],
+        "when": "!acFiltered && v > 5",
+        "show": {
+          "screen": "{V} V",
+          "text": {
+            "es": "{V} V: el condensador principal conserva la carga con la placa desenchufada.",
+            "en": "{V} V: the main capacitor keeps its charge with the board unplugged."
+          }
+        }
+      },
+      { "parts": ["pte", "cap", "mos"], "when": "!acFiltered", "show": "0.0 V" },
+      {
+        "parts": ["pte", "cap", "mos"],
+        "when": "f == 'b5'",
+        "show": { "screen": "280 V", "text": { "es": "280 V de media con 45 Vpp de rizado: el condensador ha perdido capacidad.", "en": "280 V average with 45 Vpp of ripple: the capacitor has lost capacitance." } }
+      },
+      { "parts": ["pte", "cap", "mos"], "show": "311 V" },
+      { "parts": ["pwm"], "when": "!acFiltered", "show": "0.0 V" },
+      {
+        "parts": ["pwm"],
+        "when": "mode == 'hic'",
+        "show": { "screen": "9-17 V", "text": { "es": "Oscila entre 9 y 17 V: el control arranca y se protege.", "en": "Swings between 9 and 17 V: the controller starts and protects itself." } }
+      },
+      {
+        "parts": ["pwm"],
+        "when": "mode == 'no'",
+        "show": { "screen": "17 V", "text": { "es": "Alimentación presente, pero sin impulsos de puerta.", "en": "Supply present, but no gate pulses." } }
+      },
+      { "parts": ["pwm"], "show": { "screen": "17 V", "text": { "es": "17 V de alimentación (valor estimado).", "en": "17 V supply (estimated value)." } } },
+      {
+        "parts": ["tra"],
+        "show": { "screen": "----", "text": { "es": "El transformador se comprueba sin tensión, en modo de continuidad.", "en": "The transformer is checked unpowered, in continuity mode." } }
+      },
+      { "parts": ["dm854", "cm854"], "when": "!runs", "show": "0.0 V" },
+      {
+        "parts": ["dm854", "cm854"],
+        "when": "mode == 'hic'",
+        "show": { "screen": "0.4 V", "text": { "es": "Sube a unas décimas de voltio y cae: la fuente intenta arrancar y se protege.", "en": "Rises to a few tenths of a volt and drops: the power supply tries to start and protects itself." } }
+      },
+      {
+        "parts": ["dm854", "cm854"],
+        "when": "mode == 'ovp'",
+        "show": { "screen": "17 V", "text": { "es": "Sube a 17 V y la protección corta: no hay regulación.", "en": "Rises to 17 V and the protection cuts in: there is no regulation." } }
+      },
+      {
+        "parts": ["dm854", "cm854"],
+        "when": "f == 'b10'",
+        "show": { "screen": "6.4 V", "text": { "es": "6,4 V: la fuente regula muy por debajo de su tensión.", "en": "6.4 V: the power supply regulates far below its voltage." } }
+      },
+      {
+        "parts": ["dm854", "cm854"],
+        "when": "f == 'c2'",
+        "show": { "screen": "12.3 V", "text": { "es": "12,3 V con 1,5 Vpp de rizado: filtrado deficiente.", "en": "12.3 V with 1.5 Vpp of ripple: poor filtering." } }
+      },
+      {
+        "parts": ["dm854", "cm854"],
+        "when": "f == 'b5'",
+        "show": { "screen": "12.7 V", "text": { "es": "12,7 V con rizado de 100 Hz y caídas al subir el consumo.", "en": "12.7 V with 100 Hz ripple and dips as the load rises." } }
+      },
+      { "parts": ["dm854", "cm854"], "show": "13.1 V" },
+      { "parts": ["qm855", "out"], "when": "!runs", "show": "0.0 V" },
+      {
+        "parts": ["qm855", "out"],
+        "when": "mode == 'hic'",
+        "show": { "screen": "0.4 V", "text": { "es": "Sube a unas décimas de voltio y cae: la fuente intenta arrancar y se protege.", "en": "Rises to a few tenths of a volt and drops: the power supply tries to start and protects itself." } }
+      },
+      {
+        "parts": ["qm855", "out"],
+        "when": "mode == 'ovp'",
+        "show": { "screen": "17 V", "text": { "es": "Sube a 17 V y la protección corta: no hay regulación.", "en": "Rises to 17 V and the protection cuts in: there is no regulation." } }
+      },
+      {
+        "parts": ["qm855", "out"],
+        "when": "!pwr",
+        "show": { "screen": "0.0 V", "text": { "es": "0 V: la placa principal no ha dado la orden POWER ON.", "en": "0 V: the main board has not given the POWER ON command." } }
+      },
+      {
+        "parts": ["qm855", "out"],
+        "when": "f == 'c3'",
+        "show": { "screen": "0.0 V", "text": { "es": "0 V después de QM855 con 13 V antes: el interruptor no conduce.", "en": "0 V after QM855 with 13 V before it: the switch does not conduct." } }
+      },
+      {
+        "parts": ["qm855", "out"],
+        "when": "f == 'b10'",
+        "show": { "screen": "6.4 V", "text": { "es": "6,4 V: la fuente regula muy por debajo de su tensión.", "en": "6.4 V: the power supply regulates far below its voltage." } }
+      },
+      {
+        "parts": ["qm855", "out"],
+        "when": "f == 'c2'",
+        "show": { "screen": "12.3 V", "text": { "es": "12,3 V con 1,5 Vpp de rizado: filtrado deficiente.", "en": "12.3 V with 1.5 Vpp of ripple: poor filtering." } }
+      },
+      {
+        "parts": ["qm855", "out"],
+        "when": "f == 'b5'",
+        "show": { "screen": "12.7 V", "text": { "es": "12,7 V con rizado de 100 Hz y caídas al subir el consumo.", "en": "12.7 V with 100 Hz ripple and dips as the load rises." } }
+      },
+      { "parts": ["qm855", "out"], "show": "13.1 V" },
+      { "parts": ["dm853", "cm855"], "when": "!runs", "show": "0.0 V" },
+      {
+        "parts": ["dm853", "cm855"],
+        "when": "mode == 'hic'",
+        "show": { "screen": "0.4 V", "text": { "es": "Sube a unas décimas de voltio y cae: la fuente intenta arrancar y se protege.", "en": "Rises to a few tenths of a volt and drops: the power supply tries to start and protects itself." } }
+      },
+      {
+        "parts": ["dm853", "cm855"],
+        "when": "mode == 'ovp'",
+        "show": { "screen": "6.6 V", "text": { "es": "Sube a 6,6 V y la protección corta.", "en": "Rises to 6.6 V and the protection cuts in." } }
+      },
+      {
+        "parts": ["dm853", "cm855"],
+        "when": "f == 'b10'",
+        "show": { "screen": "2.6 V", "text": { "es": "2,6 V: todas las salidas están bajas.", "en": "2.6 V: all the outputs are low." } }
+      },
+      {
+        "parts": ["dm853", "cm855"],
+        "when": "f == 'c5'",
+        "show": { "screen": "5.0 V", "text": { "es": "5,0 V con 0,8 Vpp de rizado: filtrado deficiente.", "en": "5.0 V with 0.8 Vpp of ripple: poor filtering." } }
+      },
+      { "parts": ["dm853", "cm855"], "show": "5.3 V" },
+      { "parts": ["qm854"], "when": "!runs", "show": "0.0 V" },
+      {
+        "parts": ["qm854"],
+        "when": "mode == 'hic'",
+        "show": { "screen": "0.4 V", "text": { "es": "Sube a unas décimas de voltio y cae: la fuente intenta arrancar y se protege.", "en": "Rises to a few tenths of a volt and drops: the power supply tries to start and protects itself." } }
+      },
+      {
+        "parts": ["qm854"],
+        "when": "mode == 'ovp'",
+        "show": { "screen": "6.6 V", "text": { "es": "Sube a 6,6 V y la protección corta.", "en": "Rises to 6.6 V and the protection cuts in." } }
+      },
+      {
+        "parts": ["qm854"],
+        "when": "!pwr",
+        "show": { "screen": "0.0 V", "text": { "es": "0 V: la placa principal no ha dado la orden POWER ON.", "en": "0 V: the main board has not given the POWER ON command." } }
+      },
+      {
+        "parts": ["qm854"],
+        "when": "f == 'c6'",
+        "show": { "screen": "0.0 V", "text": { "es": "0 V después de QM854 con 5 V antes: el interruptor no conduce.", "en": "0 V after QM854 with 5 V before it: the switch does not conduct." } }
+      },
+      {
+        "parts": ["qm854"],
+        "when": "f == 'b10'",
+        "show": { "screen": "2.6 V", "text": { "es": "2,6 V: todas las salidas están bajas.", "en": "2.6 V: all the outputs are low." } }
+      },
+      {
+        "parts": ["qm854"],
+        "when": "f == 'c5'",
+        "show": { "screen": "5.0 V", "text": { "es": "5,0 V con 0,8 Vpp de rizado: filtrado deficiente.", "en": "5.0 V with 0.8 Vpp of ripple: poor filtering." } }
+      },
+      { "parts": ["qm854"], "show": "5.3 V" },
+      { "parts": ["tl"], "when": "!runs || mode == 'hic'", "show": "0.0 V" },
+      {
+        "parts": ["tl"],
+        "when": "mode == 'ovp'",
+        "show": { "screen": "3.3 V", "text": { "es": "3,3 V: por encima de la referencia de 2,50 V.", "en": "3.3 V: above the 2.50 V reference." } }
+      },
+      {
+        "parts": ["tl"],
+        "when": "f == 'b10'",
+        "show": { "screen": "0.9 V", "text": { "es": "0,9 V en lugar de 2,50 V: conduce siempre.", "en": "0.9 V instead of 2.50 V: it always conducts." } }
+      },
+      { "parts": ["tl"], "show": "2.50 V" },
+      { "parts": ["opt"], "when": "!regulates", "show": "0.0 V" },
+      {
+        "parts": ["opt"],
+        "when": "f == 'b10'",
+        "show": { "screen": "1.2 V", "text": { "es": "1,2 V: el LED del optoacoplador está siempre encendido.", "en": "1.2 V: the optocoupler LED is always on." } }
+      },
+      { "parts": ["opt"], "show": "1.1 V" },
+      {
+        "parts": ["vcc", "drv"],
+        "when": "hasVcc",
+        "show": { "screen": "12.4 V", "text": { "es": "12,4 V de VCC a través de Q9104 (valor estimado).", "en": "12.4 V of VCC through Q9104 (estimated value)." } }
+      },
+      {
+        "parts": ["vcc", "drv"],
+        "show": { "screen": "0.0 V", "text": { "es": "0 V: IC9101 solo se alimenta con B13V presente y la orden BLU ON.", "en": "0 V: IC9101 is only powered with B13V present and the BLU ON command." } }
+      },
+      { "parts": ["dm851", "cm852"], "when": "v93 == 0", "show": "0.0 V" },
+      {
+        "parts": ["dm851", "cm852"],
+        "when": "v93 == 85",
+        "show": { "screen": "85 V", "text": { "es": "85 V de media con un rizado muy alto.", "en": "85 V average with very high ripple." } }
+      },
+      { "parts": ["dm851", "cm852"], "show": "{v93} V" },
+      { "parts": ["l9101"], "when": "v93 == 0", "show": "0.0 V" },
+      {
+        "parts": ["l9101"],
+        "when": "f == 'c10'",
+        "show": { "screen": "0.0 V", "text": { "es": "0 V a la salida de la bobina con tensión a la entrada: está abierta.", "en": "0 V at the inductor output with voltage at the input: it is open." } }
+      },
+      { "parts": ["l9101"], "show": { "screen": "{v93} V", "text": { "es": "{v93} V de media en el nudo de conmutación.", "en": "{v93} V average at the switching node." } } },
+      { "parts": ["q9101"], "when": "v93 == 0 || f == 'c10'", "show": "0.0 V" },
+      {
+        "parts": ["q9101"],
+        "when": "boosts",
+        "show": { "screen": "{v93} V", "text": { "es": "{v93} V de media en el drenador: conmuta entre 0 y 195 V.", "en": "{v93} V average at the drain: it switches between 0 and 195 V." } }
+      },
+      { "parts": ["q9101"], "show": { "screen": "{v93} V", "text": { "es": "{v93} V de media en el drenador: sin conmutación.", "en": "{v93} V average at the drain: no switching." } } },
+      { "parts": ["d9102", "c9110", "ovp"], "when": "v93 == 0", "show": "0.0 V" },
+      {
+        "parts": ["d9102", "c9110", "ovp"],
+        "when": "f == 'c10'",
+        "show": { "screen": "0.0 V", "text": { "es": "0 V a la salida de la bobina con tensión a la entrada: L9101 está abierta.", "en": "0 V at the inductor output with voltage at the input: L9101 is open." } }
+      },
+      {
+        "parts": ["d9102", "c9110", "ovp"],
+        "when": "f == 'c12'",
+        "show": { "screen": "0.0 V", "text": { "es": "0 V después de D9102 con tensión antes: el diodo está abierto.", "en": "0 V after D9102 with voltage before it: the diode is open." } }
+      },
+      {
+        "parts": ["d9102", "c9110", "ovp"],
+        "when": "!boosts",
+        "show": {
+          "screen": "{v93 - 1} V",
+          "text": { "es": "{v93 - 1} V: llega la tensión del devanado a través de la bobina y el diodo, pero el elevador no trabaja.", "en": "{v93 - 1} V: the winding voltage arrives through the inductor and the diode, but the boost converter does not work." }
+        }
+      },
+      {
+        "parts": ["d9102", "c9110", "ovp"],
+        "when": "f in ['c17', 'c20']",
+        "show": { "screen": "225 V", "text": { "es": "Sube por encima de 195 V hasta que actúa la protección: no hay carga.", "en": "Rises above 195 V until the protection trips: there is no load." } }
+      },
+      {
+        "parts": ["d9102", "c9110", "ovp"],
+        "when": "f == 'c19'",
+        "show": { "screen": "195 V", "text": { "es": "Alcanza 195 V y la protección corta a los dos segundos sin motivo real.", "en": "Reaches 195 V and the protection cuts in after two seconds for no real reason." } }
+      },
+      {
+        "parts": ["d9102", "c9110", "ovp"],
+        "when": "f in ['c13', 'c9']",
+        "show": { "screen": "180 V", "text": { "es": "180 V de media con un rizado muy alto.", "en": "180 V average with very high ripple." } }
+      },
+      { "parts": ["d9102", "c9110", "ovp"], "show": "195 V" },
+      {
+        "parts": ["ds", "led"],
+        "when": "f == 'c20' && v93 > 0",
+        "show": { "screen": "0.0 V", "text": { "es": "0 V después de los diodos con tensión antes: uno está abierto.", "en": "0 V after the diodes with voltage before them: one is open." } }
+      },
+      { "parts": ["ds", "led"], "when": "v93 == 0", "show": "0.0 V" },
+      {
+        "parts": ["ds", "led"],
+        "when": "f == 'c10'",
+        "show": { "screen": "0.0 V", "text": { "es": "0 V a la salida de la bobina con tensión a la entrada: L9101 está abierta.", "en": "0 V at the inductor output with voltage at the input: L9101 is open." } }
+      },
+      {
+        "parts": ["ds", "led"],
+        "when": "f == 'c12'",
+        "show": { "screen": "0.0 V", "text": { "es": "0 V después de D9102 con tensión antes: el diodo está abierto.", "en": "0 V after D9102 with voltage before it: the diode is open." } }
+      },
+      {
+        "parts": ["ds", "led"],
+        "when": "!boosts",
+        "show": {
+          "screen": "{v93 - 1} V",
+          "text": { "es": "{v93 - 1} V: llega la tensión del devanado a través de la bobina y el diodo, pero el elevador no trabaja.", "en": "{v93 - 1} V: the winding voltage arrives through the inductor and the diode, but the boost converter does not work." }
+        }
+      },
+      {
+        "parts": ["ds", "led"],
+        "when": "f in ['c17', 'c20']",
+        "show": { "screen": "225 V", "text": { "es": "Sube por encima de 195 V hasta que actúa la protección: no hay carga.", "en": "Rises above 195 V until the protection trips: there is no load." } }
+      },
+      {
+        "parts": ["ds", "led"],
+        "when": "f == 'c19'",
+        "show": { "screen": "195 V", "text": { "es": "Alcanza 195 V y la protección corta a los dos segundos sin motivo real.", "en": "Reaches 195 V and the protection cuts in after two seconds for no real reason." } }
+      },
+      {
+        "parts": ["ds", "led"],
+        "when": "f in ['c13', 'c9']",
+        "show": { "screen": "180 V", "text": { "es": "180 V de media con un rizado muy alto.", "en": "180 V average with very high ripple." } }
+      },
+      { "parts": ["ds", "led"], "show": "195 V" },
+      {
+        "parts": ["q9102"],
+        "when": "ledsOn",
+        "show": { "screen": "1.2 V", "text": { "es": "1,2 V en el drenador con las tiras encendidas (valor estimado).", "en": "1.2 V at the drain with the strips on (estimated value)." } }
+      },
+      {
+        "parts": ["q9102"],
+        "when": "f == 'c15' && v93 > 0",
+        "show": { "screen": "0.0 V", "text": { "es": "0 V: el MOSFET conduce siempre.", "en": "0 V: the MOSFET always conducts." } }
+      },
+      {
+        "parts": ["rs"],
+        "when": "ledsOn",
+        "show": { "screen": "0.3 V", "text": { "es": "Unas décimas de voltio con las tiras encendidas (valor estimado).", "en": "A few tenths of a volt with the strips on (estimated value)." } }
+      },
+      { "show": "0.0 V" }
+    ],
+    "ac": [
+      { "parts": ["ent"], "when": "on", "show": "230 V~" },
+      { "parts": ["fus"], "when": "acFused", "show": "230 V~" },
+      { "parts": ["emi"], "when": "acFiltered", "show": "230 V~" },
+      {
+        "parts": ["pte", "cap", "pwm", "mos"],
+        "when": "acFiltered",
+        "show": { "screen": "0.0 V~", "text": { "es": "0 V en alterna. Cuidado: en este punto la tensión es continua. Cambia a V continua.", "en": "0 V AC. Careful: the voltage at this point is DC. Switch to V DC." } }
+      },
+      { "show": { "screen": "0.0 V~", "text": { "es": "0 V en alterna.", "en": "0 V AC." } } }
+    ]
+  },
+  "in": {
+    "": {
+      "fus": { "screen": "0.1 Ω", "text": { "es": "0,1 Ω y pitido: fusible correcto.", "en": "0.1 Ω and beep: fuse OK." } },
+      "emi": { "screen": "0.3 Ω", "text": { "es": "0,3 Ω: devanados con continuidad.", "en": "0.3 Ω: windings have continuity." } },
+      "pte": { "screen": "0.55 V", "text": { "es": "0,55 V en cada diodo: correcto.", "en": "0.55 V on each diode: OK." } },
+      "cap": { "screen": "OL", "text": { "es": "La lectura sube hasta circuito abierto: correcto.", "en": "The reading rises to open circuit: OK." } },
+      "pwm": { "screen": "----", "text": { "es": "Se diagnostica por sus tensiones.", "en": "It is diagnosed by its voltages." } },
+      "mos": { "screen": "0.52 V", "text": { "es": "0,52 V en un sentido y abierto en el otro: correcto.", "en": "0.52 V in one direction and open in the other: OK." } },
+      "tra": { "screen": "0.4 Ω", "text": { "es": "Continuidad correcta en los devanados.", "en": "Windings have correct continuity." } },
+      "opt": { "screen": "1.1 V", "text": { "es": "1,1 V en el LED interno: correcto.", "en": "1.1 V on the internal LED: OK." } },
+      "tl": { "screen": "----", "text": { "es": "Sin lectura útil en placa.", "en": "No useful reading on the board." } },
+      "dm854": { "screen": "0.10 V", "text": { "es": "En placa marca 0,10 V: el devanado queda en paralelo. Extráelo para una medida fiable.", "en": "On the board it reads 0.10 V: the winding is in parallel. Extract it for a reliable measurement." } },
+      "cm854": { "screen": "OL", "text": { "es": "Sube hasta circuito abierto: correcto.", "en": "Rises to open circuit: OK." } },
+      "qm855": { "screen": "0.50 V", "text": { "es": "Diodo interno a 0,50 V y abierto en el otro sentido: correcto.", "en": "Internal diode at 0.50 V and open in the other direction: OK." } },
+      "dm853": { "screen": "0.10 V", "text": { "es": "En placa marca 0,10 V: el devanado queda en paralelo. Extráelo para una medida fiable.", "en": "On the board it reads 0.10 V: the winding is in parallel. Extract it for a reliable measurement." } },
+      "cm855": { "screen": "OL", "text": { "es": "Sube hasta circuito abierto: correcto.", "en": "Rises to open circuit: OK." } },
+      "qm854": { "screen": "0.50 V", "text": { "es": "Diodo interno a 0,50 V y abierto en el otro sentido: correcto.", "en": "Internal diode at 0.50 V and open in the other direction: OK." } },
+      "out": { "screen": "1.5 kΩ", "text": { "es": "Más de 1 kΩ entre B13V y masa: sin cortocircuito.", "en": "More than 1 kΩ between B13V and ground: no short circuit." } },
+      "dm851": { "screen": "0.45 V", "text": { "es": "0,45 V en directa y abierto en inversa: correcto.", "en": "0.45 V forward and open in reverse: OK." } },
+      "cm852": { "screen": "OL", "text": { "es": "Sube hasta circuito abierto: correcto.", "en": "Rises to open circuit: OK." } },
+      "l9101": { "screen": "0.3 Ω", "text": { "es": "0,3 Ω: continuidad correcta.", "en": "0.3 Ω: continuity OK." } },
+      "q9101": { "screen": "0.50 V", "text": { "es": "Diodo interno a 0,50 V y abierto en el otro sentido: correcto.", "en": "Internal diode at 0.50 V and open in the other direction: OK." } },
+      "d9102": { "screen": "0.45 V", "text": { "es": "0,45 V en directa y abierto en inversa: correcto.", "en": "0.45 V forward and open in reverse: OK." } },
+      "c9110": { "screen": "OL", "text": { "es": "Sube hasta circuito abierto: correcto.", "en": "Rises to open circuit: OK." } },
+      "ovp": { "screen": "0.65 V", "text": { "es": "Uniones de QQ9101 a 0,65 V: correcto.", "en": "QQ9101 junctions at 0.65 V: OK." } },
+      "ds": { "screen": "0.9 V", "text": { "es": "0,9 V para los dos diodos en serie: correcto.", "en": "0.9 V for the two diodes in series: OK." } },
+      "led": { "screen": "OL", "text": { "es": "Las tiras necesitan más tensión de la que da el multímetro: usa un comprobador de LED.", "en": "The strips need more voltage than the multimeter gives: use an LED tester." } },
+      "q9102": { "screen": "0.50 V", "text": { "es": "Diodo interno a 0,50 V y abierto en el otro sentido: correcto.", "en": "Internal diode at 0.50 V and open in the other direction: OK." } },
+      "rs": { "screen": "0.2 Ω", "text": { "es": "Valor muy bajo: correcta. Resta la resistencia de las puntas.", "en": "Very low value: OK. Subtract the probe resistance." } },
+      "drv": { "screen": "----", "text": { "es": "Se diagnostica por sus tensiones.", "en": "It is diagnosed by its voltages." } },
+      "vcc": { "screen": "0.65 V", "text": { "es": "Uniones de Q9104 a 0,65 V: correcto.", "en": "Q9104 junctions at 0.65 V: OK." } }
+    },
+    "b2": { "fus": { "screen": "OL", "text": { "es": "Circuito abierto: fusible fundido.", "en": "Open circuit: fuse blown." } } },
+    "b3": { "emi": { "screen": "OL", "text": { "es": "Devanado abierto.", "en": "Open winding." } } },
+    "b4": {
+      "fus": { "screen": "OL", "text": { "es": "Circuito abierto: fusible fundido.", "en": "Open circuit: fuse blown." } },
+      "pte": { "screen": "0.00 V", "text": { "es": "0,00 V en dos diodos: puente en cortocircuito.", "en": "0.00 V on two diodes: bridge short-circuited." } }
+    },
+    "b5": { "cap": { "screen": "OL", "text": { "es": "En modo óhmico parece correcto. Extráelo para medir su capacidad.", "en": "In resistance mode it looks OK. Extract it to measure its capacitance." } } },
+    "b7": {
+      "fus": { "screen": "OL", "text": { "es": "Circuito abierto: fusible fundido.", "en": "Open circuit: fuse blown." } },
+      "mos": { "screen": "0.00 V", "text": { "es": "0,00 V en ambos sentidos: MOSFET en cortocircuito.", "en": "0.00 V in both directions: MOSFET short-circuited." } }
+    },
+    "b8": { "tra": { "screen": "0.4 Ω", "text": { "es": "La continuidad no revela espiras en corto. Extráelo para medir su inductancia.", "en": "Continuity does not reveal shorted turns. Extract it to measure its inductance." } } },
+    "b9": { "opt": { "screen": "OL", "text": { "es": "Abierto en el LED interno.", "en": "Open at the internal LED." } } },
+    "b10": { "tl": { "screen": "0.02 V", "text": { "es": "0,02 V entre cátodo y ánodo: en cortocircuito.", "en": "0.02 V between cathode and anode: short-circuited." } } },
+    "c1": { "dm854": { "screen": "0.00 V", "text": { "es": "0,00 V en placa. Extráelo para confirmar que el corto es del diodo.", "en": "0.00 V on the board. Extract it to confirm that the short is in the diode." } } },
+    "c2": { "cm854": { "screen": "OL", "text": { "es": "En modo óhmico parece correcto. Extráelo para medir capacidad y ESR.", "en": "In resistance mode it looks OK. Extract it to measure capacitance and ESR." } } },
+    "c3": { "qm855": { "screen": "OL", "text": { "es": "Abierto en ambos sentidos: MOSFET averiado.", "en": "Open in both directions: MOSFET faulty." } } },
+    "c4": { "dm853": { "screen": "0.00 V", "text": { "es": "0,00 V en placa. Extráelo para confirmar.", "en": "0.00 V on the board. Extract it to confirm." } } },
+    "c5": { "cm855": { "screen": "OL", "text": { "es": "En modo óhmico parece correcto. Extráelo para medir capacidad y ESR.", "en": "In resistance mode it looks OK. Extract it to measure capacitance and ESR." } } },
+    "c6": { "qm854": { "screen": "OL", "text": { "es": "Abierto en ambos sentidos: MOSFET averiado.", "en": "Open in both directions: MOSFET faulty." } } },
+    "c7": { "out": { "screen": "0.4 Ω", "text": { "es": "0,4 Ω entre B13V y masa con la placa principal conectada.", "en": "0.4 Ω between B13V and ground with the main board connected." } } },
+    "c8": { "dm851": { "screen": "OL", "text": { "es": "Abierto en ambos sentidos.", "en": "Open in both directions." } } },
+    "c9": { "cm852": { "screen": "OL", "text": { "es": "En modo óhmico parece correcto. Extráelo para medirlo.", "en": "In resistance mode it looks OK. Extract it to measure it." } } },
+    "c10": { "l9101": { "screen": "OL", "text": { "es": "Circuito abierto.", "en": "Open circuit." } } },
+    "c11": { "q9101": { "screen": "0.00 V", "text": { "es": "0,00 V en ambos sentidos: MOSFET en cortocircuito.", "en": "0.00 V in both directions: MOSFET short-circuited." } } },
+    "c12": { "d9102": { "screen": "OL", "text": { "es": "Abierto en ambos sentidos.", "en": "Open in both directions." } } },
+    "c13": { "c9110": { "screen": "OL", "text": { "es": "En modo óhmico parece correcto. Extráelo para medirlo.", "en": "In resistance mode it looks OK. Extract it to measure it." } } },
+    "c15": {
+      "q9102": { "screen": "0.00 V", "text": { "es": "0,00 V en ambos sentidos: MOSFET en cortocircuito.", "en": "0.00 V in both directions: MOSFET short-circuited." } },
+      "rs": { "screen": "OL", "text": { "es": "Abierta: se ha quemado por la sobrecorriente.", "en": "Open: it has burnt out from the overcurrent." } }
+    },
+    "c16": { "rs": { "screen": "OL", "text": { "es": "Circuito abierto.", "en": "Open circuit." } } },
+    "c18": { "vcc": { "screen": "OL", "text": { "es": "Unión abierta: transistor averiado.", "en": "Open junction: transistor faulty." } } },
+    "c19": { "ovp": { "screen": "0.00 V", "text": { "es": "0,00 V entre colector y emisor: QQ9101 en corto.", "en": "0.00 V between collector and emitter: QQ9101 shorted." } } },
+    "c20": { "ds": { "screen": "OL", "text": { "es": "Abierto: uno de los dos diodos no conduce.", "en": "Open: one of the two diodes does not conduct." } } }
+  },
+  "out": {
+    "": {
+      "fus": { "screen": "0.1 Ω", "text": { "es": "0,1 Ω: fusible correcto.", "en": "0.1 Ω: fuse OK." } },
+      "emi": { "screen": "0.3 Ω", "text": { "es": "0,3 Ω por devanado: correcto.", "en": "0.3 Ω per winding: OK." } },
+      "pte": { "screen": "0.55 V", "text": { "es": "0,55 V en los cuatro diodos: correcto.", "en": "0.55 V on all four diodes: OK." } },
+      "cap": { "screen": "66 µF", "text": { "es": "66 µF de 68 µF nominales y ESR de 0,3 Ω: correcto.", "en": "66 µF out of 68 µF rated and ESR of 0.3 Ω: OK." } },
+      "mos": { "screen": "0.52 V", "text": { "es": "Diodo interno a 0,52 V y puerta aislada: correcto.", "en": "Internal diode at 0.52 V and gate isolated: OK." } },
+      "tra": { "screen": "0.4 Ω", "text": { "es": "Devanados con continuidad y aislamiento abierto entre primario y secundario: correcto.", "en": "Windings have continuity and the insulation between primary and secondary is open: OK." } },
+      "opt": { "screen": "1.1 V", "text": { "es": "LED interno a 1,1 V: correcto.", "en": "Internal LED at 1.1 V: OK." } },
+      "dm854": { "screen": "0.25 V", "text": { "es": "0,25 V en cada diodo y abierto en inversa: correcto.", "en": "0.25 V on each diode and open in reverse: OK." } },
+      "cm854": { "screen": "OK", "text": { "es": "Capacidad dentro de tolerancia y ESR baja: correcto.", "en": "Capacitance within tolerance and low ESR: OK." } },
+      "qm855": { "screen": "0.50 V", "text": { "es": "Diodo interno a 0,50 V y puerta aislada: correcto.", "en": "Internal diode at 0.50 V and gate isolated: OK." } },
+      "dm853": { "screen": "0.25 V", "text": { "es": "0,25 V en cada diodo y abierto en inversa: correcto.", "en": "0.25 V on each diode and open in reverse: OK." } },
+      "cm855": { "screen": "OK", "text": { "es": "Capacidad dentro de tolerancia y ESR baja: correcto.", "en": "Capacitance within tolerance and low ESR: OK." } },
+      "qm854": { "screen": "0.50 V", "text": { "es": "Diodo interno a 0,50 V y puerta aislada: correcto.", "en": "Internal diode at 0.50 V and gate isolated: OK." } },
+      "dm851": { "screen": "0.45 V", "text": { "es": "0,45 V en directa y abierto en inversa: correcto.", "en": "0.45 V forward and open in reverse: OK." } },
+      "cm852": { "screen": "OK", "text": { "es": "Capacidad dentro de tolerancia y ESR baja: correcto.", "en": "Capacitance within tolerance and low ESR: OK." } },
+      "l9101": { "screen": "0.3 Ω", "text": { "es": "0,3 Ω: correcta.", "en": "0.3 Ω: OK." } },
+      "q9101": { "screen": "0.50 V", "text": { "es": "Diodo interno a 0,50 V y puerta aislada: correcto.", "en": "Internal diode at 0.50 V and gate isolated: OK." } },
+      "d9102": { "screen": "0.45 V", "text": { "es": "0,45 V en directa y abierto en inversa: correcto.", "en": "0.45 V forward and open in reverse: OK." } },
+      "c9110": { "screen": "OK", "text": { "es": "Capacidad dentro de tolerancia y ESR baja: correcto.", "en": "Capacitance within tolerance and low ESR: OK." } },
+      "ovp": { "screen": "0.65 V", "text": { "es": "Uniones a 0,65 V y colector a emisor abierto: correcto.", "en": "Junctions at 0.65 V and collector to emitter open: OK." } },
+      "ds": { "screen": "0.45 V", "text": { "es": "0,45 V cada diodo: correctos.", "en": "0.45 V each diode: OK." } },
+      "q9102": { "screen": "0.50 V", "text": { "es": "Diodo interno a 0,50 V y puerta aislada: correcto.", "en": "Internal diode at 0.50 V and gate isolated: OK." } },
+      "rs": { "screen": "0.2 Ω", "text": { "es": "Dentro de su valor: correcta.", "en": "Within its value: OK." } },
+      "vcc": { "screen": "0.65 V", "text": { "es": "Uniones a 0,65 V: correcto.", "en": "Junctions at 0.65 V: OK." } }
+    },
+    "b2": { "fus": { "screen": "OL", "text": { "es": "Circuito abierto: fusible fundido.", "en": "Open circuit: fuse blown." } } },
+    "b3": { "emi": { "screen": "OL", "text": { "es": "Devanado abierto: confirmado.", "en": "Open winding: confirmed." } } },
+    "b4": {
+      "fus": { "screen": "OL", "text": { "es": "Circuito abierto: fusible fundido.", "en": "Open circuit: fuse blown." } },
+      "pte": { "screen": "0.00 V", "text": { "es": "Puente en corto: confirmado.", "en": "Bridge shorted: confirmed." } }
+    },
+    "b5": { "cap": { "screen": "21 µF", "text": { "es": "21 µF de 68 µF y ESR de 5 Ω: agotado, confirmado.", "en": "21 µF out of 68 µF and ESR of 5 Ω: worn out, confirmed." } } },
+    "b7": {
+      "fus": { "screen": "OL", "text": { "es": "Circuito abierto: fusible fundido.", "en": "Open circuit: fuse blown." } },
+      "mos": { "screen": "0.00 V", "text": { "es": "0,00 V entre los tres terminales: MOSFET destruido.", "en": "0.00 V between all three terminals: MOSFET destroyed." } }
+    },
+    "b8": {
+      "tra": { "screen": "0.1 Ω", "text": { "es": "Inductancia del primario muy por debajo de la nominal: espiras en corto, confirmado.", "en": "Primary inductance far below the rated value: shorted turns, confirmed." } }
+    },
+    "b9": { "opt": { "screen": "OL", "text": { "es": "LED interno abierto: confirmado.", "en": "Internal LED open: confirmed." } } },
+    "b10": { "tl": { "screen": "0.02 V", "text": { "es": "En corto fuera de placa: confirmado.", "en": "Shorted off the board: confirmed." } } },
+    "c1": { "dm854": { "screen": "0.00 V", "text": { "es": "0,00 V en ambos sentidos: diodo en corto, confirmado.", "en": "0.00 V in both directions: diode shorted, confirmed." } } },
+    "c2": { "cm854": { "screen": "ESR 3 Ω", "text": { "es": "Capacidad baja y ESR de 3 Ω: agotado, confirmado.", "en": "Low capacitance and ESR of 3 Ω: worn out, confirmed." } } },
+    "c3": { "qm855": { "screen": "OL", "text": { "es": "Abierto: confirmado.", "en": "Open: confirmed." } } },
+    "c4": { "dm853": { "screen": "0.00 V", "text": { "es": "0,00 V en ambos sentidos: diodo en corto, confirmado.", "en": "0.00 V in both directions: diode shorted, confirmed." } } },
+    "c5": { "cm855": { "screen": "ESR 3 Ω", "text": { "es": "Capacidad baja y ESR de 3 Ω: agotado, confirmado.", "en": "Low capacitance and ESR of 3 Ω: worn out, confirmed." } } },
+    "c6": { "qm854": { "screen": "OL", "text": { "es": "Abierto: confirmado.", "en": "Open: confirmed." } } },
+    "c8": { "dm851": { "screen": "OL", "text": { "es": "Abierto: confirmado.", "en": "Open: confirmed." } } },
+    "c9": { "cm852": { "screen": "ESR 9 Ω", "text": { "es": "Capacidad muy baja y ESR de 9 Ω: seco, confirmado.", "en": "Very low capacitance and ESR of 9 Ω: dried out, confirmed." } } },
+    "c10": { "l9101": { "screen": "OL", "text": { "es": "Bobina abierta: confirmado.", "en": "Open inductor: confirmed." } } },
+    "c11": { "q9101": { "screen": "0.00 V", "text": { "es": "MOSFET en corto: confirmado.", "en": "MOSFET shorted: confirmed." } } },
+    "c12": { "d9102": { "screen": "OL", "text": { "es": "Abierto: confirmado.", "en": "Open: confirmed." } } },
+    "c13": { "c9110": { "screen": "ESR 9 Ω", "text": { "es": "Capacidad muy baja y ESR de 9 Ω: seco, confirmado.", "en": "Very low capacitance and ESR of 9 Ω: dried out, confirmed." } } },
+    "c15": {
+      "q9102": { "screen": "0.00 V", "text": { "es": "MOSFET en corto: confirmado.", "en": "MOSFET shorted: confirmed." } },
+      "rs": { "screen": "OL", "text": { "es": "Abierta: confirmado.", "en": "Open: confirmed." } }
+    },
+    "c16": { "rs": { "screen": "OL", "text": { "es": "Abierta: confirmado.", "en": "Open: confirmed." } } },
+    "c18": { "vcc": { "screen": "OL", "text": { "es": "Transistor abierto: confirmado.", "en": "Transistor open: confirmed." } } },
+    "c19": { "ovp": { "screen": "0.00 V", "text": { "es": "QQ9101 en corto: confirmado.", "en": "QQ9101 shorted: confirmed." } } },
+    "c20": { "ds": { "screen": "OL", "text": { "es": "Un diodo abierto: confirmado.", "en": "One diode open: confirmed." } } }
+  },
+  "faults": [
+    {
+      "id": "b1",
+      "part": "ent",
+      "title": { "es": "CN1* · Sin tensión de red en la placa", "en": "CN1* · No mains voltage on the board" },
+      "text": { "es": "La alterna no llega a la placa. Todo marca 0 V.", "en": "The AC does not reach the board. Everything reads 0 V." }
+    },
+    {
+      "id": "b2",
+      "part": "fus",
+      "title": { "es": "F1* · Fusible abierto", "en": "F1* · Open fuse" },
+      "text": { "es": "Hay 230 V antes del fusible y nada después. Comprueba el puente y el MOSFET antes de reponerlo.", "en": "There is 230 V before the fuse and nothing after it. Check the bridge and the MOSFET before replacing it." }
+    },
+    {
+      "id": "b3",
+      "part": "emi",
+      "title": { "es": "LF1* · Bobina del filtro abierta", "en": "LF1* · Open filter choke" },
+      "text": { "es": "La alterna se detiene en el filtro.", "en": "The AC stops at the filter." }
+    },
+    {
+      "id": "b4",
+      "part": "pte",
+      "title": { "es": "BD1* · Puente rectificador en corto", "en": "BD1* · Shorted bridge rectifier" },
+      "text": { "es": "El puente en corto ha fundido el fusible.", "en": "The shorted bridge has blown the fuse." }
+    },
+    {
+      "id": "b5",
+      "part": "cap",
+      "title": { "es": "C1* · Condensador principal agotado", "en": "C1* · Worn-out main capacitor" },
+      "text": {
+        "es": "La tensión continua tiene mucho rizado y cae al subir el consumo: el televisor se apaga o se reinicia. Síntoma descrito por técnicos en esta placa.",
+        "en": "The DC voltage has a lot of ripple and drops as the load rises: the TV turns off or restarts. Symptom described by technicians on this board."
+      }
+    },
+    {
+      "id": "b6",
+      "part": "pwm",
+      "title": { "es": "ICM801* · Control PWM averiado", "en": "ICM801* · Faulty PWM controller" },
+      "text": { "es": "Hay 311 V en el condensador y alimentación en el integrado, pero no genera impulsos. No hay ni A5V.", "en": "There is 311 V on the capacitor and supply on the IC, but it does not generate pulses. There is not even A5V." }
+    },
+    {
+      "id": "b7",
+      "part": "mos",
+      "title": { "es": "QM801 · MOSFET en corto y fusible fundido", "en": "QM801 · Shorted MOSFET and blown fuse" },
+      "text": { "es": "Avería descrita en YoReparo para la 604A: fusible abierto, MOSFET 9NM60N y control dañados.", "en": "Fault described on YoReparo for the 604A: open fuse, damaged 9NM60N MOSFET and controller." }
+    },
+    {
+      "id": "b8",
+      "part": "tra",
+      "title": { "es": "TM801S · Transformador con espiras en corto", "en": "TM801S · Transformer with shorted turns" },
+      "text": { "es": "El control detecta sobrecorriente en cada intento y se protege en ráfagas.", "en": "The controller detects overcurrent on every attempt and protects itself in bursts." }
+    },
+    {
+      "id": "b9",
+      "part": "opt",
+      "title": { "es": "PC1* · Optoacoplador abierto", "en": "PC1* · Open optocoupler" },
+      "text": { "es": "Sin realimentación las salidas suben hasta que actúa la protección de sobretensión, en ciclos.", "en": "With no feedback the outputs rise until the overvoltage protection trips, in cycles." }
+    },
+    {
+      "id": "b10",
+      "part": "tl",
+      "title": { "es": "IC2* · Referencia de realimentación en corto", "en": "IC2* · Shorted feedback reference" },
+      "text": { "es": "La fuente regula a la mitad de su tensión: A5V se queda en 2,6 V y el televisor no arranca.", "en": "The power supply regulates at half its voltage: A5V stays at 2.6 V and the TV does not start." }
+    },
+    {
+      "id": "c1",
+      "part": "dm854",
+      "title": { "es": "DM854 · Rectificador de 13 V en corto", "en": "DM854 · Shorted 13 V rectifier" },
+      "text": { "es": "El secundario de 13 V está en corto: ráfagas de arranque y ninguna salida.", "en": "The 13 V secondary is shorted: startup bursts and no output." }
+    },
+    {
+      "id": "c2",
+      "part": "cm854",
+      "title": { "es": "CM854 · Condensador de 13 V agotado", "en": "CM854 · Worn-out 13 V capacitor" },
+      "text": { "es": "Los 13 V tienen mucho rizado: reinicios y arranque difícil en frío.", "en": "The 13 V has a lot of ripple: restarts and hard starting when cold." }
+    },
+    {
+      "id": "c3",
+      "part": "qm855",
+      "title": { "es": "QM855 · Interruptor de B13V abierto", "en": "QM855 · Open B13V switch" },
+      "text": {
+        "es": "Hay A5V y el piloto de espera funciona, pero al dar POWER ON no aparece B13V. Mide antes y después de QM855 y revisa QM852.",
+        "en": "There is A5V and the standby light works, but on POWER ON B13V does not appear. Measure before and after QM855 and check QM852."
+      }
+    },
+    {
+      "id": "c4",
+      "part": "dm853",
+      "title": { "es": "DM853 · Rectificador de 5 V en corto", "en": "DM853 · Shorted 5 V rectifier" },
+      "text": { "es": "El secundario de 5 V está en corto: ráfagas de arranque y ninguna salida.", "en": "The 5 V secondary is shorted: startup bursts and no output." }
+    },
+    {
+      "id": "c5",
+      "part": "cm855",
+      "title": { "es": "CM855 · Condensador de 5 V agotado", "en": "CM855 · Worn-out 5 V capacitor" },
+      "text": { "es": "A5V tiene mucho rizado: el televisor no sale de espera o se reinicia.", "en": "A5V has a lot of ripple: the TV does not come out of standby or restarts." }
+    },
+    {
+      "id": "c6",
+      "part": "qm854",
+      "title": { "es": "QM854 · Interruptor de B5V abierto", "en": "QM854 · Open B5V switch" },
+      "text": { "es": "Hay A5V y B13V, pero no B5V. Revisa QM854 y su cadena de mando QQ853 y QQ854.", "en": "There is A5V and B13V, but no B5V. Check QM854 and its drive chain QQ853 and QQ854." }
+    },
+    {
+      "id": "c7",
+      "part": "out",
+      "title": { "es": "CNM803 · Cortocircuito en B13V de la placa principal", "en": "CNM803 · Short circuit on B13V of the main board" },
+      "text": {
+        "es": "En espera todo es correcto. Al dar POWER ON, B13V se hunde y la fuente se protege. Desconecta la placa principal para confirmarlo.",
+        "en": "In standby everything is correct. On POWER ON, B13V collapses and the power supply protects itself. Disconnect the main board to confirm it."
+      }
+    },
+    {
+      "id": "c8",
+      "part": "dm851",
+      "title": { "es": "DM851 · Rectificador de 93 V abierto", "en": "DM851 · Open 93 V rectifier" },
+      "text": { "es": "El televisor arranca con sonido, pero no hay tensión para la retroiluminación.", "en": "The TV starts with sound, but there is no voltage for the backlight." }
+    },
+    {
+      "id": "c9",
+      "part": "cm852",
+      "title": { "es": "CM852 · Condensador de 93 V seco", "en": "CM852 · Dried-out 93 V capacitor" },
+      "text": { "es": "La entrada del elevador tiene mucho rizado y la retroiluminación parpadea.", "en": "The boost converter input has a lot of ripple and the backlight flickers." }
+    },
+    {
+      "id": "c10",
+      "part": "l9101",
+      "title": { "es": "L9101 · Bobina del elevador abierta", "en": "L9101 · Open boost inductor" },
+      "text": { "es": "Hay 93 V a la entrada de la bobina y nada a la salida.", "en": "There is 93 V at the inductor input and nothing at the output." }
+    },
+    {
+      "id": "c11",
+      "part": "q9101",
+      "title": { "es": "Q9101 · MOSFET del elevador en corto", "en": "Q9101 · Shorted boost MOSFET" },
+      "text": { "es": "El MOSFET une la línea de 93 V a masa a través de la bobina: toda la fuente se protege en ráfagas.", "en": "The MOSFET connects the 93 V line to ground through the inductor: the whole power supply protects itself in bursts." }
+    },
+    {
+      "id": "c12",
+      "part": "d9102",
+      "title": { "es": "D9102 · Diodo del elevador abierto", "en": "D9102 · Open boost diode" },
+      "text": { "es": "El elevador conmuta, pero la energía no pasa a la línea VLED.", "en": "The boost converter switches, but the energy does not pass to the VLED line." }
+    },
+    {
+      "id": "c13",
+      "part": "c9110",
+      "title": { "es": "C9110 · Condensador de VLED seco", "en": "C9110 · Dried-out VLED capacitor" },
+      "text": { "es": "VLED tiene mucho rizado: la retroiluminación parpadea.", "en": "VLED has a lot of ripple: the backlight flickers." }
+    },
+    {
+      "id": "c14",
+      "part": "drv",
+      "title": { "es": "IC9101 · Control de LED averiado", "en": "IC9101 · Faulty LED controller" },
+      "text": { "es": "Tiene VCC y orden de encendido, pero no da impulsos. VLED se queda en unos 92 V y las tiras no encienden.", "en": "It has VCC and the on command, but it gives no pulses. VLED stays at about 92 V and the strips do not light." }
+    },
+    {
+      "id": "c15",
+      "part": "q9102",
+      "title": { "es": "Q9102 · MOSFET regulador en corto", "en": "Q9102 · Shorted regulator MOSFET" },
+      "text": { "es": "La corriente de las tiras queda sin control y el integrado se bloquea por protección. Suele quemar R9120.", "en": "The strip current is left uncontrolled and the IC latches into protection. It usually burns R9120." }
+    },
+    {
+      "id": "c16",
+      "part": "rs",
+      "title": { "es": "R9120 · Resistencia de sensado abierta", "en": "R9120 · Open sense resistor" },
+      "text": { "es": "El circuito de las tiras queda interrumpido en la resistencia de sensado.", "en": "The strip circuit is broken at the sense resistor." }
+    },
+    {
+      "id": "c17",
+      "part": "led",
+      "title": { "es": "CNL802 · Tira LED abierta", "en": "CNL802 · Open LED strip" },
+      "text": { "es": "Sin carga, VLED sube hasta que actúa la protección de sobretensión.", "en": "With no load, VLED rises until the overvoltage protection trips." }
+    },
+    {
+      "id": "c18",
+      "part": "vcc",
+      "title": { "es": "Q9104 · Sin VCC en el control de LED", "en": "Q9104 · No VCC on the LED controller" },
+      "text": { "es": "Hay B13V y orden BLU ON, pero Q9104 no conduce e IC9101 queda sin alimentación. Revisa también Q9701.", "en": "There is B13V and the BLU ON command, but Q9104 does not conduct and IC9101 is left unpowered. Also check Q9701." }
+    },
+    {
+      "id": "c19",
+      "part": "ovp",
+      "title": { "es": "QQ9101 · Protección de sobretensión disparada sin motivo", "en": "QQ9101 · Overvoltage protection tripped for no reason" },
+      "text": { "es": "La retroiluminación enciende y se apaga a los dos segundos. Revisa QQ9101, ICQ9101 y sus resistencias.", "en": "The backlight comes on and goes off after two seconds. Check QQ9101, ICQ9101 and their resistors." }
+    },
+    {
+      "id": "c20",
+      "part": "ds",
+      "title": { "es": "D9105-06 · Diodo de salida abierto", "en": "D9105-06 · Open output diode" },
+      "text": { "es": "Hay VLED en C9110, pero no llega a las tiras.", "en": "There is VLED on C9110, but it does not reach the strips." }
+    }
+  ],
+  "isolation": {
+    "split": -0.15000000000000013,
+    "gnd": { "p": [-2, 1.9], "s": [8.35, 2.6] },
+    "hot": [
+      { "parts": ["ent", "fus", "emi", "pte", "cap", "mos"], "when": "acMains" },
+      { "parts": ["pte", "cap", "mos"], "when": "v > 50" }
+    ]
+  },
+  "bulk": { "volts": 311, "feeds": "acFiltered", "tau": "mode == 'no' ? 240 : 25" },
+  "status": [
+    {
+      "label": { "es": "A5V", "en": "A5V" },
+      "value": [
+        { "text": { "es": "{comma(screenA5)}", "en": "{screenA5}" } }
+      ]
+    },
+    {
+      "label": { "es": "B13V", "en": "B13V" },
+      "value": [
+        { "text": { "es": "{comma(screenB13)}", "en": "{screenB13}" } }
+      ]
+    },
+    {
+      "label": { "es": "Retroiluminación", "en": "Backlight" },
+      "value": [
+        { "when": "ledsOn && f in ['c9', 'c13']", "text": { "es": "parpadea", "en": "flickers" } },
+        { "when": "ledsOn", "text": { "es": "encendida", "en": "on" } },
+        { "text": { "es": "apagada", "en": "off" } }
+      ]
+    },
+    {
+      "label": { "es": "Primario", "en": "Primary" },
+      "value": [
+        { "when": "acFiltered", "text": { "es": "311 V, zona peligrosa", "en": "311 V, danger zone" }, "tone": "warn" },
+        { "when": "v > 50", "text": { "es": "desenchufado, pero el condensador sigue cargado", "en": "unplugged, but the capacitor is still charged" }, "tone": "warn" },
+        { "when": "v > 5", "text": { "es": "desenchufado, con carga residual", "en": "unplugged, with residual charge" }, "tone": "warn" },
+        { "text": { "es": "sin tensión", "en": "no voltage" }, "tone": "ok" }
+      ]
+    }
+  ]
+}

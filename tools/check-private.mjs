@@ -10,6 +10,10 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 
 const PRIVATE_DIR = 'private-boards';
+// Placas reales que el autor ha decidido publicar (la Samsung, el 2026-12-08): su contenido puede llevar los
+// términos. Sus rutas y los mensajes de commit se siguen comprobando.
+const PUBLISHED_DIR = 'apps/web/src/placas-reales/';
+const isPublished = p => p.startsWith(PUBLISHED_DIR);
 const problems = new Set();
 
 function git(args, input) {
@@ -71,15 +75,32 @@ for (const e of git(['ls-files', '-s', '-z']).toString().split('\0').filter(Bool
   const [meta, file] = e.split('\t');
   const [mode, sha] = meta.split(' ');
   checkPath(file, 'archivo preparado');
-  if (mode !== '160000') objects.set(sha, { file });
+  if (mode !== '160000') objects.set(sha, { file, paths: new Set([file]) });
 }
 
 // 2. Todo el historial: archivos, mensajes de commit y etiquetas
 const hasHead = spawnSync('git', ['rev-parse', '-q', '--verify', 'HEAD']).status === 0;
 const revs = hasHead ? ['--all', 'HEAD'] : ['--all'];
 for (const line of git(['rev-list', '--objects', ...revs]).toString().split('\n').filter(Boolean)) {
-  const sha = line.split(' ', 1)[0];
-  if (!objects.has(sha)) objects.set(sha, {});
+  const i = line.indexOf(' ');
+  const sha = i < 0 ? line : line.slice(0, i);
+  if (!objects.has(sha)) objects.set(sha, { paths: new Set() });
+  if (i >= 0) objects.get(sha).paths.add(line.slice(i + 1));
+}
+// rev-list da una sola ruta por objeto; un mismo contenido puede haber estado en
+// varias rutas a lo largo del historial. Solo se exime si todas son publicadas.
+{
+  const toks = git(['log', ...revs, '-m', '--root', '--no-renames', '--raw', '--no-abbrev', '--format=', '-z']).toString().split('\0');
+  for (let k = 0; k < toks.length - 1; k++) {
+    const meta = toks[k].trim();
+    if (!meta.startsWith(':')) continue;
+    const path = toks[++k];
+    for (const sha of meta.split(' ').slice(2, 4)) {
+      if (/^0+$/.test(sha)) continue;
+      if (!objects.has(sha)) objects.set(sha, { paths: new Set() });
+      objects.get(sha).paths.add(path);
+    }
+  }
 }
 let commit = '';
 for (const tok of git(['log', ...revs, '-m', '--root', '--no-renames', '--name-only', '--format=%x01%h', '-z']).toString().split(/[\0\n]/)) {
@@ -103,9 +124,10 @@ if (re && objects.size) {
     const body = out.subarray(nl + 1, nl + 1 + Number(size));
     pos = nl + 2 + Number(size);
     if (type === 'tree') continue; // las rutas ya están comprobadas
+    const { file, paths } = objects.get(sha);
+    if (type === 'blob' && paths.size && [...paths].every(isPublished)) continue;
     const line = findLine(body);
     if (!line) continue;
-    const { file } = objects.get(sha);
     if (file) problems.add(`${safe(file)}:${line}: contiene un término privado`);
     else if (type === 'commit') problems.add(`commit ${sha.slice(0, 10)}: el mensaje contiene un término privado`);
     else if (type === 'tag') problems.add(`etiqueta ${sha.slice(0, 10)}: el mensaje contiene un término privado`);

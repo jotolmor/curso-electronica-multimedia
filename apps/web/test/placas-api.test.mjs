@@ -66,10 +66,10 @@ test('el panel sube, publica y retira; la práctica 18 carga la placa de la API'
   await until(async () => await row.count() === 1, 'la placa en la lista');
   assert.match(await row.locator('.estado').textContent(), /^Borrador/);
 
-  // En borrador, la práctica 18 sigue sin placas
+  // En borrador, la práctica 18 no la muestra (solo las placas publicadas en el sitio)
   const before = await open();
   await openLesson(before.page, 'modelos');
-  assert.match(await before.text('#modelos'), /No hay placas reales disponibles en esta copia\./);
+  assert.equal(await before.page.locator('#lab-lineal').count(), 0);
   await before.close();
 
   await row.getByRole('button', { name: 'Versiones' }).click();
@@ -78,9 +78,8 @@ test('el panel sube, publica y retira; la práctica 18 carga la placa de la API'
 
   const course = await open();
   await openLesson(course.page, 'modelos');
-  assert.equal(await course.page.locator('#modelos h3').first().textContent(), 'Fuente lineal de 5 V');
+  assert.equal(await course.page.locator('#modelos h3', { hasText: 'Fuente lineal de 5 V' }).count(), 1);
   assert.ok(await course.page.locator('#lab-lineal canvas').count() >= 2);
-  assert.doesNotMatch(await course.text('#modelos'), /No hay placas reales/);
   assert.deepEqual(realErrors(course.errors), []);
   await course.close();
 
@@ -89,7 +88,6 @@ test('el panel sube, publica y retira; la práctica 18 carga la placa de la API'
   await until(async () => (await row.locator('.estado').textContent()) === 'Retirada · v1', 'retirada');
   const after = await open();
   await openLesson(after.page, 'modelos');
-  assert.match(await after.text('#modelos'), /No hay placas reales disponibles en esta copia\./);
   assert.equal(await after.page.locator('#lab-lineal').count(), 0);
   await after.close();
   await row.getByRole('button', { name: 'Volver a publicar' }).click();

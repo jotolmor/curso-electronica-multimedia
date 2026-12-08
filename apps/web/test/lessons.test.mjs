@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import { ROOT, launch } from '../../../tools/lib/browser.mjs';
 import { tourLessons } from '../../../tools/lib/lessons.mjs';
+import { publishedBoards } from '../../../tools/lib/readings.mjs';
 
 let browser;
 before(async () => { browser = await launch(); });
@@ -15,7 +16,10 @@ test('lecciones, cuestionarios y simuladores como en la página original', async
   assert.deepEqual(Object.keys(b), Object.keys(a));
   assert.equal(Object.keys(a).length, 20);
   const PARTS = ['situación', 'HTML', 'dibujos', 'valores', 'etiqueta', 'temporizadores'];
-  for (const id of Object.keys(a)) {
+  // La lección de las placas reales publicadas no está en curso/index.html: la comprueban site.test.mjs (que se monta)
+  // y readings.test.mjs (sus lecturas)
+  const skip = new Set(publishedBoards().map(b => b.seccion));
+  for (const id of Object.keys(a).filter(id => !skip.has(id))) {
     assert.equal(b[id].length, a[id].length, id);
     a[id].forEach((x, i) => x.forEach((v, n) => {
       const w = b[id][i][n];

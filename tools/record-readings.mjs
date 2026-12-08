@@ -13,14 +13,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { ROOT, launch } from './lib/browser.mjs';
-import { PRIVATE_ORIGINAL, PUBLIC_BOARDS, compare, privateBoards, record, stringify } from './lib/readings.mjs';
+import { PRIVATE_ORIGINAL, PUBLIC_BOARDS, compare, privateBoards, publishedBoards, record, stringify } from './lib/readings.mjs';
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
   options: { comparar: { type: 'string' }, desde: { type: 'string' }, sobrescribir: { type: 'boolean' } },
 });
 // Con --desde y sin placas nombradas, solo las públicas: las privadas no están en las copias públicas
-const boards = [...PUBLIC_BOARDS, ...privateBoards()]
+const boards = [...PUBLIC_BOARDS, ...publishedBoards(), ...privateBoards()]
   .filter(b => (positionals.length ? positionals.includes(b.nombre) : !(values.desde && b.privada)));
 if (!boards.length) throw new Error('Ninguna placa con ese nombre.');
 

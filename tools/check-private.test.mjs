@@ -70,6 +70,23 @@ test('término en un archivo versionado, sin distinguir mayúsculas', t => {
   assertLeak(r.check());
 });
 
+test('una placa publicada puede llevar los términos; el mismo contenido fuera de su carpeta, no', t => {
+  const r = repo(t);
+  r.write('apps/web/src/placas-reales/placa/placa.json', `{"id":"${TERM}"}`); r.commit();
+  const c = r.check();
+  assert.equal(c.code, 0, c.out);
+  r.write('otro.json', `{"id":"${TERM}"}`); r.commit();
+  assertLeak(r.check());
+});
+
+test('el mismo contenido, borrado fuera de la carpeta publicada y vuelto a subir dentro, no se exime', t => {
+  const r = repo(t);
+  r.write('otro.json', `{"id":"${TERM}"}`); r.commit();
+  fs.rmSync(path.join(r.dir, 'otro.json'));
+  r.write('apps/web/src/placas-reales/placa/placa.json', `{"id":"${TERM}"}`); r.commit();
+  assertLeak(r.check());
+});
+
 test('término en un commit antiguo cuyo archivo ya se borró', t => {
   const r = repo(t);
   r.write('a.txt', TERM); r.commit();
