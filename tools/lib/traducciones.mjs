@@ -55,11 +55,6 @@ export function inventory() {
   for (const f of list('apps/web/src/lessons/en', /\.(html|js)$/)) {
     if (!exists(`apps/web/src/lessons/es/${f}`)) items.push({ en: `apps/web/src/lessons/en/${f}`, origen: '', huella: '', problemas: ['no hay lección española con ese nombre'] });
   }
-  // Páginas legales
-  for (const f of list('apps/web/src/legal/es', /\.html$/)) pair(`apps/web/src/legal/es/${f}`, `apps/web/src/legal/en/${f}`);
-  for (const f of list('apps/web/src/legal/en', /\.html$/)) {
-    if (!exists(`apps/web/src/legal/es/${f}`)) items.push({ en: `apps/web/src/legal/en/${f}`, origen: '', huella: '', problemas: ['no hay página legal española con ese nombre'] });
-  }
   // Página e índice
   pair('apps/web/index.html', 'apps/web/en/index.html');
   // Datos de los simuladores: X.en.js sale de X.js

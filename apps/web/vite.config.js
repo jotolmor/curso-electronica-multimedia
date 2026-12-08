@@ -4,8 +4,6 @@ import path from 'node:path';
 import { defineConfig, loadEnv } from 'vite';
 
 const LESSONS = path.join(import.meta.dirname, 'src/lessons');
-const LEGAL = path.join(import.meta.dirname, 'src/legal');
-const LEGAL_PAGES = ['aviso-legal', 'privacidad', 'cookies'];
 const PRIVATE = path.resolve(import.meta.dirname, '../../private-boards');
 
 // Pone las lecciones de cada idioma en su página (index.html y en/index.html), por el orden de su número. Así la página
@@ -34,29 +32,6 @@ const donations = {
       if (url && !/^https:\/\/ko-fi\.com\/\w+$/.test(url)) throw new Error('donaciones.json: la dirección debe ser https://ko-fi.com/<nombre>');
       return url ? html.replace('__KOFI__', url) : html.replace(/<a [^>]*data-apoyo[^>]*>[^<]*<\/a>\r?\n/, '');
     },
-  },
-};
-
-// Pone en cada página legal (legal/ y en/legal/) su texto, src/legal/<idioma>/<página>.html. Si falta el inglés, va el
-// español con un aviso; si falta el español, solo el aviso.
-const fragment = (lang, name) => {
-  const file = path.join(LEGAL, lang, name + '.html');
-  return fs.existsSync(file) ? fs.readFileSync(file, 'utf8').replace(/^\uFEFF?<!--[\s\S]*?-->\r?\n/, '') : null;
-};
-const legal = {
-  name: 'legales',
-  transformIndexHtml: {
-    order: 'pre',
-    handler: html => html.replace(/<!-- legal: (es|en)\/([\w-]+) -->/, (m, lang, name) => {
-      const own = fragment(lang, name);
-      if (own !== null) return own;
-      const spanish = lang === 'en' && fragment('es', name);
-      return spanish ? `<p class="tip">This page is not available in English yet. This is the Spanish text.</p>\n<div lang="es">\n${spanish}\n</div>`
-        : `<p class="tip">${lang === 'en' ? 'This page is not available yet.' : 'Esta página todavía no está disponible.'}</p>`;
-    }),
-  },
-  handleHotUpdate({ file, server }) {
-    if (path.dirname(path.dirname(path.resolve(file))) === LEGAL) server.ws.send({ type: 'full-reload' });
   },
 };
 
@@ -151,15 +126,14 @@ function privateBoards(include, reference) {
     base: command === 'build' ? './' : '/',
     // La API local («npm run api») en la misma dirección que el sitio, como en producción: la cookie de sesión viaja sola
     server: { proxy: { '/api': 'http://127.0.0.1:' + (process.env.API_PUERTO || 3000) } },
-    plugins: [lessons, donations, legal, privateBoards(command === 'serve' || mode.startsWith('privado'), mode === 'privado-referencia'), csp(apiUrl), serviceWorker()],
+    plugins: [lessons, donations, privateBoards(command === 'serve' || mode.startsWith('privado'), mode === 'privado-referencia'), csp(apiUrl), serviceWorker()],
     build: {
-      // Una página por idioma, las legales y, si el sitio tiene API (VITE_API_URL), el panel de administración (sin
+      // Una página por idioma y, si el sitio tiene API (VITE_API_URL), el panel de administración (sin
       // enlace desde el curso). Sin API, el panel no sirve de nada y no se publica.
       rollupOptions: {
         input: {
           es: path.join(import.meta.dirname, 'index.html'), en: path.join(import.meta.dirname, 'en/index.html'),
           ...(apiUrl && { admin: path.join(import.meta.dirname, 'admin/index.html') }),
-          ...Object.fromEntries(LEGAL_PAGES.flatMap(p => [['legal-es-' + p, path.join(import.meta.dirname, `legal/${p}.html`)], ['legal-en-' + p, path.join(import.meta.dirname, `en/legal/${p}.html`)]])),
         },
       },
       ...(mode.startsWith('privado') && { outDir: path.join(PRIVATE, mode === 'privado' ? 'sitio' : 'sitio-referencia'), emptyOutDir: true }),

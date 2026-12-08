@@ -36,10 +36,6 @@ for (const [name, viewport] of Object.entries(VIEWPORTS)) {
         assert.deepEqual(small, [], 'controles pequeños en ' + id);
       }
       assert.deepEqual(errors, []);
-      for (const legal of ['aviso-legal', 'privacidad', 'cookies']) {
-        await page.goto(`http://curso.test${start}legal/${legal}.html`);
-        assert.equal(await width(page), viewport.width, start + legal);
-      }
       await close();
     }
   });

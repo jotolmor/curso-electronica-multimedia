@@ -74,8 +74,6 @@ section.view{max-width:760px;margin-bottom:56px} body.js section.view{display:no
 #cuenta input[type=email],#cuenta input[type=password]{padding:6px 8px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
 #cuenta .foot{margin-top:4px} #cuenta .msg:empty{display:none} #cuenta form.danger button{background:var(--warn);border-color:var(--warn)} #cuenta .sub{color:var(--mute);font-size:13px;margin:0} button:disabled{opacity:.6;cursor:wait}
 #modelos .small{font-size:14px}
-nav .legal-links{display:flex;flex-wrap:wrap;gap:2px 4px;margin-top:20px;padding-top:10px;border-top:1px solid var(--line)} nav .legal-links a{font-size:13px;color:var(--mute)}
-main.legal{max-width:800px;margin:0 auto} .legal-top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-bottom:24px} main.legal h2{font-size:24px;margin-top:28px} main.legal table{display:block;overflow-x:auto}
 .panel{max-width:1100px;margin:0 auto;padding:28px 20px 80px} .panel h2{margin-top:28px}
 .admin-form{display:grid;gap:10px;max-width:480px;margin:12px 0} .admin-form label{display:flex;flex-direction:column;gap:3px;font-size:14px;color:var(--mute)}
 .admin-form input{font:15px var(--body);padding:6px 8px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
@@ -87,7 +85,7 @@ nav a.apoyo{display:block;margin-top:14px;border:1px solid var(--accent);border-
 /* Móvil y tableta: nada de esto cambia el escritorio */
 @media (max-width:800px){main{padding:20px 12px 60px}.sim{padding:12px 10px}.row label{min-width:0;max-width:100%}.row select{width:auto;min-width:120px;max-width:100%}}
 @media (pointer:coarse){.row label{min-width:0;max-width:100%}.row select{max-width:100%}button,input:not([type=checkbox],[type=range]),select{min-height:42px}button[data-z],button[data-p3]{min-width:44px}input,select,#cuenta input,#cuenta select{font-size:16px!important}input[type=range]{height:36px}input[type=checkbox]{width:22px;height:22px}
-nav a{padding-block:10px}nav a.lang,nav a.acct{padding-block:7px;border-radius:20px}.legal-top a,.foot a{display:inline-block;padding-block:9px}
+nav a{padding-block:10px}nav a.lang,nav a.acct{padding-block:7px;border-radius:20px}.foot a{display:inline-block;padding-block:9px}
 #tlSvg{max-width:none}#tlSvg .tp circle{r:17px}}
 /* La vista 2D de las placas no se encoge hasta ser ilegible: se desliza de lado */
 @media (pointer:coarse) and (max-width:1000px){.lab2d{min-width:640px}}
