@@ -85,7 +85,7 @@ test('se instala y funciona sin conexión; /api y /admin/ no se guardan', async 
     await openLesson(page, 'seguridad');
     assert.ok(await page.locator('#labCon canvas').count() >= 2);
     assert.deepEqual(errors, []);
-    for (const url of ['/en/', '/legal/cookies.html', '/en/legal/privacidad']) {
+    for (const url of ['/en/', '/en/index.html']) {
       await page.goto(origin + url);
       assert.equal(await page.locator('h1').count() > 0, true, url);
     }

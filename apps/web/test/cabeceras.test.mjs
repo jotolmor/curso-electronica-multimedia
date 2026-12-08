@@ -1,6 +1,6 @@
 // La CSP de cada página (una <meta> que pone vite.config.js al construir, porque GitHub Pages no deja poner cabeceras)
 // y las cabeceras de apps/web/public/_headers, para los servidores que lo leen: se sirve el sitio construido con ellas,
-// por HTTP en este equipo, y se recorren lecciones, laboratorios, páginas legales y panel sin ninguna violación de la CSP.
+// por HTTP en este equipo, y se recorren lecciones, laboratorios y panel sin ninguna violación de la CSP.
 // Requiere «npm run build». La parte de la cuenta y las placas de la API construye una copia con la dirección de la
 // API de producción y la simula: el navegador no puede salir de este equipo.
 import { test, before, after } from 'node:test';
@@ -79,7 +79,7 @@ const metaPolicy = html => /<meta http-equiv="Content-Security-Policy" content="
 
 test('cada página lleva su CSP, con los hashes de sus scripts en línea y nada más', () => {
   const pages = fs.readdirSync(DIST, { recursive: true }).filter(f => f.endsWith('.html'));
-  assert.ok(pages.length >= 8, pages.join(' '));
+  assert.ok(pages.length >= 2, pages.join(' '));
   for (const f of pages) {
     const html = fs.readFileSync(path.join(DIST, f), 'utf8').replace(/\r\n/g, '\n');
     const policy = metaPolicy(html);
@@ -121,7 +121,7 @@ test('las cabeceras de seguridad están, y la CSP bloquea lo que no es del sitio
 });
 
 for (const base of ['/', '/en/']) {
-  test(`lecciones, laboratorios y páginas legales sin violaciones (${base})`, async () => {
+  test(`lecciones y laboratorios sin violaciones (${base})`, async () => {
     const { context, page, errors } = await open();
     try {
       await go(page, site.origin + base);
@@ -134,12 +134,8 @@ for (const base of ['/', '/en/']) {
       }
       // El service worker, si el sitio lo lleva, se instala con la CSP puesta
       if (fs.existsSync(path.join(DIST, 'sw.js'))) await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
-      for (const p of ['aviso-legal', 'privacidad', 'cookies']) {
-        await go(page, `${site.origin}${base}legal/${p}.html`);
-        await page.evaluate(() => document.fonts.ready.then(() => true));
-        assert.deepEqual(errors, [], p);
-      }
-      // El script en línea de las legales se ejecuta: guarda el idioma elegido
+      await page.evaluate(() => document.fonts.ready.then(() => true));
+      // El cambio de idioma guarda el idioma elegido, y el script en línea de la página lo respeta
       const other = base === '/' ? 'en' : 'es';
       await page.click(`a[data-lang="${other}"]`);
       await page.waitForLoadState('load');

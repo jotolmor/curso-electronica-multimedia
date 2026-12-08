@@ -13,7 +13,7 @@ Abierto al público en `https://www.cursoelectronicamultimedia.com`, con la API 
 1. El curso funciona en ordenador, tableta y móvil, y se puede instalar (PWA).
 2. Registro, correo de verificación, progreso y placas funcionan en producción.
 3. Hay copias de seguridad diarias, y se ha probado a restaurar una.
-4. Los textos legales tienen los datos del titular y la revisión de un profesional, y el inglés está revisado. Sin esto no se abre.
+4. El inglés está revisado. (Los textos legales se retiraron el 2026-12-08.)
 
 ## Reglas
 
