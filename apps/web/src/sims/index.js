@@ -33,8 +33,8 @@ export const SIMS = {
 // devuelve (o promete) la función que dibuja un fotograma
 export const LABS = {
   seguridad: { boxes: ['labCon'], load: () => import('./laboratorio-conmutada.js') },
-  // Placas reales: sus elementos los crea el propio módulo (dynamic). Solo se cargan si esta copia tiene placas privadas
-  // (__PLACAS_PRIVADAS__, de vite.config.js) o API de donde sacarlas
-  ...((__PLACAS_PRIVADAS__ || API) && { modelos: { boxes: [], dynamic: true, load: () => import('./placas-reales.js') } }),
+  // Placas reales: sus elementos los crea el propio módulo (dynamic). Solo se cargan si esta copia tiene placas reales
+  // (__PLACAS_REALES__, de vite.config.js) o API de donde sacarlas
+  ...((__PLACAS_REALES__ || API) && { modelos: { boxes: [], dynamic: true, load: () => import('./placas-reales.js') } }),
   placa3d: { boxes: ['b3d', 'labLin', 'labTr'], load: () => import('./laboratorios-placas.js') },
 };

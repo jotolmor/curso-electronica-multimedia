@@ -1,7 +1,7 @@
 {
   "apps/web/en/index.html": {
     "origen": "apps/web/index.html",
-    "huella": "1e609acc84490688",
+    "huella": "955209f4e841d776",
     "revisada": false
   },
   "apps/web/src/boards/conmutada.json#en": {
@@ -122,6 +122,11 @@
   "apps/web/src/lessons/en/cuestionarios.js": {
     "origen": "apps/web/src/lessons/es/cuestionarios.js",
     "huella": "115600dfd7c42453",
+    "revisada": false
+  },
+  "apps/web/src/placas-reales/samsung-bn44-00604/placa.json#en": {
+    "origen": "apps/web/src/placas-reales/samsung-bn44-00604/placa.json",
+    "huella": "432703ca44ae7291",
     "revisada": false
   },
   "apps/web/src/sims/asistente-preguntas.en.js": {

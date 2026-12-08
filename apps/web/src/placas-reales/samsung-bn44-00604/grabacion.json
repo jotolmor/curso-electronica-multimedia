@@ -1,0 +1,12 @@
+{
+  "nombre": "samsung-bn44-00604",
+  "seccion": "modelos",
+  "raiz": "#labSam",
+  "aspectoDistinto": {
+    "avería c9": "La retroiluminación parpadea. La placa original lo hacía con el reloj de la página y el documento JSON con el tiempo del motor: mismo parpadeo, desfasado, y la foto cae en el otro lado. Las lecturas se comparan enteras."
+  },
+  "referenciaSin": [
+    "bulk"
+  ],
+  "referenciaMotivo": "La página original no simulaba la carga del condensador principal al desenchufar. La referencia se compara con la placa sin bulk; la placa completa tiene sus lecturas en fixtures/lecturas-actuales.json."
+}

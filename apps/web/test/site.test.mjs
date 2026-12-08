@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, launch, openCourse, openLesson } from '../../../tools/lib/browser.mjs';
-import { PRIVATE_SITE, privateBoards } from '../../../tools/lib/readings.mjs';
+import { PRIVATE_SITE, privateBoards, publishedBoards } from '../../../tools/lib/readings.mjs';
 
 const DIST = path.join(ROOT, 'apps/web/dist');
 const SHOTS = path.join(ROOT, 'capturas');
@@ -55,6 +55,16 @@ test('todas las lecciones y sus controles', async () => {
   assert.equal(await checkLessons(DIST, SHOTS), 19);
 });
 
+test('la práctica 18 con las placas reales publicadas', { skip: !publishedBoards().length && 'sin placas publicadas' }, async () => {
+  for (const { seccion, raiz } of publishedBoards()) {
+    const { page, errors, close } = await openCourse(browser, DIST);
+    await openLesson(page, seccion);
+    assert.equal(await page.locator(raiz + ' canvas').count(), 2);
+    assert.deepEqual(errors, []);
+    await close();
+  }
+});
+
 const PRIVATE = path.join(ROOT, 'private-boards');
 const skip = !privateBoards().length && 'sin placas privadas en esta copia';
 
@@ -68,7 +78,9 @@ test('la práctica 18 con las placas privadas', { skip }, async () => {
   }
 });
 
-test('el sitio que se publica no lleva las placas privadas', { skip }, () => {
+// Solo tiene sentido si alguna placa privada no se publica: las de src/placas-reales llevan los términos a propósito
+const unpublished = privateBoards().filter(b => !fs.existsSync(path.join(ROOT, 'apps/web/src/placas-reales', b.nombre)));
+test('el sitio que se publica no lleva las placas privadas', { skip: skip || (!unpublished.length && 'todas las placas privadas se publican') }, () => {
   const terms = fs.readFileSync(path.join(PRIVATE, 'check-terms.txt'), 'utf8').split('\n').map(t => t.trim().toLowerCase()).filter(t => t && !t.startsWith('#'));
   const count = dir => {
     const text = fs.readdirSync(dir, { recursive: true, withFileTypes: true }).filter(f => f.isFile())

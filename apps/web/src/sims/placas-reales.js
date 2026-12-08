@@ -1,7 +1,7 @@
-// Placas reales de la práctica 18: las publicadas en la API (GET /catalog y /boards/:slug) y, en «npm run dev» y
-// «npm run build:privado», las de private-boards (vite.config.js). Cada una trae su texto de práctica como datos; se
+// Placas reales de la práctica 18: las de src/placas-reales, las publicadas en la API (GET /catalog y /boards/:slug)
+// y, en «npm run dev» y «npm run build:privado», las de private-boards (vite.config.js). Cada una trae su texto de práctica como datos; se
 // pinta en lugar del aviso «No hay placas reales…» y se monta su laboratorio. Sin placas, la lección queda igual.
-import PRIVATE from 'virtual:placas-privadas';
+import REAL from 'virtual:placas-reales';
 import { createLab } from '@curso/board-engine';
 import { api, API } from '../lib/api.js';
 import { onRepairOf } from '../lib/attempts.js';
@@ -10,7 +10,7 @@ import { $ } from '../lib/page.js';
 import { practiceOf } from '../lib/practice.js';
 
 async function boards() {
-  const list = PRIVATE.map(doc => ({ doc }));
+  const list = REAL.map(doc => ({ doc }));
   if (API) {
     let catalog = null;
     try {

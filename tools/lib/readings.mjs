@@ -12,6 +12,23 @@ export const PUBLIC_BOARDS = [
   { nombre: 'transistor', seccion: 'placa3d', raiz: '#labTr' },
 ].map(b => ({ ...b, sitio: path.join(ROOT, 'apps/web/dist'), fixture: path.join(ROOT, 'packages/board-engine/test/fixtures', b.nombre + '.json') }));
 
+// Placas reales publicadas (apps/web/src/placas-reales/<placa>/): se graban del sitio que se publica, y sus lecturas
+// están en lecturas.json, en la misma carpeta. grabacion.json dice dónde se montan.
+export const PUBLISHED_DIR = path.join(ROOT, 'apps/web/src/placas-reales');
+export function publishedBoards() {
+  if (!fs.existsSync(PUBLISHED_DIR)) return [];
+  return fs.readdirSync(PUBLISHED_DIR)
+    .filter(d => fs.existsSync(path.join(PUBLISHED_DIR, d, 'grabacion.json')))
+    .map(d => {
+      const g = JSON.parse(fs.readFileSync(path.join(PUBLISHED_DIR, d, 'grabacion.json'), 'utf8'));
+      const doc = JSON.parse(fs.readFileSync(path.join(PUBLISHED_DIR, d, 'placa.json'), 'utf8'));
+      return {
+        nombre: g.nombre + ' (actual)', seccion: g.seccion, raiz: g.raiz, publicada: true, condensador: 'bulk' in doc,
+        sitio: path.join(ROOT, 'apps/web/dist'), fuente: path.join(ROOT, 'apps/web/dist'), fixture: path.join(PUBLISHED_DIR, d, 'lecturas.json'),
+      };
+    });
+}
+
 // Sitio con las placas privadas, de «npm run build:privado», el mismo con las placas como las grabó la página original,
 // y página original completa
 export const PRIVATE_SITE = path.join(ROOT, 'private-boards/sitio');
@@ -34,7 +51,8 @@ export function privateBoards() {
         ...g, privada: true, referencia: true, sitio: g.referenciaSin ? PRIVATE_REFERENCE_SITE : PRIVATE_SITE,
         fuente: PRIVATE_ORIGINAL, fixture: path.join(base, d, 'fixtures/lecturas.json'),
       };
-      if (!g.referenciaSin) return [reference];
+      // Si la placa ya se publica, su grabación completa es la de publishedBoards()
+      if (!g.referenciaSin || fs.existsSync(path.join(PUBLISHED_DIR, d))) return [reference];
       return [reference, {
         nombre: g.nombre + ' (actual)', seccion: g.seccion, raiz: g.raiz, privada: true, referencia: false,
         condensador: g.referenciaSin.includes('bulk'), sitio: PRIVATE_SITE, fuente: PRIVATE_SITE,
