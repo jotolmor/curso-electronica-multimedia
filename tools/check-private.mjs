@@ -87,6 +87,21 @@ for (const line of git(['rev-list', '--objects', ...revs]).toString().split('\n'
   if (!objects.has(sha)) objects.set(sha, { paths: new Set() });
   if (i >= 0) objects.get(sha).paths.add(line.slice(i + 1));
 }
+// rev-list da una sola ruta por objeto; un mismo contenido puede haber estado en
+// varias rutas a lo largo del historial. Solo se exime si todas son publicadas.
+{
+  const toks = git(['log', ...revs, '-m', '--root', '--no-renames', '--raw', '--no-abbrev', '--format=', '-z']).toString().split('\0');
+  for (let k = 0; k < toks.length - 1; k++) {
+    const meta = toks[k].trim();
+    if (!meta.startsWith(':')) continue;
+    const path = toks[++k];
+    for (const sha of meta.split(' ').slice(2, 4)) {
+      if (/^0+$/.test(sha)) continue;
+      if (!objects.has(sha)) objects.set(sha, { paths: new Set() });
+      objects.get(sha).paths.add(path);
+    }
+  }
+}
 let commit = '';
 for (const tok of git(['log', ...revs, '-m', '--root', '--no-renames', '--name-only', '--format=%x01%h', '-z']).toString().split(/[\0\n]/)) {
   if (tok.startsWith('\x01')) commit = tok.slice(1);
